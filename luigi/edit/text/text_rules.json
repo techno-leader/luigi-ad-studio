@@ -1,0 +1,2118 @@
+{
+ "global": {
+  "aspects": "same",
+  "donts": [],
+  "dos": [
+   "for hebrew - sans serif- Assistant, serif-Ruhl Frank",
+   "ceveat only for callouts",
+   "if possible use larken in thinner font weight 400 to 600 only",
+   "the position for any text role is not fixed as defined in text roles tab",
+   "always put #ad or any other legal text in smallest font in bottom 20% of the screen"
+  ],
+  "faces": [
+   "Open Sans",
+   "Newsreader",
+   "Larken",
+   "Inter",
+   "Montserrat"
+  ],
+  "minAny": 48,
+  "minCaption": 48,
+  "minLegal": 32,
+  "platform": "never",
+  "shrink": "role",
+  "weight": "no",
+  "resolved": {
+   "legalFloorPx": 44,
+   "minAnyExceptLegalPx": 48,
+   "legalPlacement": "bottom 20% of frame on every aspect; on 9:16 legal is the one role exempt from the app-UI rule",
+   "roleFacesWin": true,
+   "hebrewSans": "Assistant",
+   "hebrewSerif": "Frank Ruhl Libre (for Larken and other serifs)",
+   "caveat": "callouts and hand-drawn notes only",
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ],
+   "zonesAreGuides": true,
+   "unsetRangeFallback": "engine today x0.85 to x1.15 (variable_font_word only)",
+   "alignFromRole": false,
+   "alignNote": "alignment is chosen per use by the layout (Ravindra, 27 Nov): a role's align on the page only sets the page preview"
+  }
+ },
+ "roles": {
+  "before_after_labels": {
+   "align": "center",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "compare: Inter em 3% H at y 7% H (inside the 9:16 top UI zone, unchecked).",
+   "faces": [
+    "Larken",
+    "Open Sans",
+    "Assistant"
+   ],
+   "group": "Product and callouts",
+   "largerThan": null,
+   "lh": 1,
+   "maxChars": 10,
+   "maxLines": 1,
+   "name": "Before / after labels",
+   "order": 30,
+   "sample": "Before",
+   "sizeMax": 144,
+   "sizeMin": 80,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 54,
+   "today916": 77,
+   "todayFace": "Inter",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Labels on the slider",
+   "weights": [
+    500
+   ],
+   "zones": {
+    "11": {
+     "h": 0.055,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.065
+    },
+    "45": {
+     "h": 0.045,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.065
+    },
+    "916": {
+     "h": 0.035,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.145
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "callout_label": {
+   "align": "left",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion line/pill: cap 2.6% of width; card 3.4%; P9 ring label 2.0% cap; track callout 40 px absolute. No wrap.",
+   "faces": [
+    "Open Sans",
+    "Assistant"
+   ],
+   "group": "Product and callouts",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 20,
+   "maxLines": 2,
+   "name": "Callout label",
+   "order": 31,
+   "sample": "Saffron",
+   "sizeMax": 86,
+   "sizeMin": 62,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 52,
+   "today916": 52,
+   "todayFace": "Open Sans",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Label at the end of a leader line",
+   "weights": [
+    600
+   ],
+   "zones": {
+    "11": {
+     "h": 0.1,
+     "w": 0.39,
+     "x": 0.55,
+     "y": 0.3
+    },
+    "45": {
+     "h": 0.09,
+     "w": 0.39,
+     "x": 0.55,
+     "y": 0.3
+    },
+    "916": {
+     "h": 0.07,
+     "w": 0.36,
+     "x": 0.46,
+     "y": 0.3
+    }
+   }
+  },
+  "callout_sub_line": {
+   "align": "left",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion 1.7% of width; P9 kicker 1.2% cap (smallest text in the engine).",
+   "faces": [
+    "Open Sans",
+    "Assistant"
+   ],
+   "group": "Product and callouts",
+   "largerThan": null,
+   "lh": 1.2,
+   "maxChars": 28,
+   "maxLines": 2,
+   "name": "Callout sub line",
+   "order": 32,
+   "sample": "brightens dull skin",
+   "sizeMax": 72,
+   "sizeMin": 58,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 34,
+   "today916": 34,
+   "todayFace": "Open Sans",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Small line under a callout label",
+   "weights": [
+    400
+   ],
+   "zones": {
+    "11": {
+     "h": 0.06,
+     "w": 0.39,
+     "x": 0.55,
+     "y": 0.4
+    },
+    "45": {
+     "h": 0.05,
+     "w": 0.39,
+     "x": 0.55,
+     "y": 0.39
+    },
+    "916": {
+     "h": 0.04,
+     "w": 0.36,
+     "x": 0.46,
+     "y": 0.37
+    }
+   }
+  },
+  "caption": {
+   "align": "center",
+   "cases": [
+    "as_written",
+    "sentence",
+    "title",
+    "lower",
+    "upper"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "type cap presets: cap 2.2 to 3.4% of a 1920 frame (default 2.6%). Shrinks to 92% to fit a page, then to 80% or 65% to dodge faces or product, so pages in one film differ.",
+   "faces": [
+    "Larken",
+    "Assistant",
+    "Montserrat",
+    "Open Sans"
+   ],
+   "group": "Captions",
+   "largerThan": null,
+   "lh": 1.08,
+   "maxChars": 16,
+   "maxLines": 2,
+   "name": "Caption",
+   "order": 1,
+   "sample": "this oil changed my nights",
+   "sizeMax": 120,
+   "sizeMin": 80,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 94,
+   "today916": 94,
+   "todayFace": "Open Sans",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Spoken words on screen, page by page",
+   "weights": [
+    600,
+    500,
+    700
+   ],
+   "zones": {
+    "11": {
+     "h": 0.14,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.68
+    },
+    "45": {
+     "h": 0.12,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.68
+    },
+    "916": {
+     "h": 0.1,
+     "w": 0.755,
+     "x": 0.063,
+     "y": 0.506
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "caption_hook_word": {
+   "align": "center",
+   "cases": [
+    "upper",
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "hormozi.classic / single_word.hook: cap 3.0 to 3.4%, UPPER, stroke 6 to 7.",
+   "faces": [
+    "Assistant",
+    "Fredoka",
+    "Open Sans",
+    "Larken"
+   ],
+   "group": "Captions",
+   "largerThan": null,
+   "lh": 1,
+   "maxChars": 12,
+   "maxLines": 1,
+   "name": "Caption hook word",
+   "order": 2,
+   "sample": "Stop",
+   "sizeMax": 160,
+   "sizeMin": 112,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 115,
+   "today916": 115,
+   "todayFace": "Open Sans",
+   "tooLong": "shrink",
+   "tracking": 0,
+   "use": "Big single words in the first 2.5 to 3 s",
+   "weights": [
+    600,
+    800
+   ],
+   "zones": {
+    "11": {
+     "h": 0.18,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.38
+    },
+    "45": {
+     "h": 0.16,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.38
+    },
+    "916": {
+     "h": 0.13,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.33
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "claim": {
+   "align": "center",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "type block `claim`: cap 3.6%, 600, max 3 lines.",
+   "faces": [
+    "Open Sans",
+    "Assistant"
+   ],
+   "group": "Proof and claims",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 24,
+   "maxLines": 3,
+   "name": "Claim",
+   "order": 11,
+   "sample": "Visibly thicker hair in 4 weeks",
+   "sizeMax": 148,
+   "sizeMin": 92,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 129,
+   "today916": 129,
+   "todayFace": "Open Sans",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "A product claim line",
+   "weights": [
+    500,
+    600
+   ],
+   "zones": {
+    "11": {
+     "h": 0.18,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.38
+    },
+    "45": {
+     "h": 0.16,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.38
+    },
+    "916": {
+     "h": 0.13,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.33
+    }
+   }
+  },
+  "cta": {
+   "align": "center",
+   "cases": [
+    "sentence",
+    "title"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "type role cta: cap 2.6%, 700. Endcard has none.",
+   "faces": [
+    "Open Sans",
+    "Assistant"
+   ],
+   "group": "Offer",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 20,
+   "maxLines": 1,
+   "name": "CTA",
+   "order": 25,
+   "sample": "Shop the ritual",
+   "sizeMax": 120,
+   "sizeMin": 90,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 94,
+   "today916": 94,
+   "todayFace": "Open Sans",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Call to action line",
+   "weights": [
+    500,
+    700
+   ],
+   "zones": {
+    "11": {
+     "h": 0.14,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.68
+    },
+    "45": {
+     "h": 0.12,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.68
+    },
+    "916": {
+     "h": 0.1,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.49
+    }
+   }
+  },
+  "data_label": {
+   "align": "center",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion 3% of width; P9 counter label cap 1.8% UPPER.",
+   "faces": [
+    "Open Sans",
+    "Assistant",
+    "Inter"
+   ],
+   "group": "Proof and claims",
+   "largerThan": null,
+   "lh": 1.2,
+   "maxChars": 32,
+   "maxLines": 2,
+   "name": "Data label",
+   "order": 18,
+   "sample": "saw less hair fall",
+   "sizeMax": 84,
+   "sizeMin": 66,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 60,
+   "today916": 60,
+   "todayFace": "Open Sans",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Words under a number",
+   "weights": [
+    500
+   ],
+   "zones": {
+    "11": {
+     "h": 0.06,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.56
+    },
+    "45": {
+     "h": 0.05,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.54
+    },
+    "916": {
+     "h": 0.04,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.46
+    }
+   }
+  },
+  "data_number": {
+   "align": "center",
+   "cases": [
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion counter cap 7.5 to 9% of width; P9 counter cap 7%. Two systems disagree.",
+   "faces": [
+    "Bebas Neue",
+    "Open Sans",
+    "Montserrat"
+   ],
+   "group": "Proof and claims",
+   "largerThan": null,
+   "lh": 1,
+   "maxChars": 6,
+   "maxLines": 1,
+   "name": "Data number",
+   "order": 17,
+   "sample": "87%",
+   "sizeMax": 332,
+   "sizeMin": 158,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 186,
+   "today916": 186,
+   "todayFace": "Montserrat",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Counter or big % in a claim",
+   "weights": [
+    600
+   ],
+   "zones": {
+    "11": {
+     "h": 0.3,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.26
+    },
+    "45": {
+     "h": 0.26,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.28
+    },
+    "916": {
+     "h": 0.18,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.24
+    }
+   }
+  },
+  "endcard_headline": {
+   "align": "center",
+   "cases": [
+    "title",
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "product endcard: Newsreader 500, em 4% H on 9:16, 5% H on 4:5. Can run off the bottom.",
+   "faces": [
+    "Open Sans",
+    "Larken",
+    "Assistant"
+   ],
+   "group": "Endcard",
+   "largerThan": null,
+   "lh": 1.08,
+   "maxChars": 24,
+   "maxLines": 2,
+   "name": "Endcard headline",
+   "order": 26,
+   "sample": "Kumkumadi Night Serum",
+   "sizeMax": 140,
+   "sizeMin": 80,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 90,
+   "today916": 102,
+   "todayFace": "Newsreader",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Product name or line on the packshot",
+   "weights": [
+    500
+   ],
+   "zones": {
+    "11": {
+     "h": 0.14,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.68
+    },
+    "45": {
+     "h": 0.12,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.68
+    },
+    "916": {
+     "h": 0.1,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.49
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "endcard_offer_pill": {
+   "align": "center",
+   "cases": [
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "Inter 600 in a pill, em 3% H / 3.4% H; pill width guessed from character count.",
+   "faces": [
+    "Montserrat",
+    "Inter",
+    "Assistant"
+   ],
+   "group": "Endcard",
+   "largerThan": null,
+   "lh": 1,
+   "maxChars": 20,
+   "maxLines": 1,
+   "name": "Endcard offer pill",
+   "order": 28,
+   "sample": "Free mini over $60",
+   "sizeMax": 80,
+   "sizeMin": 64,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 61,
+   "today916": 77,
+   "todayFace": "Inter",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Offer inside a pill on the endcard",
+   "weights": [
+    500
+   ],
+   "zones": {
+    "11": {
+     "h": 0.055,
+     "w": 0.6,
+     "x": 0.2,
+     "y": 0.82
+    },
+    "45": {
+     "h": 0.045,
+     "w": 0.6,
+     "x": 0.2,
+     "y": 0.83
+    },
+    "916": {
+     "h": 0.035,
+     "w": 0.6,
+     "x": 0.2,
+     "y": 0.56
+    }
+   }
+  },
+  "endcard_sub_line": {
+   "align": "center",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "Inter 400, em 2.4% H / 2.9% H.",
+   "faces": [
+    "Inter"
+   ],
+   "group": "Endcard",
+   "largerThan": null,
+   "lh": 1.25,
+   "maxChars": 36,
+   "maxLines": 2,
+   "name": "Endcard sub line",
+   "order": 27,
+   "sample": "For brighter, even skin",
+   "sizeMax": 80,
+   "sizeMin": 64,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 52,
+   "today916": 62,
+   "todayFace": "Inter",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Benefit line under the headline",
+   "weights": [
+    400
+   ],
+   "zones": {
+    "11": {
+     "h": 0.055,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.875
+    },
+    "45": {
+     "h": 0.045,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.885
+    },
+    "916": {
+     "h": 0.035,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.605
+    }
+   }
+  },
+  "footnote_legal_source": {
+   "align": "center",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "type footnote 1.5% cap of frame height (lint floor); typemotion source line 1.5% of height.",
+   "faces": [
+    "Open Sans"
+   ],
+   "group": "Proof and claims",
+   "largerThan": null,
+   "lh": 1.25,
+   "maxChars": 60,
+   "maxLines": 3,
+   "name": "Footnote / legal / source",
+   "order": 13,
+   "sample": "*Self-assessment, 112 women, 4 weeks",
+   "sizeMax": 48,
+   "sizeMin": 44,
+   "smallerThan": "caption",
+   "status": "set",
+   "today45": 38,
+   "today916": 53,
+   "todayFace": "Open Sans",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Fine print, study source, disclaimer",
+   "weights": [
+    500,
+    400
+   ],
+   "zones": {
+    "11": {
+     "h": 0.055,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.875
+    },
+    "45": {
+     "h": 0.045,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.885
+    },
+    "916": {
+     "h": 0.035,
+     "w": 0.75,
+     "x": 0.064,
+     "y": 0.878
+    }
+   }
+  },
+  "hand_drawn_note": {
+   "align": "left",
+   "cases": [
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion annotate: Caveat 700, cap 4.5 to 5% of width.",
+   "faces": [
+    "Caveat"
+   ],
+   "group": "Product and callouts",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 20,
+   "maxLines": 2,
+   "name": "Hand-drawn note",
+   "order": 33,
+   "sample": "every night!",
+   "sizeMax": 144,
+   "sizeMin": 96,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 114,
+   "today916": 114,
+   "todayFace": "Caveat",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Handwritten note next to a stroke",
+   "weights": [
+    500
+   ],
+   "zones": {
+    "11": {
+     "h": 0.1,
+     "w": 0.39,
+     "x": 0.55,
+     "y": 0.3
+    },
+    "45": {
+     "h": 0.09,
+     "w": 0.39,
+     "x": 0.55,
+     "y": 0.3
+    },
+    "916": {
+     "h": 0.07,
+     "w": 0.36,
+     "x": 0.46,
+     "y": 0.3
+    }
+   }
+  },
+  "hook_headline": {
+   "align": "center",
+   "cases": [
+    "sentence",
+    "title"
+   ],
+   "donts": [],
+   "dos": [
+    "for larken use only 500 weight here"
+   ],
+   "engine": "type block `hook`: cap 3.2%, 700, max 3 lines, y 18% of safe zone. Rebuilt at 85% or 72% when crowded.",
+   "faces": [
+    "Larken",
+    "Open Sans",
+    "Assistant",
+    "Inter"
+   ],
+   "group": "Headlines",
+   "largerThan": null,
+   "lh": 1.08,
+   "maxChars": 22,
+   "maxLines": 3,
+   "name": "Hook headline",
+   "order": 3,
+   "sample": "Your hair is thirsty, not thin",
+   "sizeMax": 128,
+   "sizeMin": 112,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 115,
+   "today916": 115,
+   "todayFace": "Open Sans",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Opening line of the ad",
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "zones": {
+    "11": {
+     "h": 0.16,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.07
+    },
+    "45": {
+     "h": 0.14,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.07
+    },
+    "916": {
+     "h": 0.12,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.15
+    }
+   },
+   "larkenWeights": [
+    500
+   ]
+  },
+  "kicker_eyebrow": {
+   "align": "center",
+   "cases": [
+    "upper"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "type role kicker: cap 2.0%, 700, UPPER, tracking 120.",
+   "faces": [
+    "Open Sans",
+    "Assistant"
+   ],
+   "group": "Headlines",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 28,
+   "maxLines": 1,
+   "name": "Kicker / eyebrow",
+   "order": 7,
+   "sample": "NEW RITUAL",
+   "sizeMax": 90,
+   "sizeMin": 60,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 71,
+   "today916": 71,
+   "todayFace": "Open Sans",
+   "tooLong": "flag",
+   "tracking": 120,
+   "use": "Small line above a headline or number",
+   "weights": [
+    600,
+    500
+   ],
+   "zones": {
+    "11": {
+     "h": 0.055,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.065
+    },
+    "45": {
+     "h": 0.045,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.065
+    },
+    "916": {
+     "h": 0.035,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.145
+    }
+   }
+  },
+  "logo_sting_tagline": {
+   "align": "center",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "sting: Newsreader default weight, em 3.2% H, one line, no wrap.",
+   "faces": [
+    "Open Sans",
+    "Assistant"
+   ],
+   "group": "Endcard",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 32,
+   "maxLines": 1,
+   "name": "Logo sting tagline",
+   "order": 29,
+   "sample": "Ancient wisdom, modern ritual",
+   "sizeMax": 80,
+   "sizeMin": 64,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 57,
+   "today916": 83,
+   "todayFace": "Newsreader",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Tagline under the logo",
+   "weights": [
+    400
+   ],
+   "zones": {
+    "11": {
+     "h": 0.06,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.56
+    },
+    "45": {
+     "h": 0.05,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.54
+    },
+    "916": {
+     "h": 0.04,
+     "w": 0.75,
+     "x": 0.066,
+     "y": 0.464
+    }
+   }
+  },
+  "offer_kicker_event": {
+   "align": "center",
+   "cases": [
+    "upper",
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "offer: event cap 2.2%, deadline 2.1%, 'Up to' 0.21 x number.",
+   "faces": [
+    "Inter",
+    "Open Sans",
+    "Assistant"
+   ],
+   "group": "Offer",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 24,
+   "maxLines": 1,
+   "name": "Offer kicker / event",
+   "order": 21,
+   "sample": "BLACK FRIDAY",
+   "sizeMax": 96,
+   "sizeMin": 64,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 78,
+   "today916": 78,
+   "todayFace": "Open Sans",
+   "tooLong": "flag",
+   "tracking": 120,
+   "use": "BLACK FRIDAY, Up to, deadline lines",
+   "weights": [
+    700
+   ],
+   "zones": {
+    "11": {
+     "h": 0.055,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.065
+    },
+    "45": {
+     "h": 0.045,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.065
+    },
+    "916": {
+     "h": 0.035,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.145
+    }
+   }
+  },
+  "offer_number": {
+   "align": "center",
+   "cases": [
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "offer loud: number cap 11%; eu_mid cap 13% and shrinks to fit beside its kicker.",
+   "faces": [
+    "Larken",
+    "Bebas Neue",
+    "Inter"
+   ],
+   "group": "Offer",
+   "largerThan": null,
+   "lh": 1,
+   "maxChars": 5,
+   "maxLines": 1,
+   "name": "Offer number",
+   "order": 20,
+   "sample": "40%",
+   "sizeMax": 480,
+   "sizeMin": 320,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 403,
+   "today916": 403,
+   "todayFace": "Montserrat",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Big discount number",
+   "weights": [
+    600,
+    800
+   ],
+   "zones": {
+    "11": {
+     "h": 0.3,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.26
+    },
+    "45": {
+     "h": 0.26,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.28
+    },
+    "916": {
+     "h": 0.18,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.24
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "premium_sub_line": {
+   "align": "center",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion: 0.42 x the title size, Open Sans 600.",
+   "faces": [
+    "Assistant",
+    "Larken",
+    "Open Sans"
+   ],
+   "group": "Headlines",
+   "largerThan": null,
+   "lh": 1.2,
+   "maxChars": 36,
+   "maxLines": 1,
+   "name": "Premium sub line",
+   "order": 6,
+   "sample": "Kumkumadi night serum",
+   "sizeMax": 80,
+   "sizeMin": 60,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 46,
+   "today916": 46,
+   "todayFace": "Open Sans",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Small line under the premium title",
+   "weights": [
+    500,
+    400
+   ],
+   "zones": {
+    "11": {
+     "h": 0.06,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.3
+    },
+    "45": {
+     "h": 0.05,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.27
+    },
+    "916": {
+     "h": 0.04,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.3
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "premium_title": {
+   "align": "center",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion text: cap 5 to 6% of frame width (gate), Newsreader 400, no shrink.",
+   "faces": [
+    "Larken",
+    "Assistant"
+   ],
+   "group": "Headlines",
+   "largerThan": null,
+   "lh": 1.15,
+   "maxChars": 20,
+   "maxLines": 2,
+   "name": "Premium title",
+   "order": 5,
+   "sample": "Slow beauty, daily",
+   "sizeMax": 140,
+   "sizeMin": 90,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 110,
+   "today916": 110,
+   "todayFace": "Newsreader",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Calm serif title on premium skincare",
+   "weights": [
+    500,
+    400
+   ],
+   "zones": {
+    "11": {
+     "h": 0.17,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.13
+    },
+    "45": {
+     "h": 0.15,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.12
+    },
+    "916": {
+     "h": 0.11,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.19
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "price": {
+   "align": "center",
+   "cases": [
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "offer: number role cap 6%.",
+   "faces": [
+    "Inter",
+    "Bebas Neue",
+    "Larken",
+    "Montserrat"
+   ],
+   "group": "Offer",
+   "largerThan": null,
+   "lh": 1,
+   "maxChars": 8,
+   "maxLines": 1,
+   "name": "Price",
+   "order": 22,
+   "sample": "$29",
+   "sizeMax": 250,
+   "sizeMin": 190,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 220,
+   "today916": 220,
+   "todayFace": "Montserrat",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Offer price",
+   "weights": [
+    600,
+    800
+   ],
+   "zones": {
+    "11": {
+     "h": 0.14,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.68
+    },
+    "45": {
+     "h": 0.12,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.68
+    },
+    "916": {
+     "h": 0.1,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.49
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "qualifier": {
+   "align": "center",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "type role qualifier: cap 1.8%, 400.",
+   "faces": [
+    "Open Sans"
+   ],
+   "group": "Proof and claims",
+   "largerThan": null,
+   "lh": 1.2,
+   "maxChars": 40,
+   "maxLines": 2,
+   "name": "Qualifier",
+   "order": 12,
+   "sample": "in a 4 week user study",
+   "sizeMax": 72,
+   "sizeMin": 64,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 64,
+   "today916": 64,
+   "todayFace": "Open Sans",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Line that qualifies a claim",
+   "weights": [
+    400
+   ],
+   "zones": {
+    "11": {
+     "h": 0.06,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.56
+    },
+    "45": {
+     "h": 0.05,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.54
+    },
+    "916": {
+     "h": 0.04,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.46
+    }
+   }
+  },
+  "rating_and_count": {
+   "align": "center",
+   "cases": [
+    "upper",
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "rating: 0.72 x quote (full) or cap 2.2% (compact).",
+   "faces": [
+    "Open Sans"
+   ],
+   "group": "Proof and claims",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 24,
+   "maxLines": 1,
+   "name": "Rating and count",
+   "order": 16,
+   "sample": "4.8 (12,400 reviews)",
+   "sizeMax": 96,
+   "sizeMin": 72,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 78,
+   "today916": 78,
+   "todayFace": "Open Sans",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Stars with 4.8 (12,400 reviews)",
+   "weights": [
+    400,
+    600
+   ],
+   "zones": {
+    "11": {
+     "h": 0.055,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.065
+    },
+    "45": {
+     "h": 0.045,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.065
+    },
+    "916": {
+     "h": 0.035,
+     "w": 0.75,
+     "x": 0.066,
+     "y": 0.217
+    }
+   }
+  },
+  "review_quote": {
+   "align": "center",
+   "cases": [
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "rating block: quote role cap 3.0%, Newsreader 700, max 4 lines.",
+   "faces": [
+    "Larken",
+    "Open Sans",
+    "Assistant"
+   ],
+   "group": "Proof and claims",
+   "largerThan": null,
+   "lh": 1.18,
+   "maxChars": 26,
+   "maxLines": 3,
+   "name": "Review quote",
+   "order": 14,
+   "sample": "My hair stopped falling in 3 weeks",
+   "sizeMax": 120,
+   "sizeMin": 96,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 108,
+   "today916": 108,
+   "todayFace": "Newsreader",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Customer quote",
+   "weights": [
+    600,
+    700,
+    500
+   ],
+   "zones": {
+    "11": {
+     "h": 0.18,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.38
+    },
+    "45": {
+     "h": 0.16,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.38
+    },
+    "916": {
+     "h": 0.13,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.33
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "reviewer_name": {
+   "align": "left",
+   "cases": [
+    "title"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "max(0.55 x quote, 1.8% cap), UPPER, tracking 40.",
+   "faces": [
+    "Assistant",
+    "Open Sans"
+   ],
+   "group": "Proof and claims",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 24,
+   "maxLines": 1,
+   "name": "Reviewer name",
+   "order": 15,
+   "sample": "Priya, Verified buyer",
+   "sizeMax": 72,
+   "sizeMin": 56,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 64,
+   "today916": 64,
+   "todayFace": "Open Sans",
+   "tooLong": "flag",
+   "tracking": 40,
+   "use": "Name under the quote",
+   "weights": [
+    500
+   ],
+   "zones": {
+    "11": {
+     "h": 0.06,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.56
+    },
+    "45": {
+     "h": 0.05,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.54
+    },
+    "916": {
+     "h": 0.04,
+     "w": 0.75,
+     "x": 0.065,
+     "y": 0.543
+    }
+   }
+  },
+  "ring_or_bar_labels": {
+   "align": "center",
+   "cases": [
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion ring number 4.5 to 5.5%, bar labels 2 to 2.4% of width.",
+   "faces": [
+    "Open Sans",
+    "Montserrat",
+    "Bebas Neue",
+    "Assistant"
+   ],
+   "group": "Proof and claims",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 14,
+   "maxLines": 1,
+   "name": "Ring or bar labels",
+   "order": 19,
+   "sample": "Week 4",
+   "sizeMax": 104,
+   "sizeMin": 72,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 49,
+   "today916": 49,
+   "todayFace": "Open Sans",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Labels inside rings, bars, charts",
+   "weights": [
+    400,
+    600
+   ],
+   "zones": {
+    "11": {
+     "h": 0.1,
+     "w": 0.39,
+     "x": 0.55,
+     "y": 0.3
+    },
+    "45": {
+     "h": 0.09,
+     "w": 0.39,
+     "x": 0.55,
+     "y": 0.3
+    },
+    "916": {
+     "h": 0.07,
+     "w": 0.36,
+     "x": 0.46,
+     "y": 0.3
+    }
+   }
+  },
+  "split_screen_claim_panel": {
+   "align": "center",
+   "cases": [
+    "sentence"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "motion overlay: Newsreader 400, em 4 to 4.2% H in a fixed box (no overflow handling).",
+   "faces": [
+    "Larken",
+    "Assistant"
+   ],
+   "group": "Product and callouts",
+   "largerThan": null,
+   "lh": 1.15,
+   "maxChars": 24,
+   "maxLines": 3,
+   "name": "Split-screen claim panel",
+   "order": 34,
+   "sample": "Results you can see in 4 weeks",
+   "sizeMax": 96,
+   "sizeMin": 80,
+   "smallerThan": null,
+   "status": "draft",
+   "today45": 76,
+   "today916": 102,
+   "todayFace": "Newsreader",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Claim in its own calm panel",
+   "weights": [
+    400
+   ],
+   "zones": {
+    "11": {
+     "h": 0.14,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.68
+    },
+    "45": {
+     "h": 0.12,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.68
+    },
+    "916": {
+     "h": 0.1,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.49
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "statement_line": {
+   "align": "center",
+   "cases": [
+    "sentence",
+    "title",
+    "lower"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "type block `line`: cap 3.0%, 600, max 3 lines, centre.",
+   "faces": [
+    "Assistant",
+    "Inter",
+    "Open Sans"
+   ],
+   "group": "Headlines",
+   "largerThan": null,
+   "lh": 1.12,
+   "maxChars": 24,
+   "maxLines": 3,
+   "name": "Statement line",
+   "order": 4,
+   "sample": "Made for every night",
+   "sizeMax": 136,
+   "sizeMin": 90,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 108,
+   "today916": 108,
+   "todayFace": "Open Sans",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Main message line mid-film",
+   "weights": [
+    600
+   ],
+   "zones": {
+    "11": {
+     "h": 0.18,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.38
+    },
+    "45": {
+     "h": 0.16,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.38
+    },
+    "916": {
+     "h": 0.13,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.33
+    }
+   }
+  },
+  "struck_price": {
+   "align": "center",
+   "cases": [
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "qualifier cap 2.2%, 80% opacity.",
+   "faces": [
+    "Bebas Neue",
+    "Inter",
+    "Montserrat"
+   ],
+   "group": "Offer",
+   "largerThan": null,
+   "lh": 1,
+   "maxChars": 8,
+   "maxLines": 1,
+   "name": "Struck price",
+   "order": 23,
+   "sample": "$49",
+   "sizeMax": 140,
+   "sizeMin": 90,
+   "smallerThan": "price",
+   "status": "set",
+   "today45": 78,
+   "today916": 78,
+   "todayFace": "Open Sans",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Was price, struck through",
+   "weights": [
+    500,
+    400
+   ],
+   "zones": {
+    "11": {
+     "h": 0.06,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.56
+    },
+    "45": {
+     "h": 0.05,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.54
+    },
+    "916": {
+     "h": 0.04,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.46
+    }
+   }
+  },
+  "text_behind_subject": {
+   "align": "center",
+   "cases": [
+    "as_written",
+    "upper",
+    "title"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "P8.4 depth headline em 10% H on 9:16, 7% on 4:5; composite layer 200 px absolute.",
+   "faces": [
+    "Inter",
+    "Newsreader",
+    "Open Sans",
+    "Larken",
+    "Assistant",
+    "Bebas Neue"
+   ],
+   "group": "Headlines",
+   "largerThan": null,
+   "lh": 1,
+   "maxChars": 10,
+   "maxLines": 1,
+   "name": "Text behind subject",
+   "order": 10,
+   "sample": "Glow",
+   "sizeMax": 352,
+   "sizeMin": 230,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 126,
+   "today916": 256,
+   "todayFace": "Newsreader",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Big word behind the person or product",
+   "weights": [
+    600,
+    700
+   ],
+   "zones": {
+    "11": {
+     "h": 0.3,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.26
+    },
+    "45": {
+     "h": 0.26,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.28
+    },
+    "916": {
+     "h": 0.18,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.24
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "text_on_path_band": {
+   "align": "center",
+   "cases": [
+    "upper"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion on-path: cap 2.6% of width default, gate 2.5 to 3.2%, Montserrat 800, tracking 0.04 em.",
+   "faces": [
+    "Inter",
+    "Montserrat",
+    "Assistant"
+   ],
+   "group": "Offer",
+   "largerThan": null,
+   "lh": 1,
+   "maxChars": 40,
+   "maxLines": 1,
+   "name": "Text on path band",
+   "order": 24,
+   "sample": "FREE GIFT  FREE GIFT",
+   "sizeMax": 90,
+   "sizeMin": 63,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 60,
+   "today916": 60,
+   "todayFace": "Montserrat",
+   "tooLong": "flag",
+   "tracking": 40,
+   "use": "Tickers, gift ring, ribbon text",
+   "weights": [
+    700,
+    500
+   ],
+   "zones": {
+    "11": {
+     "h": 0.07,
+     "w": 1,
+     "x": 0,
+     "y": 0.6
+    },
+    "45": {
+     "h": 0.06,
+     "w": 1,
+     "x": 0,
+     "y": 0.6
+    },
+    "916": {
+     "h": 0.045,
+     "w": 1,
+     "x": 0,
+     "y": 0.43
+    }
+   }
+  },
+  "type_as_image_word": {
+   "align": "center",
+   "cases": [
+    "upper"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion matte: cap 10 to 20% of width, Bebas / Playfair 900 / Montserrat 900.",
+   "faces": [
+    "Inter",
+    "Open Sans",
+    "Playfair Display",
+    "Assistant"
+   ],
+   "group": "Headlines",
+   "largerThan": null,
+   "lh": 0.92,
+   "maxChars": 7,
+   "maxLines": 2,
+   "name": "Type as image word",
+   "order": 9,
+   "sample": "OILyy",
+   "sizeMax": 420,
+   "sizeMin": 274,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 274,
+   "today916": 274,
+   "todayFace": "Playfair Display",
+   "tooLong": "shrink",
+   "tracking": 0,
+   "use": "Footage inside the letters",
+   "weights": [
+    800,
+    900
+   ],
+   "zones": {
+    "11": {
+     "h": 0.3,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.26
+    },
+    "45": {
+     "h": 0.26,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.28
+    },
+    "916": {
+     "h": 0.18,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.24
+    }
+   }
+  },
+  "ui_mockup_body": {
+   "align": "center",
+   "cases": [
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "ui.py: body 2.8 to 3.0 u of the phone width.",
+   "faces": [
+    "Inter"
+   ],
+   "group": "Product and callouts",
+   "largerThan": null,
+   "lh": 1.3,
+   "maxChars": 40,
+   "maxLines": 3,
+   "name": "UI mockup body",
+   "order": 36,
+   "sample": "Free gift added to your order",
+   "sizeMax": 56,
+   "sizeMin": 48,
+   "smallerThan": null,
+   "status": "draft",
+   "today45": 34,
+   "today916": 34,
+   "todayFace": "Inter",
+   "tooLong": "wrap",
+   "tracking": 0,
+   "use": "Body text inside phone screens",
+   "weights": [
+    400
+   ],
+   "zones": {
+    "11": {
+     "h": 0.09,
+     "w": 0.52,
+     "x": 0.24,
+     "y": 0.49
+    },
+    "45": {
+     "h": 0.08,
+     "w": 0.52,
+     "x": 0.24,
+     "y": 0.48
+    },
+    "916": {
+     "h": 0.06,
+     "w": 0.46,
+     "x": 0.22,
+     "y": 0.36
+    }
+   }
+  },
+  "ui_mockup_heading": {
+   "align": "center",
+   "cases": [
+    "as_written"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "ui.py: units of the phone width (0.6 W); headings 3.6 to 6.4 u.",
+   "faces": [
+    "Inter"
+   ],
+   "group": "Product and callouts",
+   "largerThan": null,
+   "lh": 1.3,
+   "maxChars": 30,
+   "maxLines": 1,
+   "name": "UI mockup heading",
+   "order": 35,
+   "sample": "Order summary",
+   "sizeMax": 72,
+   "sizeMin": 56,
+   "smallerThan": null,
+   "status": "draft",
+   "today45": 52,
+   "today916": 52,
+   "todayFace": "Inter",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Titles inside phone screens (reviews, checkout)",
+   "weights": [
+    700
+   ],
+   "zones": {
+    "11": {
+     "h": 0.08,
+     "w": 0.52,
+     "x": 0.24,
+     "y": 0.4
+    },
+    "45": {
+     "h": 0.07,
+     "w": 0.52,
+     "x": 0.24,
+     "y": 0.4
+    },
+    "916": {
+     "h": 0.05,
+     "w": 0.46,
+     "x": 0.22,
+     "y": 0.3
+    }
+   }
+  },
+  "variable_font_word": {
+   "align": "center",
+   "cases": [
+    "as_written",
+    "sentence",
+    "lower",
+    "title"
+   ],
+   "donts": [],
+   "dos": [],
+   "engine": "typemotion variable: cap 5% of width.",
+   "faces": [
+    "Larken",
+    "Open Sans",
+    "Montserrat",
+    "Assistant"
+   ],
+   "group": "Headlines",
+   "largerThan": null,
+   "lh": 1.1,
+   "maxChars": 14,
+   "maxLines": 1,
+   "name": "Variable font word",
+   "order": 8,
+   "sample": "SOFTER",
+   "sizeMax": null,
+   "sizeMin": null,
+   "smallerThan": null,
+   "status": "set",
+   "today45": 103,
+   "today916": 103,
+   "todayFace": "Montserrat",
+   "tooLong": "flag",
+   "tracking": 0,
+   "use": "Animated weight or width word",
+   "weights": [
+    700,
+    500,
+    600
+   ],
+   "zones": {
+    "11": {
+     "h": 0.18,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.38
+    },
+    "45": {
+     "h": 0.16,
+     "w": 0.88,
+     "x": 0.06,
+     "y": 0.38
+    },
+    "916": {
+     "h": 0.13,
+     "w": 0.75,
+     "x": 0.07,
+     "y": 0.33
+    }
+   },
+   "larkenWeights": [
+    400,
+    500,
+    600
+   ]
+  }
+ }
+}

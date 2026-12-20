@@ -1,0 +1,15 @@
+{
+  "about": "Limits of the stereo check (stereocheck.py): each channel of an export from Premiere against the reference Luigi rendered. Data, not code.",
+  "max_lag_ms": 50.0,
+  "mono_corr": 0.98,
+  "own_min": 0.9,
+  "own_ratio": 2.0,
+  "balance_tol_db": 1.0,
+  "sources": {
+    "max_lag_ms": "how far the export may be shifted against the reference before the channels are matched. AAC's priming frame is 1024 samples (21.3 ms at 48 kHz); 50 ms covers it with room.",
+    "mono_corr": "a reference whose L/R correlation is at or above this has no sides to tell apart (a dual-mono dialogue file reads 0.9999): each export channel must still follow it (own_min) and keep the balance, but which side is which is not judged. Below it, each side must follow its own side alone.",
+    "own_min": "each export channel's correlation with its own reference channel. Measured on 14 Dec 2026 with ffmpeg's AAC at 320 kbps (the bitrate of the export preset compare uses, Match Source High bitrate) on three music-like mixes: 0.996 to 0.9998 when unchanged.",
+    "own_ratio": "the mismatch with the other side (1 - other) must be at least this many times the mismatch with its own (1 - own). Same measure: 33 to 62 times when unchanged; dual mono, sides summed and swapped sides all read under 1.2. Not tuned for lower bitrates: at 128 kbps a mix with sides correlated at 0.97 read 1.8, a false fail.",
+    "balance_tol_db": "the two channels' level changes against the reference must agree within this. A one-sided change of 2 dB or 6 dB fails; the same change on both sides passes (the loudness compare judges that). AAC at 320 kbps moved the balance by under 0.1 dB on an unchanged mix."
+  }
+}

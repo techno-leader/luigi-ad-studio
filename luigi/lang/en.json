@@ -1,0 +1,47 @@
+{
+  "_about": "English: the words and patterns the editor reads an English transcript with. roles: the words that score a line for each role in the rule-based draft. intro: lines that open a video; closing: lines that end one (B6 pilot review, 7 Dec 2026). product_words: generic words in a product's name that are not its name (a name such as 'X Body Lotion' is checked on screen as 'X'). container_words: what the product comes in, from whole words in its name; the word that comes last wins (the detector's prompt); a brand pack's product entry may name its container itself. dictionary: ordinary words, so similarity never turns one into a brand name (en_words.txt.gz: Webster's Second International, 1934, copyright lapsed, as shipped in BSD's /usr/share/dict/web2, lower-cased). caption_i_forms: the pronoun I in its forms, kept upper case on captions; caption_weak_end: words a caption page should not end on; caption_object_start: object pronouns kept on the page of their verb. howto: what makes a brief a how-to. list_and: the word that joins products in an offer.",
+  "sentence_end": "[.!?…]+[\"'”’)\\]]*$",
+  "roles": {
+    "hook_open": ["okay", "ok", "so", "stop", "look", "listen", "wait", "if you", "did you", "do you", "have you", "i didn't", "i never", "i have found",
+                  "i found", "this is", "you need", "nobody", "the secret", "my skin", "let me", "i can't", "i cannot"],
+    "hook": ["best", "obsessed", "never", "can't", "secret", "honestly", "believe", "game changer", "finally", "wish", "shocked", "favourite", "favorite"],
+    "problem": ["dry", "crepey", "dull", "tired", "wrinkle", "wrinkles", "sagging", "loose", "itchy", "rough", "pain", "struggle", "struggled", "hate",
+                "hated", "problem", "issue", "used to", "before", "tried everything", "nothing worked", "embarrassed", "worried", "couldn't"],
+    "proof": ["after", "weeks", "week", "days", "noticed", "notice", "now", "feels", "feel", "looks", "results", "difference", "firm", "firmer", "smooth",
+              "smoother", "soft", "softer", "glow", "glowing", "love", "works", "worked", "changed", "since", "compliments", "hydrated", "better"],
+    "product": ["ingredient", "ingredients", "formula", "apply", "use", "using", "texture", "absorbs", "smell", "smells", "scent", "lotion", "cream",
+                "oil", "serum", "mask", "resin", "bottle", "herbal", "made with", "contains"],
+    "cta": ["link", "try it", "try this", "get yours", "grab", "shop", "order", "check it out", "check them out", "go get", "you need this",
+            "recommend", "discount", "code", "give it a try", "worth it", "you won't regret"],
+    "step": ["first", "then", "next", "now", "add", "mix", "pour", "stir", "step", "finally", "after that", "take", "put", "start", "cup", "spoon", "minutes"]
+  },
+  "intro": [
+    "\\b(?:hi|hey|hello)\\s+(?:everyone|everybody|guys|there|friends)\\b",
+    "\\b(?:so\\s+)?today,?\\s+i(?:'m|\\s+am)\\s+(?:sharing|going\\s+to|gonna|showing)",
+    "\\bi\\s+want(?:ed)?\\s+to\\s+(?:share|show)\\b",
+    "\\bwelcome\\s+back\\b", "\\bmeet\\s+the\\b", "\\bget\\s+ready\\s+with\\s+me\\b", "\\bstory\\s+time\\b", "\\b(?:so\\s+)?first\\s+up\\b"
+  ],
+  "closing": [
+    "\\bsells?\\s+out\\b", "\\bselling\\s+out\\b", "\\bsold\\s+out\\b", "\\bget\\s+(?:yours|it\\s+now)\\b", "\\bgrab\\s+(?:yours|one)\\b",
+    "\\blink\\s+(?:below|in)\\b", "\\bshop\\s+now\\b", "\\bdon'?t\\s+blame\\s+me\\b", "\\bthank\\s+you\\b", "\\byou(?:'ve|\\s+have)?\\s+got\\s+to\\s+try\\b",
+    "\\b(?:10|ten)\\s+out\\s+of\\s+(?:10|ten)\\b", "\\btry\\s+it\\s+(?:for\\s+)?yourself\\b", "\\bi\\s+(?:highly\\s+)?recommend\\b",
+    "\\bcheck\\s+(?:it|them)\\s+out\\b", "\\bworth\\s+(?:trying|exploring)\\b", "\\bthank\\s+me\\s+later\\b", "\\bwhat\\s+are\\s+you\\s+waiting\\s+for\\b"
+  ],
+  "product_words": ["lotion", "oil", "serum", "cream", "booster", "body", "face", "neck", "eye", "daily", "glow", "and", "the", "of", "for", "with",
+                    "contour", "spring", "youth", "amplified", "pro", "a", "ml", "drops", "tint", "balm", "mask", "gel", "wash", "cleanser", "toner",
+                    "hair", "shampoo", "conditioner", "scrub", "soap", "spray", "mist", "essence", "powder", "capsules", "tea", "elixir", "dew"],
+  "container_words": [["tube", ["eye cream", "under-eye cream", "eye gel"]],
+                      ["bottle", ["oil", "lotion", "serum", "elixir", "booster", "dew", "essence", "toner", "wash", "cleanser"]],
+                      ["jar", ["cream", "crème", "creme", "butter", "mask", "balm"]]],
+  "container_default": "bottle",
+  "dictionary": "en_words.txt.gz",
+  "fuzzy_names": true,
+  "caption_i_forms": ["i", "i'm", "i've", "i'll", "i'd"],
+  "caption_weak_end": ["a", "an", "the", "and", "or", "but", "to", "of", "for", "with", "my", "your", "our", "his", "her", "their", "its", "so", "i",
+                       "very", "just", "is", "are", "was", "that", "this", "if", "than"],
+  "caption_object_start": ["it", "them", "him", "her", "me", "us", "you", "this", "that", "these", "those"],
+  "howto": ["\\b(?:how[- ]to|recipe|tutorial|step[- ]by[- ]step|walk ?through)\\b"],
+  "sequel_start": ["and also", "also", "another one", "and another one", "the next one", "next up", "the second one", "the second product", "my second", "the third one", "the third product", "my third", "and finally", "last but not least", "on top of that"],
+  "demo_cue": ["let me show you", "i'm going to show you how", "show you how i", "look at the texture", "look at this texture", "see the texture", "i'm going to apply", "let me apply", "watch me apply", "how i apply", "massage it in", "rub it in", "blend it in"],
+  "list_and": ["and"]
+}

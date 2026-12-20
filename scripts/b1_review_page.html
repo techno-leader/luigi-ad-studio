@@ -1,0 +1,255 @@
+<title>Luigi B1 Design Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* layout: one reading column of decision cards, a sticky tally bar at the foot */
+:root{
+  --bg:#f4f5f2; --panel:#ffffff; --fg:#1b1f1d; --muted:#5e6662; --line:#d8dcd6;
+  --accent:#28626f; --accent-ink:#ffffff; --rec:#e3efe9; --rec-ink:#24563f; --chip:#e9ece7; --code:#eef1ec;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131615; --panel:#1b1f1e; --fg:#e6e9e6; --muted:#a0a8a3; --line:#2f3533;
+  --accent:#73b9c7; --accent-ink:#0e1a1d; --rec:#1f2f28; --rec-ink:#8fd0ae; --chip:#252a28; --code:#212624; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131615; --panel:#1b1f1e; --fg:#e6e9e6; --muted:#a0a8a3; --line:#2f3533;
+  --accent:#73b9c7; --accent-ink:#0e1a1d; --rec:#1f2f28; --rec-ink:#8fd0ae; --chip:#252a28; --code:#212624; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+.wrap{max-width:900px;margin:0 auto;padding-block:28px 140px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header h1{font:600 clamp(28px,5vw,40px)/1.1 var(--display);margin:0 0 8px;text-wrap:balance}
+header p{margin:0 0 8px;color:var(--muted);max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:500 12px var(--mono);background:var(--chip);padding:3px 8px;border-radius:4px;color:var(--muted)}
+h2{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 0}
+.progress{font:500 13px var(--mono);color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h3{margin:0;font:600 18px/1.3 var(--body);text-wrap:balance}
+.card h3 .tag{font:500 12px var(--mono);color:var(--accent);margin-right:8px}
+.card p{margin:0;max-width:72ch}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.opt{border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.opt.rec{background:var(--rec);border-color:transparent}
+.opt b{display:block;font-weight:600;margin-bottom:2px}
+.opt .r{font:500 11px var(--mono);color:var(--rec-ink);letter-spacing:.05em;text-transform:uppercase}
+pre{margin:0;background:var(--code);border-radius:6px;padding:10px 12px;overflow-x:auto;font:12.5px/1.5 var(--mono)}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{font:500 14px var(--body);padding:7px 16px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.picks button:focus-visible,textarea:focus-visible,.mic:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.picks button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.note{display:flex;gap:8px;align-items:flex-start}
+textarea{flex:1;min-width:0;min-height:60px;resize:vertical;font:14px/1.5 var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.mic{font:500 13px var(--body);padding:8px 12px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;white-space:nowrap}
+.mic.on{background:var(--accent);color:var(--accent-ink)}
+.status{font:12px var(--mono);color:var(--muted);min-height:1em}
+.final{border:2px solid var(--accent)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>B1: the shared project and job foundation</h1>
+    <p>The design for B1 of the Luigi build plan: one project that the CLI, the review app, the assistant and agents over MCP all edit, with reversible changes and jobs that survive a restart and trace every final back to one exact project revision. Nothing is built yet.</p>
+    <p>Each card is one decision. The shaded option is the one I recommend. Pick an option (or "Change" on the summary cards) and add a comment where you want something different. Building starts after the last card.</p>
+    <div class="meta">
+      <span class="chip">Full design: docs/B1_DESIGN.md (branch claude/b1-project-jobs-c70a63)</span>
+      <span class="chip">SQLite on local disk, never OneDrive</span>
+      <span class="chip">Frames on a rational rate, no floats</span>
+      <span class="chip">B0 ledger stays the money authority</span>
+    </div>
+  </header>
+  <div class="progress" id="progress">Loading your saved picks…</div>
+  <div id="list"></div>
+</div>
+<div class="bar"><div class="in"><span id="barText" class="notice">Nothing picked yet.</span></div></div>
+
+<script>
+const CARDS=[
+{sec:"The demo B1 must pass"},
+{id:"b1_demo",tag:"Goal",title:"What done means",picks:["Looks right","Change"],
+ ask:"A test and a short script with no screen: open a project from the CLI, replace one shot, edit one caption, undo that caption edit, start a render, kill the worker mid-render, restart it, and get a final whose manifest names the exact revision (number and SHA-256) it was made from. Finished stages and paid calls are not repeated after the restart."},
+
+{sec:"Storage and the project model"},
+{id:"b1_d1",tag:"D1",title:"Where the state lives",
+ ask:"The live database and media must sit on the local disk. Which home?",
+ opts:[{k:"A",t:"One database per workspace",d:"<workspace>/.luigi/state.db next to luigi.json, brands/ and projects/. Each project's media, derived files, jobs and renders under projects/<slug>/. The old Builder's projects share the same workspace.",rec:true},
+       {k:"B",t:"One database per machine",d:"~/Library/Application Support/Luigi/state.db with its own projects folder, separate from the existing workspace."},
+       {k:"C",t:"One database per project",d:"Simplest to copy, but jobs, locks and the queue would be split across files."}]},
+{id:"b1_d2",tag:"D2",title:"How revisions are stored",
+ ask:"A 30 to 60 second ad is a few hundred items.",
+ opts:[{k:"A",t:"Whole document per revision, plus a typed change log",d:"Every accepted batch writes an immutable revision with the full JSON document and its SHA-256. Undo and reopen are trivial, and \"the exact project version\" is a hash anyone can recompute.",rec:true},
+       {k:"B",t:"Normalised tables with row versions",d:"More queryable, a lot more code, and undo becomes reconstructing rows."}]},
+{id:"b1_d3",tag:"D3",title:"Timing",
+ ask:"The plan asks for rational time with no float drift.",
+ opts:[{k:"A",t:"Integer frames on a rational rate",d:"Timeline ranges in sequence frames (rate \"30/1\" or \"30000/1001\"), source ranges in the asset's own frames, audio placements in 48 kHz samples. Seconds only at the edges (EDL, SRT, display).",rec:true},
+       {k:"B",t:"Rational seconds everywhere",d:"Times stored as fractions such as \"7/2\". Exact too, but editors, FCP7 XML and Premiere count in frames."}]},
+{id:"b1_d4",tag:"D4",title:"Timeline model",
+ ask:"ADOBE-00 showed Premiere does not ripple a scripted extend.",
+ opts:[{k:"A",t:"Absolute positions, ripple as an option",d:"Every item has its own timeline range. Trim and remove take ripple: true and shift everything later on unlocked tracks in the same batch. Maps one to one onto FCP7 XML and gives B3 the list of shifted clips.",rec:true},
+       {k:"B",t:"Magnetic primary storyline",d:"V1 has no gaps by construction and other items anchor to a V1 item. Safer for agents, but a second model to translate for Premiere."}]},
+{id:"b1_d5",tag:"D5",title:"Captions",
+ ask:"Caption text cannot be edited in Premiere by script, so Luigi owns it.",
+ opts:[{k:"A",t:"Caption pages are project items",d:"Each page has a stable id, text, range and word times, created from transcript evidence with the type capability's own pagination. At render the page starts go to type as hard breaks, so the render pages exactly as the project says; a check flags any page type had to split.",rec:true},
+       {k:"B",t:"Transcript evidence plus text overrides",d:"Smaller documents, but an agent cannot point at \"caption 4\" by id, and edits can drift when the transcript is re-run."}]},
+{id:"b1_schema",tag:"Schema",title:"The document shape",picks:["Looks right","Change"],
+ ask:"Project, assets (stable id, SHA-256, original path, stored copy, rate, VFR flag, proxy, rights from the licence registry), tracks V1 V2 G1 T1 A1 A2 A3, items, captions, titles, motion, sound, deliverables, protected constraints, and the policy versions. Evidence, jobs, checks and spend are database tables.",
+ pre:`"items": {"itm_8f…": {
+   "track": "V1", "label": "hook", "asset": "ast_2c…",
+   "src": {"in": 3, "out": 174}, "tl": {"in": 0, "out": 171},
+   "audio": {"from": "self", "role": "dialogue"},
+   "effects": [{"id": "eff_…", "cap": "colour", "params": {"look": "warm"}, "on": true}]}},
+"captions": {"cap_41…": {"tl": {"in": 12, "out": 70},
+   "text": "My skin felt like paper", "words": [...], "from": "evd_…"}},
+"constraints": {"con_…": {"target": {"item": "itm_…"}, "property": "text",
+   "allow": [], "instruction": "keep the quote word for word", "by": "ravindra"}}`},
+
+{sec:"Changes"},
+{id:"b1_ops",tag:"Ops",title:"Typed operations and batches",picks:["Looks right","Change"],
+ ask:"Agents propose typed operations; the service validates the whole batch and applies it as one new revision, or nothing. Each batch stores its operations, their inverse, the affected ids, a plain-language diff, the reason and the actor. Undo applies the inverse as a new revision. Protected items refuse operations their constraint does not allow, and only a person can remove a constraint.",
+ pre:`asset.add   item.insert   item.remove   item.replace_source   item.trim   item.move
+effect.add / set / remove   caption.set_text   caption.retime   captions.from_transcript
+title.*   motion.*   sound.set_music   sfx.*   deliverable.set   constraint.add / remove
+
+diff: Shot 'hook' (itm_8f…): IMG_7523 0:00.10 to 0:05.80 -> IMG_7531 0:01.00 to 0:06.70`},
+{id:"b1_d6",tag:"D6",title:"A write against an old revision",
+ ask:"An agent sends a batch expecting revision 7, but the head is now 8.",
+ opts:[{k:"A",t:"Reject every stale write",d:"Nothing applied. The caller gets the head revision, the batches since 7 with their diffs, and the current state of the ids it touched, then re-reads and resubmits.",rec:true},
+       {k:"B",t:"Auto-rebase when nothing overlaps",d:"Applied if the batch touches none of the ids changed since. Saves a round trip, but \"no overlap\" can still be wrong (two agents retiming neighbours). Could come later as an opt-in flag."}]},
+{id:"b1_d7",tag:"D7",title:"Process model",
+ ask:"How do the CLI, and later the MCP server and review app, reach the project?",
+ opts:[{k:"A",t:"A library over SQLite, plus one worker",d:"Every client opens the database directly (WAL, short write transactions). Jobs run in a luigi worker process that claims them with a lease and heartbeat; the CLI starts one when none is alive. MCP (B4) and the review app (B5) wrap the same functions.",rec:true},
+       {k:"B",t:"A local daemon that owns the database",d:"One process on 127.0.0.1 serving HTTP to every client. B5 will want live updates from something like this, and can add it over the library later."}]},
+
+{sec:"Jobs and money"},
+{id:"b1_jobs",tag:"Jobs",title:"Job states, stages and status",picks:["Looks right","Change"],
+ ask:"A job pins its input revision and hash at submit time and never reads the head again. Each stage has a checkpoint, a one-line story, previews and timings: what the B4 job card and MCP Tasks need (job id at once, staged status, early previews, decisions waiting). Readiness is separate from state: a completed render with a failed required check says ready: false.",
+ pre:`queued -> running -> completed
+running -> waiting_for_input -> running     (blocking decision answered)
+running -> cancel_requested -> cancelled    (at the next stage boundary)
+running -> failed | outcome_unknown
+worker died (lease expired) -> queued, finished stages skipped, subruns are cache hits
+
+render stages: materialise (shot list) -> effects (contact sheet) -> deliver -> checks -> publish`},
+{id:"b1_d8",tag:"D8",title:"After a restart, a paid call's result is unknown",
+ ask:"The worker died after submitting a paid call. An intent row is always written before any paid submission.",
+ opts:[{k:"A",t:"Poll the provider where it gives a request id",d:"fal returns status and result URLs; the stored request id is polled and the result collected. Where that is not possible the job goes to outcome_unknown, the ledger hold stays counted, and a person reconciles. Never resubmitted.",rec:true},
+       {k:"B",t:"Always park in outcome_unknown",d:"Simpler: every unconfirmed paid call waits for a person, even when the provider could have told us."}]},
+{id:"b1_d9",tag:"D9",title:"Spend reservations",
+ ask:"B0 rebuilt the ledger as a file-locked reservations sidecar.",
+ opts:[{k:"A",t:"The B0 ledger stays the authority",d:"A spend table links each job stage to its ledger hold id, the cache key as idempotency key, the provider request id and a state (reserved, submitted, settled, released, unknown).",rec:true},
+       {k:"B",t:"Move reservations into SQLite",d:"One transactional store, but rewrites the B0 code that was just fixed and tested."}]},
+
+{sec:"Engine, legacy and transfer"},
+{id:"b1_adapter",tag:"Adapter",title:"How a revision becomes a render",picks:["Looks right","Change"],
+ ask:"One revision becomes one deliver call: V1 items are EDL events, V2 cutaways, assets fill v1 to v12, caption pages become the words file and hard breaks, titles go to type.titles, motion to m1 to m4, music and SFX to sound, deliverables to aspects (9:16 only unless asked). Item effects run their capability first (colour wired end to end in B1; others report skipped). Limits (12 sources, 4 motion layers) are refused at edit time. A per-cache-key lock stops two identical calls from computing twice. Each render writes handoff.json: revision and hash, assets, package files, item-to-XML map, native vs rendered layers, and the ADOBE-00 limitations."},
+{id:"b1_d10",tag:"D10",title:"The old Builder path",
+ ask:"The web studio's film JSON path does not call the editing engine at all.",
+ opts:[{k:"A",t:"Wrap it",d:"Import EDL JSON fully. Import film JSON as a project holding the spec verbatim, with shots as visible V1 items, rendered by Builder.make as a durable job stage and labelled legacy rules. The studio submits jobs through the service instead of its own thread.",rec:true},
+       {k:"B",t:"Convert film JSON fully now",d:"Re-implement the style renderers on the new model. Better after B6 shows which styles survive."}]},
+{id:"b1_d11",tag:"D11",title:"Incremental rendering",
+ ask:"Plan item B1.6: a caption fix should not redo unrelated work.",
+ opts:[{k:"A",t:"Rely on the capability cache in B1",d:"A caption edit re-runs deliver, but conform, transcript and picture are cache hits; type and sound re-run. A real dependency graph comes later, once render times are measured.",rec:true},
+       {k:"B",t:"Build the dependency graph in B1",d:"Invalidate only the graphics and mix for the touched range. More code now for time not yet measured."}]},
+{id:"b1_snapshot",tag:"Snapshot",title:"Portable snapshots",picks:["Looks right","Change"],
+ ask:"luigi project export writes a bundle: manifest (every file with path, bytes, SHA-256), the project document at one revision, its history, media (or checksums only with --by-reference) and optionally one render. luigi project import relinks every asset by checksum from the bundle and given folders, and stops for confirmation when something is missing or a name matches with a different checksum. Bundles can go to OneDrive with ditto --noclone; the live database never does."},
+
+{sec:"Code and order of work"},
+{id:"b1_d12",tag:"D12",title:"Where the code goes",
+ opts:[{k:"A",t:"luigi/project and luigi/jobs",d:"project: schema, timebase, ids, store, ops, service, snapshot, legacy. jobs: store, worker, render (the engine adapter), checks, handoff. Existing modules change only at contract.run (the lock) and web/server.py (submit jobs).",rec:true},
+       {k:"B",t:"One luigi/studio package",d:"Everything new in one place; the plan's later luigi/agent and luigi/integrations/mcp would sit beside it."}]},
+{id:"b1_d13",tag:"D13",title:"CLI",
+ opts:[{k:"A",t:"Extend luigi project, add luigi job and luigi worker",d:"project open, show, edit --expect N --ops, replace-shot, caption, undo, history, render (prints the job id at once), import-edl, import-film, export, import. job list, status, wait, cancel, answer, reconcile.",rec:true},
+       {k:"B",t:"A new command group",d:"For example luigi p ..., leaving luigi project for the old workspace projects."}]},
+{id:"b1_slices",tag:"Slices",title:"Build order",picks:["Looks right","Change"],
+ ask:"One PR, small commits, tests and ruff before each push.",
+ pre:`1  schema and store      ids, timebase, document, SQLite, migrations, revision hashes, fixtures
+2  change service        operations and inverses, atomic batches, diffs, undo, conflicts, constraints, CLI
+3  durable jobs          states, worker leases and recovery, checkpoints, decisions, cancel, spend rows
+4  engine adapter        revision to deliver, colour effect, caption breaks, checks, handoff, cache-key lock
+5  legacy import         EDL JSON and film JSON through the shared path; studio submits jobs
+6  portable snapshot     export, import, relink by checksum, confirm when ambiguous
+7  demo                  tests/test_b1_demo.py and scripts/b1_demo.py`},
+
+{id:"b1_decision",final:true,title:"Decision",ask:"Build B1 as designed (with your picks and comments above), or rework the design first?",picks:["Build B1","Rework design"]}
+];
+const DECISION="b1_decision";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state={}; let db=null, dict=null, me=null, activeMic=null, loaded=false;
+const real=CARDS.filter(c=>c.id);
+
+function render(){
+  const list=document.getElementById("list");
+  for(const c of CARDS){
+    if(c.sec){const h=document.createElement("h2");h.textContent=c.sec;list.appendChild(h);continue;}
+    const el=document.createElement("section"); el.className="card"+(c.final?" final":""); el.id=c.id;
+    const picks=c.picks||(c.opts||[]).map(o=>o.k);
+    const opts=(c.opts||[]).map(o=>`<div class="opt${o.rec?" rec":""}">${o.rec?'<span class="r">Recommended</span>':""}<b>${esc(o.k)}. ${esc(o.t)}</b>${esc(o.d)}</div>`).join("");
+    el.innerHTML=`<h3>${c.tag?`<span class="tag">${esc(c.tag)}</span>`:""}${esc(c.title)}</h3>
+      ${c.ask?`<p>${esc(c.ask)}</p>`:""}
+      ${c.pre?`<pre>${esc(c.pre)}</pre>`:""}
+      ${opts?`<div class="opts">${opts}</div>`:""}
+      <div class="picks" role="group" aria-label="Pick">${picks.map(p=>`<button type="button" data-pick="${esc(p)}" aria-pressed="false">${p.length>1?esc(p):"Pick "+esc(p)}</button>`).join("")}</div>
+      <div class="note"><textarea id="ta_${esc(c.id)}" placeholder="Your comment (type, or press Speak)"></textarea><button type="button" class="mic" hidden>🎙 Speak</button></div>
+      <div class="status" aria-live="polite"></div>`;
+    list.appendChild(el);
+    el.querySelectorAll(".picks button").forEach(b=>b.addEventListener("click",()=>{const cur=state[c.id]?.pick; save(c.id,{pick:cur===b.dataset.pick?null:b.dataset.pick});}));
+    const ta=el.querySelector("textarea"); let t=null;
+    ta.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>save(c.id,{comment:ta.value}),700);});
+    const mic=el.querySelector(".mic"); mic.addEventListener("click",()=>toggleMic(c.id,mic,ta));
+  }
+  paint();
+}
+function paint(){
+  let done=0;
+  for(const c of real){
+    const el=document.getElementById(c.id), s=state[c.id]||{};
+    el.querySelectorAll(".picks button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pick===s.pick)));
+    const ta=el.querySelector("textarea"); if(document.activeElement!==ta && activeMic!==c.id && s.comment!==undefined) ta.value=s.comment;
+    if(s.pick && !c.final) done++;
+  }
+  const n=real.filter(c=>!c.final).length;
+  document.getElementById("progress").textContent=loaded?`${done} of ${n} decisions picked`:"Loading your saved picks…";
+  const d=state[DECISION]?.pick;
+  document.getElementById("barText").innerHTML=`${done}/${n} picked · decision: <b>${esc(d||"not made yet")}</b>`;
+}
+async function save(id,patch){
+  state[id]={...(state[id]||{}),...patch}; paint();
+  const st=document.querySelector(`#${id} .status`);
+  if(!db){st.textContent="Not saved: sign in to claude.ai to keep picks.";return;}
+  try{
+    await db.doc("review/"+id).set({pick:state[id].pick||null,comment:state[id].comment||"",by:me||null,updatedAt:new Date().toISOString()});
+    st.textContent="Saved "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  }catch(e){st.textContent="Could not save ("+(e&&e.code||"error")+"). Your note is still here; try again.";}
+}
+function toggleMic(id,btn,ta){
+  if(!dict) return;
+  if(activeMic===id){dict.stop().catch(()=>{});return;}
+  if(activeMic){dict.stop().catch(()=>{});}
+  activeMic=id; let committed=ta.value?ta.value.replace(/\s*$/," "):"";
+  dict._final=({text})=>{if(activeMic!==id)return;committed+=text+" ";ta.value=committed;};
+  dict._partial=({text})=>{if(activeMic!==id)return;ta.value=committed+text;};
+  dict._state=({state:s})=>{if(activeMic!==id)return;
+    if(s==="listening"){btn.classList.add("on");btn.textContent="■ Stop";}
+    else if(s==="idle"){btn.classList.remove("on");btn.textContent="🎙 Speak";activeMic=null;ta.value=ta.value.trim();save(id,{comment:ta.value});}};
+  dict.start().catch(e=>{activeMic=null;btn.classList.remove("on");btn.textContent="🎙 Speak";
+    if(e&&e.code==="not_granted")document.querySelectorAll(".mic").forEach(m=>m.hidden=true);});
+}
+render();
+(async()=>{
+  const timer=setTimeout(()=>{if(!loaded){loaded=true;paint();document.getElementById("progress").textContent="Picks could not load. You can still review; sign in to save.";}},10000);
+  try{
+    const user=await window.claude?.use?.("user"); if(user) me=await user.id().catch(()=>null);
+    db=await window.claude?.use?.("db");
+    if(db){
+      db.collection("review").onSnapshot(snap=>{clearTimeout(timer);
+        snap.docs.forEach(d=>{const v=d.data()||{}; state[d.id]={pick:v.pick||null,comment:v.comment||""};});
+        loaded=true; paint();},()=>{clearTimeout(timer);loaded=true;paint();});
+    } else {clearTimeout(timer);loaded=true;paint();document.getElementById("progress").textContent="Sign in to claude.ai to save picks.";}
+    dict=await window.claude?.use?.("dictation");
+    if(dict){dict.onFinal(x=>dict._final&&dict._final(x));dict.onPartial(x=>dict._partial&&dict._partial(x));dict.onState(x=>dict._state&&dict._state(x));
+      document.querySelectorAll(".mic").forEach(m=>m.hidden=false);}
+  }catch(e){clearTimeout(timer);loaded=true;paint();}
+})();
+</script>

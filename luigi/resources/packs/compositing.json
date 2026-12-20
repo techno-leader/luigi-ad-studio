@@ -1,0 +1,536 @@
+{
+ "pack": "compositing",
+ "version": "1.0.0",
+ "summary": "matte and local clean plate: SAM 3, SAM 2.1, EdgeTAM, ViTMatte, BiRefNet, Grounding DINO, LaMa",
+ "capabilities": [
+  "matte",
+  "cleanplate",
+  "lift"
+ ],
+ "files": [
+  {
+   "kind": "hf",
+   "model": "facebook/sam3",
+   "rev": "3c879f39826c281e95690f02c7821c4de09afae7",
+   "path": ".gitattributes",
+   "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+   "bytes": 1519,
+   "licence": "facebook/sam3"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam3",
+   "rev": "3c879f39826c281e95690f02c7821c4de09afae7",
+   "path": "LICENSE",
+   "sha256": "bec48f70bd37bf8280a9d1ebf01642d26086f6122ba735baa08fe03c5a6e7448",
+   "bytes": 7352,
+   "licence": "facebook/sam3"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam3",
+   "rev": "3c879f39826c281e95690f02c7821c4de09afae7",
+   "path": "config.json",
+   "sha256": "4616385e4b21f2e5e22c875b65679185cbccfa95de42542b9166f7dc3d57160f",
+   "bytes": 25843,
+   "licence": "facebook/sam3"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam3",
+   "rev": "3c879f39826c281e95690f02c7821c4de09afae7",
+   "path": "merges.txt",
+   "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+   "bytes": 524619,
+   "licence": "facebook/sam3"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam3",
+   "rev": "3c879f39826c281e95690f02c7821c4de09afae7",
+   "path": "model.safetensors",
+   "sha256": "1ebb91a10cf694d5b65a18dda24bac6445f6e74ecae2809f9c19df49b58fed03",
+   "bytes": 3439938512,
+   "licence": "facebook/sam3"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam3",
+   "rev": "3c879f39826c281e95690f02c7821c4de09afae7",
+   "path": "processor_config.json",
+   "sha256": "6420cf2671fa9309ea95bc0144a8b9861666d1c5f43c8db09e410dacda974fce",
+   "bytes": 1712,
+   "licence": "facebook/sam3"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam3",
+   "rev": "3c879f39826c281e95690f02c7821c4de09afae7",
+   "path": "special_tokens_map.json",
+   "sha256": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+   "bytes": 588,
+   "licence": "facebook/sam3"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam3",
+   "rev": "3c879f39826c281e95690f02c7821c4de09afae7",
+   "path": "tokenizer.json",
+   "sha256": "6d9109cc838977f3ca94a379eec36aecc7c807e1785cd729660ca2fc0171fb35",
+   "bytes": 3642073,
+   "licence": "facebook/sam3"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam3",
+   "rev": "3c879f39826c281e95690f02c7821c4de09afae7",
+   "path": "tokenizer_config.json",
+   "sha256": "39670ad98457fe8f14ca59f6bb74591e9fc850974380a63993e5b8ffc865baa2",
+   "bytes": 799,
+   "licence": "facebook/sam3"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam3",
+   "rev": "3c879f39826c281e95690f02c7821c4de09afae7",
+   "path": "vocab.json",
+   "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+   "bytes": 862328,
+   "licence": "facebook/sam3"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam2.1-hiera-tiny",
+   "rev": "de431c4043854a71d8101e17995dfe596bf101a5",
+   "path": "config.json",
+   "sha256": "860aff9751b139d83a4ad7df1e5535416fded533e0ead02625edbefcb9953cce",
+   "bytes": 5695,
+   "licence": "facebook/sam2.1-hiera-tiny"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam2.1-hiera-tiny",
+   "rev": "de431c4043854a71d8101e17995dfe596bf101a5",
+   "path": "model.safetensors",
+   "sha256": "232fd988e4deafeb039cf6aa245c8fa361fb8d19c131a5e575f092601fe8f343",
+   "bytes": 155908064,
+   "licence": "facebook/sam2.1-hiera-tiny"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam2.1-hiera-tiny",
+   "rev": "de431c4043854a71d8101e17995dfe596bf101a5",
+   "path": "preprocessor_config.json",
+   "sha256": "6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d",
+   "bytes": 683,
+   "licence": "facebook/sam2.1-hiera-tiny"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam2.1-hiera-tiny",
+   "rev": "de431c4043854a71d8101e17995dfe596bf101a5",
+   "path": "processor_config.json",
+   "sha256": "f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d",
+   "bytes": 95,
+   "licence": "facebook/sam2.1-hiera-tiny"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam2.1-hiera-tiny",
+   "rev": "de431c4043854a71d8101e17995dfe596bf101a5",
+   "path": "video_preprocessor_config.json",
+   "sha256": "9fccfe5f464ec38c2f236d0e6a68e95511c80c22132fc2fa4b9f7b65f24fad95",
+   "bytes": 705,
+   "licence": "facebook/sam2.1-hiera-tiny"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam2.1-hiera-large",
+   "rev": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+   "path": "config.json",
+   "sha256": "00446988cf4d617118d2d347eabe2c46aebed744628facdd540508be30b69ec3",
+   "bytes": 5705,
+   "licence": "facebook/sam2.1-hiera-large"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam2.1-hiera-large",
+   "rev": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+   "path": "model.safetensors",
+   "sha256": "331c3916054e327621fbbe8763fa9a538a41b041317d578973a85b963ac8441b",
+   "bytes": 897897416,
+   "licence": "facebook/sam2.1-hiera-large"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam2.1-hiera-large",
+   "rev": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+   "path": "preprocessor_config.json",
+   "sha256": "6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d",
+   "bytes": 683,
+   "licence": "facebook/sam2.1-hiera-large"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam2.1-hiera-large",
+   "rev": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+   "path": "processor_config.json",
+   "sha256": "f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d",
+   "bytes": 95,
+   "licence": "facebook/sam2.1-hiera-large"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/sam2.1-hiera-large",
+   "rev": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+   "path": "video_preprocessor_config.json",
+   "sha256": "9fccfe5f464ec38c2f236d0e6a68e95511c80c22132fc2fa4b9f7b65f24fad95",
+   "bytes": 705,
+   "licence": "facebook/sam2.1-hiera-large"
+  },
+  {
+   "kind": "hf",
+   "model": "yonigozlan/EdgeTAM-hf",
+   "rev": "c266ce53b3fc00f0f495b583f6a116c4e57f53bb",
+   "path": ".gitattributes",
+   "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+   "bytes": 1519,
+   "licence": "yonigozlan/EdgeTAM-hf"
+  },
+  {
+   "kind": "hf",
+   "model": "yonigozlan/EdgeTAM-hf",
+   "rev": "c266ce53b3fc00f0f495b583f6a116c4e57f53bb",
+   "path": "README.md",
+   "sha256": "3755b77f8ab267c02323c9b1bbf6bea61962bafb9fffe4c04821a65a680ee6f0",
+   "bytes": 18760,
+   "licence": "yonigozlan/EdgeTAM-hf"
+  },
+  {
+   "kind": "hf",
+   "model": "yonigozlan/EdgeTAM-hf",
+   "rev": "c266ce53b3fc00f0f495b583f6a116c4e57f53bb",
+   "path": "config.json",
+   "sha256": "0827d003132f67efc496928f4fe5dd4125fcac518950c4eabe1d1f85e245c82a",
+   "bytes": 38595,
+   "licence": "yonigozlan/EdgeTAM-hf"
+  },
+  {
+   "kind": "hf",
+   "model": "yonigozlan/EdgeTAM-hf",
+   "rev": "c266ce53b3fc00f0f495b583f6a116c4e57f53bb",
+   "path": "model.safetensors",
+   "sha256": "f58b6d5093c72392b413fb78a02cf7dc778ea7186a9e367ba0ac90f3b03c3a68",
+   "bytes": 55912824,
+   "licence": "yonigozlan/EdgeTAM-hf"
+  },
+  {
+   "kind": "hf",
+   "model": "yonigozlan/EdgeTAM-hf",
+   "rev": "c266ce53b3fc00f0f495b583f6a116c4e57f53bb",
+   "path": "preprocessor_config.json",
+   "sha256": "247f7be8f3979e98bc8e89b94c3e6542f6f1506070c97fbcc983f53a64a9bf86",
+   "bytes": 721,
+   "licence": "yonigozlan/EdgeTAM-hf"
+  },
+  {
+   "kind": "hf",
+   "model": "yonigozlan/EdgeTAM-hf",
+   "rev": "c266ce53b3fc00f0f495b583f6a116c4e57f53bb",
+   "path": "processor_config.json",
+   "sha256": "f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d",
+   "bytes": 95,
+   "licence": "yonigozlan/EdgeTAM-hf"
+  },
+  {
+   "kind": "hf",
+   "model": "yonigozlan/EdgeTAM-hf",
+   "rev": "c266ce53b3fc00f0f495b583f6a116c4e57f53bb",
+   "path": "video_preprocessor_config.json",
+   "sha256": "0b05a4bdcd7bb31e7bc12d5882e6a4f4ea7fcc8063d2240ab225e57561658233",
+   "bytes": 711,
+   "licence": "yonigozlan/EdgeTAM-hf"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-small-distinctions-646",
+   "rev": "6a0e75d7214b01f4d1163ede0f15b23afbbd480b",
+   "path": ".gitattributes",
+   "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+   "bytes": 1519,
+   "licence": "hustvl/vitmatte-small-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-small-distinctions-646",
+   "rev": "6a0e75d7214b01f4d1163ede0f15b23afbbd480b",
+   "path": "README.md",
+   "sha256": "8989345ec2ce5963f28d0398cf2230059e10c3107a0bbbac4f26f21e29f3b1d3",
+   "bytes": 1718,
+   "licence": "hustvl/vitmatte-small-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-small-distinctions-646",
+   "rev": "6a0e75d7214b01f4d1163ede0f15b23afbbd480b",
+   "path": "config.json",
+   "sha256": "ae1006f5a83227048b563b2e60709d4203e432b2276949ebef41a8cfeeeaf45f",
+   "bytes": 837,
+   "licence": "hustvl/vitmatte-small-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-small-distinctions-646",
+   "rev": "6a0e75d7214b01f4d1163ede0f15b23afbbd480b",
+   "path": "model.safetensors",
+   "sha256": "d792ac990d88522040a4e02e517c3433b3f935c9f7e3a0ac14667500b734968d",
+   "bytes": 103294572,
+   "licence": "hustvl/vitmatte-small-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-small-distinctions-646",
+   "rev": "6a0e75d7214b01f4d1163ede0f15b23afbbd480b",
+   "path": "preprocessor_config.json",
+   "sha256": "0db558038b96a3f5c97e46d4ec8966fcc479e9aa58a391bca60b5094a5f7fee0",
+   "bytes": 284,
+   "licence": "hustvl/vitmatte-small-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-small-distinctions-646",
+   "rev": "6a0e75d7214b01f4d1163ede0f15b23afbbd480b",
+   "path": "pytorch_model.bin",
+   "sha256": "32d23f21bfd201c68fbb29a99b65997b40432e286c43eb12d4429f48612c645c",
+   "bytes": 103349013,
+   "licence": "hustvl/vitmatte-small-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-base-distinctions-646",
+   "rev": "b58373f8dbbfbeb58157456e2e4949f9f872aa18",
+   "path": ".gitattributes",
+   "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+   "bytes": 1519,
+   "licence": "hustvl/vitmatte-base-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-base-distinctions-646",
+   "rev": "b58373f8dbbfbeb58157456e2e4949f9f872aa18",
+   "path": "README.md",
+   "sha256": "8989345ec2ce5963f28d0398cf2230059e10c3107a0bbbac4f26f21e29f3b1d3",
+   "bytes": 1718,
+   "licence": "hustvl/vitmatte-base-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-base-distinctions-646",
+   "rev": "b58373f8dbbfbeb58157456e2e4949f9f872aa18",
+   "path": "config.json",
+   "sha256": "67d70e8cbd850adfde5714af6e1b4078cd266b8867a362cdf6023f1f9e045634",
+   "bytes": 783,
+   "licence": "hustvl/vitmatte-base-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-base-distinctions-646",
+   "rev": "b58373f8dbbfbeb58157456e2e4949f9f872aa18",
+   "path": "model.safetensors",
+   "sha256": "df1b5992572e1a9b291fef4aad61c4e3687ae989f933fead8069780811dc8049",
+   "bytes": 386782180,
+   "licence": "hustvl/vitmatte-base-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-base-distinctions-646",
+   "rev": "b58373f8dbbfbeb58157456e2e4949f9f872aa18",
+   "path": "preprocessor_config.json",
+   "sha256": "0db558038b96a3f5c97e46d4ec8966fcc479e9aa58a391bca60b5094a5f7fee0",
+   "bytes": 284,
+   "licence": "hustvl/vitmatte-base-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "hustvl/vitmatte-base-distinctions-646",
+   "rev": "b58373f8dbbfbeb58157456e2e4949f9f872aa18",
+   "path": "pytorch_model.bin",
+   "sha256": "c7e5c4249f2aa5403388182009ffdfe2ae22185ae2ec77eba57ac9c47d35c7b2",
+   "bytes": 386836309,
+   "licence": "hustvl/vitmatte-base-distinctions-646"
+  },
+  {
+   "kind": "hf",
+   "model": "ZhengPeng7/BiRefNet_HR-matting",
+   "rev": "5d6b6f8adcb5b417c871b1d84ceaae9871355b7f",
+   "path": ".gitattributes",
+   "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+   "bytes": 1519,
+   "licence": "ZhengPeng7/BiRefNet_HR-matting"
+  },
+  {
+   "kind": "hf",
+   "model": "ZhengPeng7/BiRefNet_HR-matting",
+   "rev": "5d6b6f8adcb5b417c871b1d84ceaae9871355b7f",
+   "path": "BiRefNet_config.py",
+   "sha256": "e7b8c2a74f6cea6a59553d517f71d47f2c1d90e670a13416af17c25fe2f3dc52",
+   "bytes": 298,
+   "licence": "ZhengPeng7/BiRefNet_HR-matting"
+  },
+  {
+   "kind": "hf",
+   "model": "ZhengPeng7/BiRefNet_HR-matting",
+   "rev": "5d6b6f8adcb5b417c871b1d84ceaae9871355b7f",
+   "path": "README.md",
+   "sha256": "834ba4551d22697900286f26909064338c1e04dd44a8feb43e2992c0d644334b",
+   "bytes": 11522,
+   "licence": "ZhengPeng7/BiRefNet_HR-matting"
+  },
+  {
+   "kind": "hf",
+   "model": "ZhengPeng7/BiRefNet_HR-matting",
+   "rev": "5d6b6f8adcb5b417c871b1d84ceaae9871355b7f",
+   "path": "birefnet.py",
+   "sha256": "2a45b4e0ece72d7c4212bca1a988e7d7e52bfe9f98ec59c58b8809c8a8b7a831",
+   "bytes": 92134,
+   "licence": "ZhengPeng7/BiRefNet_HR-matting"
+  },
+  {
+   "kind": "hf",
+   "model": "ZhengPeng7/BiRefNet_HR-matting",
+   "rev": "5d6b6f8adcb5b417c871b1d84ceaae9871355b7f",
+   "path": "config.json",
+   "sha256": "d0b779ee9a76bf079673c5852c346f439591f016ca0d778a87bbd1dcbe24398a",
+   "bytes": 416,
+   "licence": "ZhengPeng7/BiRefNet_HR-matting"
+  },
+  {
+   "kind": "hf",
+   "model": "ZhengPeng7/BiRefNet_HR-matting",
+   "rev": "5d6b6f8adcb5b417c871b1d84ceaae9871355b7f",
+   "path": "handler.py",
+   "sha256": "b0578adfb01ab1db250a30f4450ca8b9ac4f0a544105f4c13188bd82bd121059",
+   "bytes": 4765,
+   "licence": "ZhengPeng7/BiRefNet_HR-matting"
+  },
+  {
+   "kind": "hf",
+   "model": "ZhengPeng7/BiRefNet_HR-matting",
+   "rev": "5d6b6f8adcb5b417c871b1d84ceaae9871355b7f",
+   "path": "model.safetensors",
+   "sha256": "99cba4ff97616fa0e1e9b9480da68bd298ae62b4ebdc90ee3a829a939b2a7c72",
+   "bytes": 444473596,
+   "licence": "ZhengPeng7/BiRefNet_HR-matting"
+  },
+  {
+   "kind": "hf",
+   "model": "ZhengPeng7/BiRefNet_HR-matting",
+   "rev": "5d6b6f8adcb5b417c871b1d84ceaae9871355b7f",
+   "path": "requirements.txt",
+   "sha256": "bdfdd83a090d31a2acf64f7350653fa63cd8b5d9d6e0ff3e135bea7ce3786341",
+   "bytes": 149,
+   "licence": "ZhengPeng7/BiRefNet_HR-matting"
+  },
+  {
+   "kind": "hf",
+   "model": "IDEA-Research/grounding-dino-base",
+   "rev": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+   "path": "config.json",
+   "sha256": "eda416dae6f49419ff831b1c190ec430a060b19aae688dbaf2425a075b650608",
+   "bytes": 1737,
+   "licence": "IDEA-Research/grounding-dino-base"
+  },
+  {
+   "kind": "hf",
+   "model": "IDEA-Research/grounding-dino-base",
+   "rev": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+   "path": "model.safetensors",
+   "sha256": "62382b0ae89365bb35930532faa9719406d0c71aca87a0f215d413d4929cefee",
+   "bytes": 933400872,
+   "licence": "IDEA-Research/grounding-dino-base"
+  },
+  {
+   "kind": "hf",
+   "model": "IDEA-Research/grounding-dino-base",
+   "rev": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+   "path": "preprocessor_config.json",
+   "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+   "bytes": 457,
+   "licence": "IDEA-Research/grounding-dino-base"
+  },
+  {
+   "kind": "hf",
+   "model": "IDEA-Research/grounding-dino-base",
+   "rev": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+   "path": "special_tokens_map.json",
+   "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+   "bytes": 125,
+   "licence": "IDEA-Research/grounding-dino-base"
+  },
+  {
+   "kind": "hf",
+   "model": "IDEA-Research/grounding-dino-base",
+   "rev": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+   "path": "tokenizer.json",
+   "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+   "bytes": 711396,
+   "licence": "IDEA-Research/grounding-dino-base"
+  },
+  {
+   "kind": "hf",
+   "model": "IDEA-Research/grounding-dino-base",
+   "rev": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+   "path": "tokenizer_config.json",
+   "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56",
+   "bytes": 1237,
+   "licence": "IDEA-Research/grounding-dino-base"
+  },
+  {
+   "kind": "hf",
+   "model": "IDEA-Research/grounding-dino-base",
+   "rev": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+   "path": "vocab.txt",
+   "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+   "bytes": 231508,
+   "licence": "IDEA-Research/grounding-dino-base"
+  },
+  {
+   "kind": "url",
+   "name": "big-lama.pt",
+   "url": "https://github.com/Sanster/models/releases/download/add_big_lama/big-lama.pt",
+   "sha256": "344c77bbcb158f17dd143070d1e789f38a66c04202311ae3a258ef66667a9ea9",
+   "bytes": 205669692,
+   "licence": "advimman/big-lama",
+   "v1": true
+  },
+  {
+   "kind": "url",
+   "name": "raft_small_C_T_V2-01064c6d.pth",
+   "url": "https://download.pytorch.org/models/raft_small_C_T_V2-01064c6d.pth",
+   "sha256": "01064c6dba73b0fc9fc8edf772248560a00a3acfd62ac6677e9eeebad9680e27",
+   "bytes": 4006189,
+   "licence": "torchvision/raft_small_C_T_V2",
+   "v1": true
+  }
+ ],
+ "needs": {
+  "matte": {
+   "ram_gb": 10.0,
+   "accel_gb": 7.0
+  },
+  "matte:small": {
+   "ram_gb": 4.0,
+   "accel_gb": 2.5
+  },
+  "cleanplate": {
+   "ram_gb": 3.0,
+   "accel_gb": 2.0
+  },
+  "lift": {
+   "ram_gb": 3.0,
+   "accel_gb": 2.0
+  }
+ },
+ "cpu_only": false,
+ "needs_measured": {}
+}

@@ -1,0 +1,169 @@
+{
+ "pack": "analysis-plus",
+ "version": "1.0.0",
+ "summary": "visual tags (Qwen3-VL-2B), depth, optical flow, retime (RIFE), saliency",
+ "capabilities": [
+  "tags",
+  "depth",
+  "flow",
+  "time",
+  "saliency"
+ ],
+ "files": [
+  {
+   "kind": "hf",
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "rev": "89644892e4d85e24eaac8bacfd4f463576704203",
+   "path": "chat_template.json",
+   "sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+   "bytes": 5502,
+   "licence": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  {
+   "kind": "hf",
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "rev": "89644892e4d85e24eaac8bacfd4f463576704203",
+   "path": "config.json",
+   "sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+   "bytes": 1505,
+   "licence": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  {
+   "kind": "hf",
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "rev": "89644892e4d85e24eaac8bacfd4f463576704203",
+   "path": "generation_config.json",
+   "sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+   "bytes": 269,
+   "licence": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  {
+   "kind": "hf",
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "rev": "89644892e4d85e24eaac8bacfd4f463576704203",
+   "path": "merges.txt",
+   "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "bytes": 1671839,
+   "licence": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  {
+   "kind": "hf",
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "rev": "89644892e4d85e24eaac8bacfd4f463576704203",
+   "path": "model.safetensors",
+   "sha256": "530c5853c2d688780845ce7d58faf0ffd43fc72f0a8190e8c412f0000f54fbc0",
+   "bytes": 4255140312,
+   "licence": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  {
+   "kind": "hf",
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "rev": "89644892e4d85e24eaac8bacfd4f463576704203",
+   "path": "preprocessor_config.json",
+   "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+   "bytes": 390,
+   "licence": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  {
+   "kind": "hf",
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "rev": "89644892e4d85e24eaac8bacfd4f463576704203",
+   "path": "tokenizer.json",
+   "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+   "bytes": 7032403,
+   "licence": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  {
+   "kind": "hf",
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "rev": "89644892e4d85e24eaac8bacfd4f463576704203",
+   "path": "tokenizer_config.json",
+   "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+   "bytes": 10868,
+   "licence": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  {
+   "kind": "hf",
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "rev": "89644892e4d85e24eaac8bacfd4f463576704203",
+   "path": "video_preprocessor_config.json",
+   "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+   "bytes": 385,
+   "licence": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  {
+   "kind": "hf",
+   "model": "Qwen/Qwen3-VL-2B-Instruct",
+   "rev": "89644892e4d85e24eaac8bacfd4f463576704203",
+   "path": "vocab.json",
+   "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+   "bytes": 2776833,
+   "licence": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  {
+   "kind": "hf",
+   "model": "depth-anything/Depth-Anything-V2-Small-hf",
+   "rev": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+   "path": "config.json",
+   "sha256": "c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75",
+   "bytes": 950,
+   "licence": "depth-anything/Depth-Anything-V2-Small-hf"
+  },
+  {
+   "kind": "hf",
+   "model": "depth-anything/Depth-Anything-V2-Small-hf",
+   "rev": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+   "path": "model.safetensors",
+   "sha256": "5e62aeb30213d75799f02269c41d8084fa078c2f88fd3540faef2a46b5ec2842",
+   "bytes": 99173660,
+   "licence": "depth-anything/Depth-Anything-V2-Small-hf"
+  },
+  {
+   "kind": "hf",
+   "model": "depth-anything/Depth-Anything-V2-Small-hf",
+   "rev": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+   "path": "preprocessor_config.json",
+   "sha256": "d41175c0d889477ca8fc67191e540faef14baf6275157b3fdecf78469e6bbf84",
+   "bytes": 775,
+   "licence": "depth-anything/Depth-Anything-V2-Small-hf"
+  },
+  {
+   "kind": "url",
+   "name": "raft_large_C_T_V2-1bb1363a.pth",
+   "url": "https://download.pytorch.org/models/raft_large_C_T_V2-1bb1363a.pth",
+   "sha256": "1bb1363a43b40f8dea96c530217a7e8b1804ffc77506058db2ec0afa428ad4f6",
+   "bytes": 21106607,
+   "licence": "torchvision/raft_large_C_T_V2",
+   "v1": true
+  },
+  {
+   "kind": "url",
+   "name": "rife-v4.25-flownet.pkl",
+   "url": "https://github.com/HolyWu/vs-rife/releases/download/model/flownet_v4.25.pkl",
+   "sha256": "6615790efd627772917205db291f51cd392528a157ecbb2ecaeec3bff8eb6de2",
+   "bytes": 24636301,
+   "licence": "hzwer/Practical-RIFE-v4.25",
+   "v1": true
+  }
+ ],
+ "needs": {
+  "tags": {
+   "ram_gb": 9.0,
+   "accel_gb": 6.0
+  },
+  "depth": {
+   "ram_gb": 2.0,
+   "accel_gb": 1.0
+  },
+  "flow": {
+   "ram_gb": 3.0,
+   "accel_gb": 2.0
+  },
+  "time": {
+   "ram_gb": 2.5,
+   "accel_gb": 1.5
+  }
+ },
+ "cpu_only": false,
+ "needs_measured": {}
+}

@@ -1,0 +1,10 @@
+{
+  "_about": "Where type may sit, per placement: the canvas and the margins (px) kept clear of the platform's own interface (top bar, caption and audio line at the bottom, action rail on the right). Values from the platforms' ad and creator guides as read on 20 Nov 2026, rounded outwards; platforms move their interface, so re-check before a big launch. all_916 is the intersection of the three 9:16 placements: type inside it is safe on TikTok, Reels and Shorts at once (it matches the house rule in luigi/media/typekit.py: y 300 to 1220, centred left of the action rail). reach: where a call to action sits for the thumb and the eye, as a share of the safe zone's height (band, and its home place inside it): the lower middle of the screen, above the platform's own caption line (B6 round two: an end card placed high on the screen read as odd).",
+  "placements": {
+    "tiktok":       {"aspect": "9:16", "size": [1080, 1920], "top": 150, "bottom": 460, "left": 44, "right": 140, "reach": {"band": [0.55, 1.0], "home": 0.8}, "source": "TikTok Ads safe zone guide (1080x1920; feed UI, caption and action rail)"},
+    "reels":        {"aspect": "9:16", "size": [1080, 1920], "top": 269, "bottom": 672, "left": 65, "right": 120, "reach": {"band": [0.55, 1.0], "home": 0.8}, "source": "Meta Reels ads: keep 14% top, 35% bottom and 6% at the sides free of text and logos"},
+    "shorts":       {"aspect": "9:16", "size": [1080, 1920], "top": 230, "bottom": 400, "left": 60, "right": 190, "reach": {"band": [0.55, 1.0], "home": 0.8}, "source": "YouTube Shorts safe area (title and channel at the bottom, action column at the right)"},
+    "all_916":      {"aspect": "9:16", "size": [1080, 1920], "top": 269, "bottom": 672, "left": 65, "right": 190, "reach": {"band": [0.55, 1.0], "home": 0.8}, "source": "intersection of tiktok, reels and shorts"},
+    "meta_feed_45": {"aspect": "4:5",  "size": [1080, 1350], "top": 68, "bottom": 68, "left": 54, "right": 54, "reach": {"band": [0.5, 0.95], "home": 0.78}, "source": "Meta feed 4:5: no interface over the picture; 5% margins so nothing touches the edge or the 1:1 centre crop's sides"}
+  }
+}

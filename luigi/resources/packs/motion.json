@@ -1,0 +1,30 @@
+{
+ "pack": "motion",
+ "version": "1.0.0",
+ "summary": "motion layers, transitions, type motion: HyperFrames, Node and headless Chrome",
+ "capabilities": [
+  "motion",
+  "transition",
+  "typemotion",
+  "sting"
+ ],
+ "provides": [
+  "heygen-com/hyperframes"
+ ],
+ "runtime_gb": 1.5,
+ "files": [
+  {
+   "kind": "runtime",
+   "name": "motion-runtime",
+   "version": "0.9.94"
+  }
+ ],
+ "needs": {
+  "motion": {
+   "ram_gb": 2.0,
+   "accel_gb": 0
+  }
+ },
+ "cpu_only": true,
+ "needs_measured": {}
+}

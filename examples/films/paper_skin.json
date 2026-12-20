@@ -1,0 +1,35 @@
+{
+  "schema": "luigi.film/1",
+  "id": "paper_skin",
+  "title": "Skin like paper",
+  "brand": "northwind",
+  "product": "body_oil",
+  "style": "claymation",
+  "angle": "Winter dryness made physical: a paper-dry clay world softened by one real bottle.",
+  "fps": 30,
+  "seed": 7,
+  "stills": {
+    "dry": {"prompt": "A tiny clay winter landscape where the ground is cracked like dry paper, a small clay woman in a knitted scarf looks at her dry clay hands"},
+    "bottle": {"prompt": "The same clay winter landscape, a real amber bottle stands in the middle of it like a monument", "refs": ["product:hero"]}
+  },
+  "clips": {
+    "dry": {"start": "still:dry", "move": "Small snowflakes drift down; the clay woman rubs her hands together.", "seconds": 5},
+    "bottle": {"start": "still:bottle", "move": "Clay flowers pop up around the bottle one by one.", "seconds": 5}
+  },
+  "shots": [
+    {"src": "clip:dry", "dur": 3.4, "scale": [1.0, 1.05]},
+    {"src": "clip:bottle", "dur": 3.0, "cut": "paper", "cut_d": 0.5},
+    {"src": "packshot:hero", "dur": 2.6, "cut": "paper", "cut_d": 0.5, "scale": [1.0, 1.03]}
+  ],
+  "type": [
+    {"kind": "hook", "text": "My skin felt like paper in the winter.", "source": "quote:demo_june", "at": 0.2, "until": 3.2, "y": 720, "accent": "paper"},
+    {"kind": "quote", "text": "it smells like a forest.", "who": "June P., 64 (example)", "source": "quote:demo_june", "at": 3.6, "until": 6.2, "y": 900},
+    {"kind": "endcard", "at": 6.6, "until": 9.0, "claim": "Leaves skin feeling soft", "y": 420}
+  ],
+  "music": {"prompt": "Playful pizzicato and marimba, warm and curious, 96 bpm", "gain_db": -16},
+  "sfx": [{"prompt": "soft clay thud", "at": 3.4, "seconds": 0.6, "gain_db": -16}],
+  "ambience": [],
+  "voice": [],
+  "written": [],
+  "notes": ["Example film for the demo; quotes are invented and labelled as examples."]
+}

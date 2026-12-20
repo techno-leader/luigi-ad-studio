@@ -1,0 +1,11 @@
+{
+ "schema": "luigi.level_keys/1",
+ "note": "The rules a music level written as Volume keyframes is held to (B7.4). Keys sit on timeline frames, straight lines in gain between them. After the keys are made they are measured against the mix's own gain curve at every step of that curve. tolerance_db: the most the keyed level may differ, anywhere. floor_below_music_db and floor_window_ms: both levels are first raised to a floor; the floor is floor_below_music_db under the music's usual level (the median of its gain where it is not silent), or under the loudest level within floor_window_ms around that moment when that is lower. So a level the music is held at, such as a deep duck, is judged against itself, and only the last few dB of a fade to or from silence go uncounted. brief_ms, brief_tolerance_db and brief_share: a level that moves faster than one frame cannot sit on frames exactly; an unbroken stretch over the tolerance is let through only when it is no longer than brief_ms and never more than brief_tolerance_db off, and together such stretches last no more than brief_share of the film (never less than one brief_ms, so a short film may hold one): a budget in time, so a long film is not held to the count a short one gets. Anything else: the ducked stem is used, with the reason. fit_share: the share of the tolerance the keys are made to, so the measure has room.",
+ "tolerance_db": 0.5,
+ "floor_below_music_db": 20.0,
+ "floor_window_ms": 500.0,
+ "brief_ms": 45.0,
+ "brief_tolerance_db": 3.0,
+ "brief_share": 0.01,
+ "fit_share": 0.6
+}

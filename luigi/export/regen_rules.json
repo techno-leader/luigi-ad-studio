@@ -1,0 +1,8 @@
+{
+ "_about": "B7.7 bounded regeneration: the recipe parameters `luigi package regen --set` may not change, by recipe step (type for the type capability). A regenerated clip keeps the size, length, rate and place of the clip it replaces, so the swap in Premiere changes only its picture. A path is a dotted parameter path; * stands for any one list index or field. A --set on a locked path, inside one, or on a part that holds one is refused. A revision a regeneration builds on must hold the package recipe's values at every locked path.",
+ "locked": {
+  "type": ["fps", "titles.*.start", "titles.*.end"],
+  "motion layer conform": ["step", "fps", "at", "seconds"],
+  "move render": ["step", "element", "kind", "aspect", "range", "size", "fps", "edl.frames", "edl.events.*.tl_f", "edl.events.*.dur_f", "edl.cutaways.*.tl_f", "edl.cutaways.*.dur_f"]
+ }
+}

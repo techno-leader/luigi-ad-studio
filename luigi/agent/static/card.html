@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luigi</title>
+<style>
+/* Luigi card for Claude Desktop (MCP Apps). heyrav tokens as in B5: one grey ramp, hairlines, flat surfaces, the system
+   face (Onest is not bundled), mono for labels and numbers, colour for state only, Phosphor icons. No serif. */
+:root{--ink:#161616;--ink-2:#4a4a4a;--ink-body:#5c5c5c;--ink-3:#6e6e6e;--mut:#737373;--paper:#fff;--surface:#fafafa;--surface-2:#f4f4f4;
+  --line:#ececec;--line-2:#e7e7e7;--ok:#1d7d3e;--ok-bg:#eef8ef;--warn:#8d5d1c;--warn-bg:#fdf3e6;--danger:#c9302d;--danger-bg:#fff0ee;
+  --r-sm:8px;--r-md:14px;--r-pill:99px;--sans:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#f2f2f2;--ink-2:#d0d0d0;--ink-body:#b4b4b4;--ink-3:#9a9a9a;--mut:#8c8c8c;--paper:#1c1c1c;
+  --surface:#161616;--surface-2:#242424;--line:#2c2c2c;--line-2:#333;--ok:#6fcf8f;--ok-bg:#16291c;--warn:#e0b26a;--warn-bg:#2b2213;
+  --danger:#ff7b72;--danger-bg:#2d1615;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font:400 14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:12px}
+.head{display:flex;gap:10px;align-items:flex-start}
+.ic{width:30px;height:30px;border-radius:var(--r-sm);display:grid;place-items:center;flex:none;background:var(--surface-2);color:var(--ink-3)}
+.ic.warn{background:var(--warn-bg);color:var(--warn)} .ic.ok{background:var(--ok-bg);color:var(--ok)} .ic.bad{background:var(--danger-bg);color:var(--danger)}
+.icon{width:16px;height:16px;fill:currentColor}
+h1{margin:0;font:500 15px/1.35 var(--sans)}
+.sub{margin:2px 0 0;color:var(--mut);font-size:13px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+dt{font:400 11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+dd{margin:0;color:var(--ink-body);overflow-wrap:anywhere}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:none;color:var(--ink);
+  font:inherit;cursor:pointer;transition:background .2s ease,border-color .2s ease,scale .16s var(--ease)}
+.b:active{scale:.97} .b:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .b[disabled]{opacity:.5;cursor:default}
+.b.p{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.note{margin:0;color:var(--mut);font-size:12.5px;line-height:1.5}
+.stages{display:flex;gap:4px}
+.st{height:4px;flex:1;border-radius:2px;background:var(--line-2)} .st.done{background:var(--ink-3)} .st.run{background:var(--warn)}
+video{width:100%;max-height:420px;border-radius:var(--r-sm);background:#000;display:block}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.skel{height:14px;border-radius:4px;background:var(--surface-2)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+</style>
+</head>
+<body>
+<div class="card" id="card" aria-live="polite"><div class="skel"></div><div class="skel"></div></div>
+<script>
+(function () {
+  "use strict";
+  var ICONS = {"shield-check":["M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"],"arrow-square-out":["M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"],"play":["M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"],"check-circle":["M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"],"warning-circle":["M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"],"hourglass-medium":["M200,75.64V40a16,16,0,0,0-16-16H72A16,16,0,0,0,56,40V76a16.07,16.07,0,0,0,6.4,12.8L114.67,128,62.4,167.2A16.07,16.07,0,0,0,56,180v36a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V180.36a16.09,16.09,0,0,0-6.35-12.77L141.27,128l52.38-39.6A16.05,16.05,0,0,0,200,75.64ZM72,40H184V75.64L178.23,80H77.33L72,76Zm56,78L98.67,96h58.4Zm56,98H72V180l48-36v24a8,8,0,0,0,16,0V144.08l48,36.28Z"],"film-strip":["M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z"],"info":["M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"]};
+  var NS = "http://www.w3.org/2000/svg", seq = 0, waiting = {}, poll = null;
+  function icon(n) { var s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 256 256"); s.setAttribute("class", "icon");
+    s.setAttribute("aria-hidden", "true"); (ICONS[n] || []).forEach(function (d) { var p = document.createElementNS(NS, "path"); p.setAttribute("d", d); s.appendChild(p); }); return s; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined && x !== null) e.textContent = String(x); return e; }
+  function rpc(method, params) {
+    var id = ++seq;
+    window.parent.postMessage({ jsonrpc: "2.0", id: id, method: method, params: params || {} }, "*");
+    return new Promise(function (ok, no) { waiting[id] = { ok: ok, no: no }; setTimeout(function () { if (waiting[id]) { delete waiting[id]; no(new Error("timed out")); } }, 20000); });
+  }
+  function note(method, params) { window.parent.postMessage({ jsonrpc: "2.0", method: method, params: params || {} }, "*"); }
+  function size() { var r = document.getElementById("card").getBoundingClientRect();  // the card itself: the page is at least as tall as the frame, so it never shrank
+    note("ui/notifications/size-changed", { width: Math.ceil(r.right), height: Math.ceil(r.bottom) }); }
+  window.addEventListener("message", function (ev) {
+    var m = ev.data; if (!m || m.jsonrpc !== "2.0") return;
+    if (m.id !== undefined && waiting[m.id] && !m.method) { var w = waiting[m.id]; delete waiting[m.id]; if (m.error) w.no(new Error(m.error.message || "error")); else w.ok(m.result); return; }
+    if (m.method === "ui/notifications/tool-result") render((m.params || {}).structuredContent || {}, (m.params || {})._meta || {});
+  });
+  function head(card, ic, kind, title, sub) {
+    var h = el("div", "head"), i = el("span", "ic " + kind); i.appendChild(icon(ic)); h.appendChild(i);
+    var t = el("div"); t.appendChild(el("h1", "", title)); if (sub) t.appendChild(el("p", "sub", sub)); h.appendChild(t); card.appendChild(h);
+  }
+  function facts(card, rows) { var dl = el("dl"); rows.forEach(function (r) { if (!r[1]) return; dl.appendChild(el("dt", "", r[0])); dl.appendChild(el("dd", "", r[1])); }); card.appendChild(dl); }
+  var lastMeta = {};
+  function render(out, meta) {
+    if (meta) lastMeta = meta;
+    var card = document.getElementById("card"); card.replaceChildren();
+    var e = out.error, d = out.data || {};
+    if (e && e.code === "approval_required" && e.details && e.details.facts) approval(card, e.details);
+    else if ((out.question_card || []).length) questionCard(card, out);
+    else if (e && e.code === "needs_decision") question(card, e);
+    else if (out.ok && d.request && d.amount_usd !== undefined) spendView(card, d);
+    else if (out.ok && d.proposal) proposalView(card, d);
+    else if (d.job) job(card, d);
+    else if (e) { head(card, "warning-circle", "bad", e.message || "Luigi could not do that", e.fix); pageButton(card, (e.details || {}).page, "Luigi's review page"); }
+    else if (out.ok) { head(card, "check-circle", "ok", "Done", d.next || out.note || null); pageButton(card, d.page, "Luigi's review page"); }
+    else head(card, "info", "", "Luigi", "Nothing to show yet.");
+    size();
+  }
+  function approval(card, det) {
+    var f = det.facts, nonce = (lastMeta["luigi/card"] || {}).nonce, choices = (det.card || {}).choices || [];
+    head(card, "shield-check", "warn", "Luigi needs your approval", null);
+    facts(card, [["Check", f.check], ["Will run", f.will_run], ["Revision", f.revision], ["Data", f.data], ["Cost", f.cost], ["Files", f.files]]);
+    if (f.summary) card.appendChild(el("p", "note", "Agent's note: \u201c" + f.summary + "\u201d"));
+    var r = el("div", "row"), status = el("p", "note");
+    if (nonce && choices.length) {
+      choices.forEach(function (c) {
+        var b = el("button", "b" + (c.id === "once" ? " p" : "")); b.type = "button"; b.textContent = c.label;
+        if (c.page) {  // the 12 hour routine choice is granted on Luigi's page, never from the card (PR 29 review 4)
+          b.addEventListener("click", function () { openPage(det, b, status, "Opened on Luigi's page in your browser: choose routine work there."); });
+          r.appendChild(b); return;
+        }
+        b.addEventListener("click", function () {
+          r.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+          rpc("tools/call", { name: "approve_from_card", arguments: { request: det.request, nonce: nonce, choice: c.id } }).then(function (res) {
+            var o = (res || {}).structuredContent || {};
+            if (o.ok) answered(card, o.status === "approved", o.scope);
+            else { status.textContent = (o.error || {}).message || "That did not work. Use Luigi's approval page."; expiredView(card, det, status.textContent); }
+          }).catch(function () { status.textContent = "Could not reach Luigi."; r.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); });
+        });
+        r.appendChild(b);
+      });
+    } else {
+      var b = el("button", "b p"); b.type = "button"; b.appendChild(icon("arrow-square-out")); b.appendChild(document.createTextNode("Open approval page"));
+      b.addEventListener("click", function () { openPage(det, b, status, "Opened in your browser."); });
+      r.appendChild(b);
+    }
+    card.appendChild(r); card.appendChild(status);
+    if (!nonce) card.appendChild(el("p", "note", "Approve or decline on Luigi's page in your browser."));
+  }
+  function answered(card, yes, scope) {
+    card.replaceChildren();
+    head(card, yes ? "check-circle" : "info", yes ? "ok" : "", yes ? "Approved" : "Declined",
+         yes ? "Approved for " + (scope || "this change, once") + ". Tell Claude to go on." : "Luigi will not do this. Tell Claude what you want instead.");
+    size();
+  }
+  // Say what really happened: "opened" only when Luigi opened the browser; otherwise its reason and the link (follow-up, M4)
+  function openPage(det, b, status, okText) {
+    b.disabled = true;
+    rpc("tools/call", { name: "open_approval_page", arguments: { request: det.request } }).then(function (res) {
+      var o = (res || {}).structuredContent || {};
+      if (o.opened) { status.textContent = okText; size(); return; }
+      b.disabled = false;
+      status.textContent = (o.note || (o.error || {}).message || "Luigi did not open the page.") + (o.link ? " " + o.link : "");
+      size();
+    }).catch(function () { b.disabled = false; status.textContent = "Could not reach Luigi."; size(); });
+  }
+  function expiredView(card, det, why) {
+    card.replaceChildren();
+    head(card, "hourglass-medium", "", "This approval card has expired", why || "Ask Claude to try again, or answer on Luigi's approval page.");
+    var b = el("button", "b"); b.type = "button"; b.appendChild(icon("arrow-square-out")); b.appendChild(document.createTextNode("Open approval page"));
+    var st = el("p", "note");
+    b.addEventListener("click", function () { openPage(det, b, st, "Opened in your browser."); });
+    var r = el("div", "row"); r.appendChild(b); card.appendChild(r); card.appendChild(st); size();
+  }
+  // A question only the person answers, drawn with its options as buttons; a relayed answer as Confirm and Change (3 Dec 2026).
+  // Each press goes to Luigi with this card's nonce for that question (in _meta, not in the text the model reads).
+  function questionCard(card, out) {
+    var qs = out.question_card, nonces = (lastMeta["luigi/card"] || {}).questions || {}, ask = qs.filter(function (q) { return q.kind === "ask"; }).length;
+    head(card, "info", "warn", ask ? (ask > 1 ? "Luigi has questions for you" : "Luigi has a question for you") : "Is this your answer?",
+         ask ? "Only you can answer this. Claude cannot pick for you." : "Claude passed this on from the chat. It counts once you confirm it.");
+    qs.forEach(function (q) { card.appendChild(oneQuestion(q, nonces[q.id])); });
+    pageButton(card, (out.data || {}).page || ((out.error || {}).details || {}).page, "It is also waiting on Luigi's review page");
+  }
+  // A page Luigi started, opened through a tool call (Desktop's sandbox may block a plain link; PR 33 review 6). The link is
+  // shown as text to copy when Luigi does not open the browser.
+  function pageButton(card, pg, label) {
+    if (!pg || !pg.link || !pg.project) return;
+    var r = el("div", "row"), st = el("p", "note", label + "."), b = el("button", "b"); b.type = "button";
+    b.appendChild(icon("arrow-square-out")); b.appendChild(document.createTextNode("Open the review page"));
+    b.addEventListener("click", function () {
+      b.disabled = true;
+      rpc("tools/call", { name: "open_luigi_page", arguments: { project: pg.project, item: pg.item || "agents" } }).then(function (res) {
+        var o = (res || {}).structuredContent || {};
+        if (o.opened) st.textContent = "Opened in your browser.";
+        else { b.disabled = false; st.textContent = (o.note || (o.error || {}).message || "Luigi did not open the page.") + ((o.link || pg.link) ? " " + (o.link || pg.link) : ""); }
+        size();
+      }).catch(function () { b.disabled = false; st.textContent = "Could not reach Luigi. The page: " + pg.link; size(); });
+    });
+    r.appendChild(b); card.appendChild(r); card.appendChild(st);
+  }
+  function oneQuestion(q, nonce) {
+    var box = el("div"), r = el("div", "row"), st = el("p", "note");
+    box.style.cssText = "display:flex;flex-direction:column;gap:8px;padding-top:4px";
+    var dl = el("dl"); dl.appendChild(el("dt", "", q.kind === "ask" ? "Question" : "Question")); dl.appendChild(el("dd", "", q.question));
+    if (q.kind === "confirm") { dl.appendChild(el("dt", "", "Passed on")); dl.appendChild(el("dd", "", q.answer + (q.relayed_by ? " (by " + q.relayed_by + ")" : ""))); }
+    box.appendChild(dl);
+    if (q.note) box.appendChild(el("p", "note", q.note));
+    function send(action, choice, b) {
+      r.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); b.setAttribute("aria-busy", "true");
+      rpc("tools/call", { name: "answer_from_card", arguments: { question: q.id, nonce: nonce, action: action, choice: choice } }).then(function (res) {
+        var o = (res || {}).structuredContent || {};
+        if (o.ok) { box.replaceChildren(); var h = el("div", "head"), i = el("span", "ic " + (o.flags && o.flags.length ? "warn" : "ok")); i.appendChild(icon(o.flags && o.flags.length ? "warning-circle" : "check-circle")); h.appendChild(i);
+          var t = el("div"); t.appendChild(el("h1", "", (o.status === "confirmed" ? "Confirmed: " : o.status === "not_confirmed" ? "Not confirmed yet: " : "Answered: ") + o.answer));
+          t.appendChild(el("p", "sub", o.note || "Tell Claude to go on.")); h.appendChild(t); box.appendChild(h); size(); return; }
+        st.textContent = (o.error || {}).message || "That did not work. Answer on Luigi's review page."; size();
+      }).catch(function () { st.textContent = "Could not reach Luigi."; r.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); size(); });
+    }
+    function optionButtons(action, skip) {
+      (q.options || []).forEach(function (o) { if (o === skip) return; var b = el("button", "b"); b.type = "button"; b.textContent = o;  // all options look the same: Luigi never leans on one
+        b.addEventListener("click", function () { send(action, o, b); }); r.appendChild(b); });
+    }
+    if (!nonce) { box.appendChild(el("p", "note", "Answer it on Luigi's review page (the link is below).")); return box; }
+    if (q.kind === "ask") optionButtons("answer");
+    else {
+      var yes = el("button", "b p"); yes.type = "button"; yes.textContent = "Confirm: " + q.answer; yes.addEventListener("click", function () { send("confirm", q.answer, yes); });
+      var ch = el("button", "b"); ch.type = "button"; ch.textContent = "Change"; ch.setAttribute("aria-expanded", "false");
+      ch.addEventListener("click", function () { r.replaceChildren(); optionButtons("change", q.answer); var f = r.querySelector("button"); if (f) f.focus(); size(); });
+      r.appendChild(yes); r.appendChild(ch);
+    }
+    box.appendChild(r); box.appendChild(st); return box;
+  }
+  function question(card, e) {
+    var qs = (e.details || {}).questions || [], wc = (e.details || {}).waiting_for_confirmation || [];
+    head(card, "info", "warn", qs.length ? "Luigi has a question for you" : "An answer is waiting for you to confirm", e.message);
+    qs.slice(0, 3).forEach(function (q) { var dl = el("dl"); dl.appendChild(el("dt", "", "Question")); dl.appendChild(el("dd", "", q.question));
+      if (q.options) { dl.appendChild(el("dt", "", "Options")); dl.appendChild(el("dd", "", q.options.join(" \u00b7 "))); } card.appendChild(dl); });
+    wc.slice(0, 3).forEach(function (q) { var dl = el("dl"); dl.appendChild(el("dt", "", q.topic)); dl.appendChild(el("dd", "", q.answer)); card.appendChild(dl); });
+    var pg = (e.details || {}).page;
+    if (pg && pg.link) pageButton(card, pg, qs.length ? "Answer it on Luigi's review page" : "Confirm or change it on Luigi's review page");
+    else card.appendChild(el("p", "note", qs.length ? "Answer it on Luigi's review page." : "Confirm or change it on Luigi's review page."));
+  }
+  function spendView(card, d) {
+    head(card, "shield-check", "warn", "Claude asks to raise the spend limit", "By USD " + Number(d.amount_usd).toFixed(2) + ". Nothing paid runs until you grant it.");
+    if (d.page && d.page.link) pageButton(card, d.page, "Grant or refuse it on Luigi's review page");
+    else card.appendChild(el("p", "note", "Grant or refuse it on Luigi's review page."));
+  }
+  function proposalView(card, d) {
+    head(card, "film-strip", "", "A change is waiting for your review", (d.diff || []).slice(0, 2).join("; "));
+    if (d.page && d.page.link) pageButton(card, d.page, "Accept or reject it on Luigi's review page" + (d.render && d.render.job ? ". Its preview is rendering" : ""));
+    else card.appendChild(el("p", "note", "Accept or reject it on Luigi's review page." + (d.render && d.render.job ? " Its preview is rendering." : "")));
+    if (d.render && d.render.job) { var sub = el("div"); card.appendChild(sub);  // the job polls inside its own box, under the change
+      job(sub, { job: d.render.job, kind: "preview", revision: d.revision, state: d.render.state || "queued", plain: "Rendering the proposed revision." }); }
+  }
+  function job(card, d) {
+    var st = d.state || "queued", fin = ["completed", "failed", "cancelled", "outcome_unknown"].indexOf(st) >= 0;
+    var kind = st === "completed" ? (d.ready === false ? "warn" : "ok") : (st === "failed" || st === "outcome_unknown") ? "bad" : "warn";
+    var ic = st === "completed" ? "check-circle" : st === "failed" ? "warning-circle" : d.kind === "preview" ? "film-strip" : "hourglass-medium";
+    var title = ({ preview: "Preview", render: "Render", ingest: "Adding footage" }[d.kind] || "Job") + " of revision " + d.revision;
+    head(card, ic, kind, title, d.plain || d.story || st);
+    if (d.stage_list) { var s = el("div", "stages"); d.stage_list.forEach(function (x) { s.appendChild(el("span", "st " + (x.status === "done" ? "done" : x.status === "running" ? "run" : ""))); }); card.appendChild(s); }
+    if (st === "waiting_for_resources" && d.blocker) card.appendChild(el("p", "note", "Paused: " + d.blocker.message + " " + (d.blocker.clears || "")));
+    if (st === "waiting_for_input" && d.decisions_waiting && d.decisions_waiting.length) {
+      d.decisions_waiting.forEach(function (q) { var dl = el("dl"); dl.appendChild(el("dt", "", "Question")); dl.appendChild(el("dd", "", q.question));
+        dl.appendChild(el("dt", "", "Options")); dl.appendChild(el("dd", "", (q.options || []).join(" \u00b7 "))); card.appendChild(dl); });
+      card.appendChild(el("p", "note", "Answer Claude in the chat; questions about sending footage or installing models are answered on Luigi's page."));
+    }
+    if ((st === "failed" || st === "outcome_unknown") && d.error) {  // a Python traceback is for the log: show its last line
+      var lines = String(d.error).trim().split("\n"); card.appendChild(el("p", "note", lines[lines.length - 1]));
+    }
+    if (st === "completed" && d.kind === "preview") {
+      var holder = el("div"); card.appendChild(holder); holder.appendChild(el("div", "skel"));
+      rpc("resources/read", { uri: "luigi-preview://" + d.job }).then(function (res) {
+        var c = (res.contents || [])[0]; holder.replaceChildren();
+        if (!c || !c.blob) { holder.appendChild(el("p", "note", "The preview file is not available here.")); return size(); }
+        var v = el("video"); v.controls = true; v.playsInline = true; v.src = "data:" + (c.mimeType || "video/mp4") + ";base64," + c.blob; holder.appendChild(v); size();
+      }).catch(function (err) { holder.replaceChildren(el("p", "note", "The preview is not shown in the chat (" + (err && err.message || "not available") + "). It is on Luigi's page.")); size(); });
+    }
+    if (!fin && !poll) poll = setInterval(function () {
+      rpc("tools/call", { name: "get_job", arguments: { job: d.job } }).then(function (r) { var o = (r || {}).structuredContent || {}; if (o.data) { card.replaceChildren(); if (o.data.final) { clearInterval(poll); poll = null; } job(card, o.data); size(); } }).catch(function () {});
+    }, 4000);
+  }
+  rpc("ui/initialize", { protocolVersion: "2026-01-26", appInfo: { name: "luigi-card", version: "1" }, appCapabilities: {} })
+    .then(function () { note("ui/notifications/initialized"); }).catch(function () {});
+})();
+</script>
+</body>
+</html>

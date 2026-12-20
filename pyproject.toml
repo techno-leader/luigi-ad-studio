@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luigi-video-studio"
+version = "2.0.0"
+description = "Brief in, finished vertical ad films out: any brand, any product, on fal or Higgsfield."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Proprietary"}
+dependencies = [
+  "numpy>=2.0,<3",
+  "pillow>=13.0,<14",
+  "imageio-ffmpeg>=0.5,<1",
+  "certifi>=2024.2.2",
+  # text shaping (kerning, ligatures, Hebrew runs) and colour emoji (Apache-2.0, HarfBuzz inside); the type engine
+  # falls back to Pillow's basic layout when it is missing
+  "uharfbuzz>=0.57,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "bandit>=1.7", "pip-audit>=2.7", "luigi-video-studio[timeline]", "luigi-video-studio[mcp]"]
+keyring = ["keyring>=25"]
+# B6: the optional paid "watch" step of the critic (official Anthropic SDK). Off unless a person approves a call.
+watch = ["anthropic>=1.0"]
+# B4: the local MCP server for agents (official SDK, MIT, protocol 2026-07-28)
+mcp = ["mcp==2.3.0"]
+# P8.1 motion: skia-python (BSD-3-Clause) for vector ops, moderngl (MIT) for the GL Transitions host.
+# HyperFrames (Apache-2.0) is a Node tool installed outside Python: python -m luigi.edit.motion.hyperframes setup
+motion = ["skia-python==144.1", "moderngl==5.13.0"]
+# deliver's timeline export (Apache-2.0). No wheel for Python 3.14 yet: there deliver skips the XML and says so.
+timeline = ["opentimelineio==0.18.1 ; python_version < '3.14'", "otio-fcp-adapter==1.0.0 ; python_version < '3.14'", "otio-fcpx-xml-adapter==1.0.0 ; python_version < '3.14'"]
+
+[project.scripts]
+luigi = "luigi.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["luigi*"]
+
+[tool.setuptools.package-data]
+luigi = ["assets/fonts/*", "providers/catalog.json", "web/static/*", "edit/licences.json", "edit/text/text_rules.json", "edit/golden.json", "edit/safezones.json", "edit/product/models.json", "lang/*.json", "lang/*.gz", "edit/motion/runtime/*", "edit/motion/glsl/*", "resources/packs/*.json", "review/static/*", "agent/static/*", "export/adobe/capabilities/*.json", "export/adobe/stereo_limits.json", "export/adobe/compare_limits.json", "export/adobe/return_rules.json", "export/adobe/title_styles.json", "export/adobe/title_templates/*/*/*", "export/adobe/mapping.json", "export/level_keys.json", "export/regen_rules.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: renders video (seconds to a minute)", "live: calls a paid provider (needs keys and LUIGI_LIVE=1)", "ml: runs a model in the ML environment (needs LUIGI_ML=1)", "golden: needs the golden clips (luigi edit golden fetch)", "premiere: drives Premiere Pro through the Luigi bridge (needs LUIGI_PREMIERE=1 and Premiere open)", "aftereffects: drives After Effects by script (needs LUIGI_AE=1, After Effects open and its scripting setting on)"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "S", "UP", "I"]
+ignore = ["E501", "S101", "S311", "B008", "E731", "B023"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "workspace", ".venv"]

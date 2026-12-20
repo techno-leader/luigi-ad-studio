@@ -1,0 +1,11 @@
+{
+  "_about": "Country and market codes with the names a source document may use for them (for reading per-country facts such as 'US: Y / Canada: N'). Codes are ISO 3166 alpha-2 in lower case, plus eu (the EU-wide store). Not brand data.",
+  "countries": {
+    "us": ["usa", "united states", "u.s.", "america"], "ca": ["canada"], "au": ["australia"], "uk": ["gb", "united kingdom", "britain", "great britain"],
+    "eu": ["europe", "european union"], "de": ["germany"], "fr": ["france"], "es": ["spain"], "it": ["italy"], "nl": ["netherlands", "holland"],
+    "pl": ["poland"], "pt": ["portugal"], "ro": ["romania"], "gr": ["greece"], "hu": ["hungary"], "cz": ["czechia", "czech republic"],
+    "il": ["israel"], "in": ["india"], "jp": ["japan"], "kr": ["korea", "south korea"], "ae": ["uae", "united arab emirates", "middle east"],
+    "sa": ["saudi arabia", "ksa"], "sg": ["singapore"], "my": ["malaysia"], "th": ["thailand"], "tw": ["taiwan"], "hk": ["hong kong"],
+    "mx": ["mexico"], "br": ["brazil"], "ar": ["argentina"], "co": ["colombia"], "za": ["south africa"], "nz": ["new zealand"]
+  }
+}

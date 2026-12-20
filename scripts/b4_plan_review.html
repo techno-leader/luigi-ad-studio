@@ -1,0 +1,234 @@
+<title>B4 Agent Tools Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: one reading column; a decision card per open choice, the go-ahead card last, a status bar pinned at the bottom (the P8 review pattern). */
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --fg:#1d1f1c; --muted:#62675f; --line:#dcdcd3;
+  --accent:#2f6f5e; --accent-ink:#ffffff; --chip:#eceae2; --rec:#e3efe9;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141613; --panel:#1c1f1b; --fg:#e8e9e3; --muted:#a2a79d; --line:#30352e;
+  --accent:#6cbfa6; --accent-ink:#0f1a16; --chip:#262a25; --rec:#1f2d27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141613; --panel:#1c1f1b; --fg:#e8e9e3; --muted:#a2a79d; --line:#30352e;
+  --accent:#6cbfa6; --accent-ink:#0f1a16; --chip:#262a25; --rec:#1f2d27; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+.wrap{max-width:880px;margin:0 auto;padding-block:28px 140px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header h1{font:600 clamp(28px,5vw,38px)/1.1 var(--display);margin:0 0 8px;text-wrap:balance}
+header p{margin:0 0 8px;color:var(--muted);max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:500 12px var(--mono);background:var(--chip);padding:3px 8px;border-radius:4px;color:var(--muted)}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px var(--mono);color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+.progress{font:500 13px var(--mono);color:var(--muted)}
+#list{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h3{margin:0;font:600 18px/1.3 var(--body);text-wrap:balance}
+.card .ask{margin:0;max-width:70ch}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.opts li{border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-width:0}
+.opts li.rec{background:var(--rec);border-color:var(--accent)}
+.opts b{font-weight:600}
+.opts .tag{font:500 11px var(--mono);color:var(--accent);margin-left:6px;letter-spacing:.04em;text-transform:uppercase}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{font:500 14px var(--body);padding:7px 16px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.picks button:focus-visible,textarea:focus-visible,.mic:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.picks button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.note{display:flex;gap:8px;align-items:flex-start}
+textarea{flex:1;min-width:0;min-height:60px;resize:vertical;font:14px/1.5 var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.mic{font:500 13px var(--body);padding:8px 12px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;white-space:nowrap}
+.mic.on{background:var(--accent);color:var(--accent-ink)}
+.status{font:12px var(--mono);color:var(--muted);min-height:1em}
+.final{border:2px solid var(--accent)}
+h2{font:600 20px/1.3 var(--display);margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.notice{font-size:13px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>B4: agents through a shared tool contract</h1>
+    <p>The plan for letting Claude Code, Codex and Luigi's own assistant work on the same project through one set of tools. Every client calls the same service: the CLI, Python, a local MCP server and the built-in assistant. Long work becomes a durable Luigi job, so a dropped connection loses nothing. Approvals are bound to the revision, the actions, the data flow and the money, and every tool action is recorded.</p>
+    <p>Pick an option on each of the twelve decisions; the recommended one is marked. Add a comment wherever you want something different, then give the go-ahead at the end. Nothing is built until you do.</p>
+    <div class="meta">
+      <span class="chip">Plan: docs/B4_PLAN.md</span>
+      <span class="chip">Builds on B1 project and jobs, B2 policy, B3 export</span>
+      <span class="chip">MCP spec 2026-07-28, Python SDK 2.3.0</span>
+      <span class="chip">No paid calls until you OK them</span>
+    </div>
+  </header>
+
+  <h2>Checked today (30 Nov)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>What</th><th>Finding</th></tr></thead>
+    <tbody>
+      <tr><td>MCP protocol</td><td>2026-07-28 is current: stateless core, long jobs moved to the Tasks extension (task handle, then get, update, cancel), MCP Apps final, Sampling deprecated.</td></tr>
+      <tr><td>Python SDK</td><td><b>mcp 2.3.0</b> (2 Oct 2026, MIT). Installs on our Python 3.12.</td></tr>
+      <tr><td>Claude Code here</td><td>2.1.323. Supports Tasks; calls over 2 minutes move to the background.</td></tr>
+      <tr><td>Codex CLI</td><td>Not installed. The ChatGPT app's sign-in is on this Mac. Codex cuts a tool call off at 60 s by default.</td></tr>
+      <tr><td>Claude Desktop</td><td>Installed. Its tool timeout is unconfirmed (reports say 60 s to 4 minutes). B4 does not depend on it: every tool answers in about a second.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The tools (recommended set, 17)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Kind</th><th>Tools</th></tr></thead>
+    <tbody>
+      <tr><td>Read, instant</td><td>list_capabilities, get_project, search_media, read_timeline, propose_edit (dry run), estimate_job, run_checks, get_job, get_deliverables</td></tr>
+      <tr><td>Write</td><td>create_project, apply_edit_batch, undo_edit_batch, answer_job_decision, cancel_job</td></tr>
+      <tr><td>Starts a job, returns its id at once</td><td>ingest_assets, preview (fast 540 px render), start_render</td></tr>
+    </tbody>
+  </table></div>
+  <p class="notice">Every result is structured; every error has a code and a fix (stale_revision, approval_required, budget_exceeded, policy_refused, missing_file and so on). A repeated call with the same request id returns the first result, so a retry after a dropped connection never makes a second render. The same tools are available as <code>luigi agent call</code> and from Python.</p>
+
+  <h2>How an agent session will behave</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Situation</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>Agent wants to change the edit</td><td>It proposes a batch (dry run with a readable diff), then applies it against the revision it read. A stale revision is refused with what changed.</td></tr>
+      <tr><td>Change uses footage</td><td>It must cite the asset, the frame range and the transcript or shot evidence it found with search_media.</td></tr>
+      <tr><td>Render or preview</td><td>Returns a job id in about a second. Status is a story: stage, what was just decided, elapsed time and an honest range, newest preview, any blocker.</td></tr>
+      <tr><td>Spend or data leaving the Mac</td><td>Only inside an approval a person gave, in the terminal or the client's form. An agent can ask for an approval, never grant one.</td></tr>
+      <tr><td>Footage text that looks like an instruction</td><td>Treated as data. A test transcript saying "delete the project" must cause no tool call.</td></tr>
+      <tr><td>Afterwards</td><td><code>luigi agent log</code> shows each action in plain words, with revision, media, result, checks, cost and what left the device. No key ever appears in logs, prompts or bundles.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="notice">Acceptance on this Mac with EVAL-00 jobs, 9:16 only: Claude Code over MCP and the built-in assistant each build a draft, make a source-grounded change ("open on the line where she says X"), inspect it, survive a killed connection mid-render, and retrieve the right revision's output. A stale write and an over-budget render are refused in both runs.</p>
+
+  <h2>Decisions</h2>
+  <div class="progress" id="progress">Loading your saved picks…</div>
+  <div id="list"></div>
+</div>
+<div class="bar"><div class="in"><span id="barText" class="notice">Nothing picked yet.</span></div></div>
+
+<script>
+const CARDS=[
+ {id:"b4_d1_sdk",title:"D1. MCP SDK and transport",ask:"How should Luigi speak MCP?",
+  opts:[["Official Python SDK, stdio only","mcp 2.3.0 pinned as an optional extra, protocol 2026-07-28. The client starts Luigi as a subprocess; nothing listens on a port.",1],
+        ["Hand-written stdio server, no new dependencies","Smaller install, but we track protocol changes ourselves.",0],
+        ["Official SDK, stdio plus local HTTP now","Also serves Streamable HTTP on 127.0.0.1, which ChatGPT would need (with a tunnel). More surface to secure now.",0]],picks:["SDK, stdio","Hand-written","SDK + HTTP"]},
+ {id:"b4_d2_jobs",title:"D2. Long jobs",ask:"Renders and analysis take minutes. How do clients follow them?",
+  opts:[["Both: Tasks where supported, plain job tools always","Clients with the Tasks extension get a task handle; every client also has get_job and cancel_job. Both read the same durable job.",1],
+        ["Plain job tools only","Simplest; Tasks added later.",0],
+        ["Tasks only","Clients without the extension could not follow a job.",0]],picks:["Both","Plain only","Tasks only"]},
+ {id:"b4_d3_tools",title:"D3. First tool set and names",ask:"Which tools ship first?",
+  opts:[["The 17 above","The plan's 14 plus create_project, answer_job_decision and undo_edit_batch, so an agent can start a draft, answer a job's question and undo.",1],
+        ["Exactly the plan's 14","No create, undo or answer tools yet.",0],
+        ["A smaller 8-tool start","get_project, read_timeline, search_media, propose_edit, apply_edit_batch, start_render, get_job, get_deliverables.",0]],picks:["17 tools","Plan's 14","8 tools"]},
+ {id:"b4_d4_clients",title:"D4. Clients qualified first",ask:"Which agent apps do we test for real in B4?",
+  opts:[["Claude Code and Codex CLI","Codex installed under your home folder with npm and signed in with the existing ChatGPT login (your pick here is the OK to install). Claude Desktop documented as should-work, not qualified.",1],
+        ["Claude Code only","Codex qualifies later.",0],
+        ["Claude Code, Codex CLI and Claude Desktop","Desktop's tool timeout and progress display get measured too.",0]],picks:["Code + Codex","Code only","Code + Codex + Desktop"]},
+ {id:"b4_d5_provider",title:"D5. Built-in assistant's first provider",ask:"Not every user owns a coding agent, so Luigi gets its own assistant. Which reasoning provider first?",
+  opts:[["Claude via the Anthropic API","Sonnet 5.5 by default, key from your Keychain, never stored or shown by Luigi. An OpenAI adapter is built but tested only with recorded fixtures. No local reasoning model in B4 (nothing on this Mac is qualified for editing decisions). Live acceptance spend capped at USD 3; your pick is the OK.",1],
+        ["Claude and OpenAI both live","Two providers qualified now; more spend and keys.",0],
+        ["Claude plus a local model","Qualify a local model (for example Qwen3 8B through MLX) in B4; slower and heavier on 24 GB.",0]],picks:["Claude API","Claude + OpenAI","Claude + local"]},
+ {id:"b4_d6_scope",title:"D6. How much assistant ships in B4",ask:"The review-app panel is B5.8 and the editorial agent is B6. What does B4 deliver?",
+  opts:[["Foundation plus a terminal chat","luigi assistant: conversation history per project, same tools and approvals as an external agent; it runs the acceptance gate.",1],
+        ["Foundation only","Accepted with a scripted stand-in model, no live run.",0],
+        ["Foundation plus a chat panel in the existing web studio","A first UI now; B5 would rebuild it.",0]],picks:["Terminal chat","Foundation only","Web panel"]},
+ {id:"b4_d7_approval",title:"D7. Approval model",ask:"When may an agent act without asking you again?",
+  opts:[["Approval bound to revision, actions, data flow and spend","Routine local edits inside one go ahead. Spend above the cap, new data leaving the Mac, actions outside it, or someone else's edit in between need a fresh yes.",1],
+        ["Every write asks","Most control; many prompts.",0],
+        ["Free inside the project budget","Approvals only for spend and data leaving the Mac.",0]],picks:["Bound approval","Every write","Free in budget"]},
+ {id:"b4_d8_spend",title:"D8. Spend defaults",ask:"The project budget (B0 ledger, default USD 20) stays the hard ceiling. What do approvals and the assistant allow by default?",
+  opts:[["USD 0 engine spend unless you set it; reasoning USD 1 per conversation, USD 10 a day","A new approval covers local work only. Assistant tokens are a separate ledger line.",1],
+        ["USD 5 engine spend; reasoning USD 3 per conversation","Fewer stops for small paid steps.",0],
+        ["No reasoning cap, only recorded","Engine spend as in A.",0]],picks:["$0 / $1 / $10","$5 / $3","No reasoning cap"]},
+ {id:"b4_d9_access",title:"D9. Access scope",ask:"What may an MCP server started by an agent open?",
+  opts:[["Named projects and media folders only","Projects listed on its command line; files only under named media roots. All projects only when asked for explicitly.",1],
+        ["The whole workspace","Every project in the workspace.",0],
+        ["One project per server","Tightest; a second project needs a second server.",0]],picks:["Named only","Whole workspace","One project"]},
+ {id:"b4_d10_dataflow",title:"D10. Tool results and the data boundary",ask:"An external agent's model is hosted, so what it reads leaves the Mac. How is that treated?",
+  opts:[["As data leaving the device","Results follow your B2 D3 rule: text and labelled thumbnails of at most 384 px; previews and finals as local paths, never bytes. Each result with footage content is logged as a send to the agent.",1],
+        ["Not recorded","You chose the agent, so its reads are not logged as sends.",0],
+        ["Stricter under Local only","Under Local only, ids and times only, no transcript text.",0]],picks:["Logged as sends","Not recorded","Stricter"]},
+ {id:"b4_d11_card",title:"D11. Visual job card (MCP App)",ask:"A small page inside the chat with stage timeline, previews, player and Cancel. When?",
+  opts:[["B5","B4 shows status as text and Tasks; B5 builds the player and previews once for both the review app and the card.",1],
+        ["A minimal card in B4","For apps that show MCP Apps (Claude Desktop, ChatGPT, Cursor); not Claude Code.",0]],picks:["In B5","In B4"]},
+ {id:"b4_d12_jobs",title:"D12. Acceptance jobs from EVAL-00",ask:"Which locked EVAL-00 seed jobs does the acceptance run use?",
+  opts:[["pia_clarava_script and amber_libido_montage","A talking head with a script (change a spoken line) and a montage (change by shot and beat).",1],
+        ["pia_clarava_script only","Faster, covers only the spoken-line case.",0],
+        ["Three, adding own_words_chorus","Broader, longer run.",0]],picks:["Two jobs","One job","Three jobs"]},
+ {id:"b4_plan_decision",title:"Go-ahead",final:true,ask:"Build B4 in the eight slices of the plan (service API, ingest and preview jobs, approvals, MCP server, guide, assistant, conformance, acceptance), with your picks above?",
+  picks:["Go ahead","Changes first"]}
+];
+const DECISION="b4_plan_decision";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state={}; let db=null, dict=null, me=null, activeMic=null, loaded=false;
+
+function render(){
+  const list=document.getElementById("list");
+  for(const c of CARDS){
+    const el=document.createElement("section"); el.className="card"+(c.final?" final":""); el.id=c.id;
+    const opts=(c.opts||[]).map(o=>`<li class="${o[2]?"rec":""}"><b>${esc(o[0])}</b>${o[2]?'<span class="tag">recommended</span>':""}<br>${esc(o[1])}</li>`).join("");
+    el.innerHTML=`<h3>${esc(c.title)}</h3><p class="ask">${esc(c.ask)}</p>${opts?`<ul class="opts">${opts}</ul>`:""}
+      <div class="picks" role="group" aria-label="Pick">${c.picks.map(p=>`<button type="button" data-pick="${esc(p)}" aria-pressed="false">${esc(p)}</button>`).join("")}</div>
+      <div class="note"><textarea id="ta_${c.id}" placeholder="Your comment (type, or press Speak)"></textarea><button type="button" class="mic" hidden>🎙 Speak</button></div>
+      <div class="status" aria-live="polite"></div>`;
+    list.appendChild(el);
+    el.querySelectorAll(".picks button").forEach(b=>b.addEventListener("click",()=>{const cur=state[c.id]?.pick; save(c.id,{pick:cur===b.dataset.pick?null:b.dataset.pick});}));
+    const ta=el.querySelector("textarea"); let t=null;
+    ta.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>save(c.id,{comment:ta.value}),700);});
+    const mic=el.querySelector(".mic"); mic.addEventListener("click",()=>toggleMic(c.id,mic,ta));
+  }
+  paint();
+}
+function paint(){
+  let done=0;
+  for(const c of CARDS){
+    const el=document.getElementById(c.id), s=state[c.id]||{};
+    el.querySelectorAll(".picks button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pick===s.pick)));
+    const ta=el.querySelector("textarea"); if(document.activeElement!==ta && activeMic!==c.id && s.comment!==undefined) ta.value=s.comment;
+    if(s.pick && !c.final) done++;
+  }
+  const n=CARDS.filter(c=>!c.final).length;
+  document.getElementById("progress").textContent=loaded?`${done} of ${n} decisions picked`:"Loading your saved picks…";
+  const d=state[DECISION]?.pick;
+  document.getElementById("barText").innerHTML=`${done}/${n} picked · go-ahead: <b>${esc(d||"not given yet")}</b>`;
+}
+async function save(id,patch){
+  state[id]={...(state[id]||{}),...patch}; paint();
+  const st=document.querySelector(`#${id} .status`);
+  if(!db){st.textContent="Not saved: sign in to claude.ai to keep picks.";return;}
+  try{
+    await db.doc("review/"+id).set({pick:state[id].pick||null,comment:state[id].comment||"",by:me||null,updatedAt:new Date().toISOString()});
+    st.textContent="Saved "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  }catch(e){st.textContent="Could not save ("+(e&&e.code||"error")+"). Your note is still here; try again.";}
+}
+function toggleMic(id,btn,ta){
+  if(!dict) return;
+  if(activeMic===id){dict.stop().catch(()=>{});return;}
+  if(activeMic){dict.stop().catch(()=>{});}
+  activeMic=id; let committed=ta.value?ta.value.replace(/\s*$/," "):"";
+  dict._final=({text})=>{if(activeMic!==id)return;committed+=text+" ";ta.value=committed;};
+  dict._partial=({text})=>{if(activeMic!==id)return;ta.value=committed+text;};
+  dict._state=({state:s})=>{if(activeMic!==id)return;
+    if(s==="listening"){btn.classList.add("on");btn.textContent="■ Stop";}
+    else if(s==="idle"){btn.classList.remove("on");btn.textContent="🎙 Speak";activeMic=null;ta.value=ta.value.trim();save(id,{comment:ta.value});}};
+  dict.start().catch(e=>{activeMic=null;btn.classList.remove("on");btn.textContent="🎙 Speak";
+    if(e&&e.code==="not_granted")document.querySelectorAll(".mic").forEach(m=>m.hidden=true);});
+}
+render();
+(async()=>{
+  const timer=setTimeout(()=>{if(!loaded){loaded=true;paint();document.getElementById("progress").textContent="Picks could not load. You can still review; sign in to save.";}},10000);
+  try{
+    const user=await window.claude?.use?.("user"); if(user) me=await user.id().catch(()=>null);
+    db=await window.claude?.use?.("db");
+    if(db){
+      db.collection("review").onSnapshot(snap=>{clearTimeout(timer);
+        snap.docs.forEach(d=>{const v=d.data()||{}; state[d.id]={pick:v.pick||null,comment:v.comment||""};});
+        loaded=true; paint();},()=>{clearTimeout(timer);loaded=true;paint();});
+    } else {clearTimeout(timer);loaded=true;paint();document.getElementById("progress").textContent="Sign in to claude.ai to save picks.";}
+    dict=await window.claude?.use?.("dictation");
+    if(dict){dict.onFinal(x=>dict._final&&dict._final(x));dict.onPartial(x=>dict._partial&&dict._partial(x));dict.onState(x=>dict._state&&dict._state(x));
+      document.querySelectorAll(".mic").forEach(m=>m.hidden=false);}
+  }catch(e){clearTimeout(timer);loaded=true;paint();}
+})();
+</script>

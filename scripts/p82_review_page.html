@@ -1,0 +1,142 @@
+<title>P8.2 Gate Review __TITLE__</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --fg:#1d1f1c; --muted:#62675f; --line:#dcdcd3;
+  --accent:#2f6f5e; --accent-ink:#ffffff; --pass:#2f7d4a; --warn:#a8670f; --fail:#b23a2e; --chip:#eceae2;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141613; --panel:#1c1f1b; --fg:#e8e9e3; --muted:#a2a79d; --line:#30352e;
+  --accent:#6cbfa6; --accent-ink:#0f1a16; --pass:#6cc48a; --warn:#e0a850; --fail:#ec7b6d; --chip:#262a25; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141613; --panel:#1c1f1b; --fg:#e8e9e3; --muted:#a2a79d; --line:#30352e;
+  --accent:#6cbfa6; --accent-ink:#0f1a16; --pass:#6cc48a; --warn:#e0a850; --fail:#ec7b6d; --chip:#262a25; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 140px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+header h1{font:600 clamp(28px,5vw,40px)/1.1 var(--display);margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 6px;color:var(--muted);max-width:72ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:500 12px var(--mono);background:var(--chip);padding:3px 8px;border-radius:4px;color:var(--muted)}
+.progress{font:500 13px var(--mono);color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h3{margin:0;font:600 18px/1.3 var(--body)}
+.card .ask{margin:0}
+.media{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.media figure,.imgs figure{margin:0;min-width:0}
+.media video{width:100%;max-height:68vh;object-fit:contain;border-radius:6px;background:#000;display:block}
+.imgs{display:flex;flex-direction:column;gap:10px}
+.imgs img{width:100%;border-radius:6px;display:block}
+figcaption{font:12px var(--mono);color:var(--muted);margin-top:4px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{font:500 14px var(--body);padding:7px 16px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.picks button:focus-visible,textarea:focus-visible,.mic:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.picks button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.note{display:flex;gap:8px;align-items:flex-start}
+textarea{flex:1;min-width:0;min-height:64px;resize:vertical;font:14px/1.5 var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.mic{font:500 13px var(--body);padding:8px 12px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;white-space:nowrap}
+.mic.on{background:var(--accent);color:var(--accent-ink)}
+.status{font:12px var(--mono);color:var(--muted);min-height:1em}
+.final{border:2px solid var(--accent)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice{font-size:13px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>P8.2 transitions, round __ROUND__</h1>
+    <p>__INTRO__</p>
+    <p>Videos here are 720 px web copies. The 1440 px renders, contact sheets and manifest are in __PACK__.</p>
+    <div class="meta">
+      <span class="chip">PR: P8.2 transitions</span>
+      <span class="chip">Mattes: local SAM 2.1, no paid calls</span>
+      <span class="chip">GL Transitions: MIT only</span>
+      <span class="chip">No push, dissolve, shake, Lottie or SFX</span>
+    </div>
+  </header>
+  <div class="progress" id="progress">Loading your saved picks…</div>
+  <div id="list"></div>
+</div>
+<div class="bar"><div class="in"><span id="barText" class="notice">Nothing picked yet.</span></div></div>
+
+<script>
+const M="m/";
+const CARDS=__CARDS__;
+const DECISION="p82_decision";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state={}; let db=null, dict=null, me=null, activeMic=null, loaded=false;
+
+function render(){
+  const list=document.getElementById("list");
+  for(const c of CARDS){
+    const el=document.createElement("section"); el.className="card"+(c.final?" final":""); el.id=c.id;
+    const picks=c.picks||["A","B","C"];
+    const vids=(c.media||[]).map(m=>`<figure><video src="${M+esc(m.v)}" controls preload="metadata" playsinline></video><figcaption>${esc(m.c)}</figcaption></figure>`).join("");
+    const imgs=(c.imgs||[]).map(m=>`<figure><img src="${M+esc(m.i)}" alt="${esc(m.c)}" loading="lazy"><figcaption>${esc(m.c)}</figcaption></figure>`).join("");
+    el.innerHTML=`<h3>${esc(c.title)}${c.aspect?` <span class="chip">${esc(c.aspect)} · ${c.size[0]} x ${c.size[1]}</span>`:""}</h3>
+      <p class="ask">${esc(c.ask)}</p>
+      ${vids?`<div class="media">${vids}</div>`:""}${imgs?`<div class="imgs">${imgs}</div>`:""}
+      <div class="picks" role="group" aria-label="Pick">${picks.map(p=>`<button type="button" data-pick="${esc(p)}" aria-pressed="false">${(c.final||p.length>1)?esc(p):"Pick "+esc(p)}</button>`).join("")}</div>
+      <div class="note"><textarea placeholder="Your comment (type, or press Speak)"></textarea><button type="button" class="mic" hidden>🎙 Speak</button></div>
+      <div class="status" aria-live="polite"></div>`;
+    list.appendChild(el);
+    el.querySelectorAll(".picks button").forEach(b=>b.addEventListener("click",()=>{const cur=state[c.id]?.pick; save(c.id,{pick:cur===b.dataset.pick?null:b.dataset.pick});}));
+    const ta=el.querySelector("textarea"); let t=null;
+    ta.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>save(c.id,{comment:ta.value}),700);});
+    const mic=el.querySelector(".mic"); mic.addEventListener("click",()=>toggleMic(c.id,mic,ta));
+  }
+  paint();
+}
+function paint(){
+  let done=0;
+  for(const c of CARDS){
+    const el=document.getElementById(c.id), s=state[c.id]||{};
+    el.querySelectorAll(".picks button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pick===s.pick)));
+    const ta=el.querySelector("textarea"); if(document.activeElement!==ta && activeMic!==c.id && s.comment!==undefined) ta.value=s.comment;
+    if(s.pick && !c.final) done++;
+  }
+  const n=CARDS.filter(c=>!c.final).length;
+  document.getElementById("progress").textContent=loaded?`${done} of ${n} items picked`:"Loading your saved picks…";
+  const d=state[DECISION]?.pick;
+  document.getElementById("barText").innerHTML=`${done}/${n} picked · decision: <b>${esc(d||"not made yet")}</b>`;
+}
+async function save(id,patch){
+  state[id]={...(state[id]||{}),...patch}; paint();
+  const st=document.querySelector(`#${id} .status`);
+  if(!db){st.textContent="Not saved: sign in to claude.ai to keep picks.";return;}
+  try{
+    await db.doc("review/"+id).set({pick:state[id].pick||null,comment:state[id].comment||"",by:me||null,updatedAt:new Date().toISOString()});
+    st.textContent="Saved "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  }catch(e){st.textContent="Could not save ("+(e&&e.code||"error")+"). Your note is still here; try again.";}
+}
+function toggleMic(id,btn,ta){
+  if(!dict) return;
+  if(activeMic===id){dict.stop().catch(()=>{});return;}
+  if(activeMic){dict.stop().catch(()=>{});}
+  activeMic=id; let committed=ta.value?ta.value.replace(/\s*$/," "):"";
+  dict._final=({text})=>{if(activeMic!==id)return;committed+=text+" ";ta.value=committed;};
+  dict._partial=({text})=>{if(activeMic!==id)return;ta.value=committed+text;};
+  dict._state=({state:s})=>{if(activeMic!==id)return;
+    if(s==="listening"){btn.classList.add("on");btn.textContent="■ Stop";}
+    else if(s==="idle"){btn.classList.remove("on");btn.textContent="🎙 Speak";activeMic=null;ta.value=ta.value.trim();save(id,{comment:ta.value});}};
+  dict.start().catch(e=>{activeMic=null;btn.classList.remove("on");btn.textContent="🎙 Speak";
+    if(e&&e.code==="not_granted")document.querySelectorAll(".mic").forEach(m=>m.hidden=true);});
+}
+render();
+(async()=>{
+  const timer=setTimeout(()=>{if(!loaded){loaded=true;paint();document.getElementById("progress").textContent="Picks could not load. You can still review; sign in to save.";}},10000);
+  try{
+    const user=await window.claude?.use?.("user"); if(user) me=await user.id().catch(()=>null);
+    db=await window.claude?.use?.("db");
+    if(db){
+      db.collection("review").onSnapshot(snap=>{clearTimeout(timer);
+        snap.docs.forEach(d=>{const v=d.data()||{}; state[d.id]={pick:v.pick||null,comment:v.comment||""};});
+        loaded=true; paint();},()=>{clearTimeout(timer);loaded=true;paint();});
+    } else {clearTimeout(timer);loaded=true;paint();document.getElementById("progress").textContent="Sign in to claude.ai to save picks.";}
+    dict=await window.claude?.use?.("dictation");
+    if(dict){dict.onFinal(x=>dict._final&&dict._final(x));dict.onPartial(x=>dict._partial&&dict._partial(x));dict.onState(x=>dict._state&&dict._state(x));
+      document.querySelectorAll(".mic").forEach(m=>m.hidden=false);}
+  }catch(e){clearTimeout(timer);loaded=true;paint();}
+})();
+</script>

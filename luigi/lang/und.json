@@ -1,0 +1,27 @@
+{
+  "_about": "The fallback for a language with no file of its own: sentence ends from punctuation in any script, no word lists, no dictionary (names are then corrected only from a brand pack's known mishearings, never by similarity). container words map words of a product's name, in this language, to what the detector is asked to find (English words: the detector reads English).",
+  "sentence_end": "[.!?。！？؟۔।…]+[\"'”’)\\]」』]*$",
+  "roles": {
+    "hook_open": [],
+    "hook": [],
+    "problem": [],
+    "proof": [],
+    "product": [],
+    "cta": [],
+    "step": []
+  },
+  "intro": [],
+  "closing": [],
+  "product_words": [],
+  "container_words": [],
+  "dictionary": null,
+  "fuzzy_names": false,
+  "container_default": "product",
+  "caption_i_forms": [],
+  "caption_weak_end": [],
+  "caption_object_start": [],
+  "howto": [],
+  "sequel_start": [],
+  "demo_cue": [],
+  "list_and": []
+}

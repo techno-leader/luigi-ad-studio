@@ -1,0 +1,46 @@
+{
+ "schema": "luigi.premiere.compare.limits/1",
+ "note": "Every limit `luigi premiere compare` holds an export to. `sources` says where each figure came from. Figures marked as starting values have not been set from enough real exports yet. The per-channel stereo check takes its figures from stereo_limits.json.",
+ "layout": {
+  "duration_frames": 1.5,
+  "fps": 0.01,
+  "channels": 2,
+  "sample_rate": 48000
+ },
+ "picture": {
+  "width": 64,
+  "search_frames": 4,
+  "flat_below": 0.5,
+  "blocks_across": 8,
+  "block_frames": 8
+ },
+ "colour": {
+  "mean_delta_e": 4.0,
+  "worst_frame_delta_e": 10.0,
+  "worst_block_delta_e": 12.0,
+  "mean_lightness_shift": 1.0
+ },
+ "loudness": {
+  "integrated_lu": 1.0,
+  "expected_change_lu": 0.5
+ },
+ "av": {
+  "offset_ms": 10.0,
+  "aac_priming_samples": 1024,
+  "search_seconds": 0.25,
+  "min_correlation": 0.3,
+  "sample_rate": 8000,
+  "start_frames": 1.0
+ },
+ "sources": {
+  "layout": "B3 acceptance bar (30 Nov 2026): size, rate and sound layout equal; length within 1.5 frames.",
+  "picture": "Method settings, not limits: 64 px wide frames, a search of 4 frames either way, 8 blocks across, the worst 8 frames per block.",
+  "colour.mean_delta_e": "Starting value. Live keyed-check of 11 Dec 2026 (Premiere 27.0.1 build 7, Mac, synthetic SDR package) measured 3.65; B3 runs showed about 5 grey levels between export and master on SDR shots. Limit 4.0: about 10 percent over the one measured value, so it is tight.",
+  "colour.worst_frame_delta_e": "Starting value. The same live run measured 5.14; limit 10.0, about twice that.",
+  "colour.worst_block_delta_e": "Starting value. The same live run measured 5.91; a white patch over 2 percent of the frame measures about 98 and a caption bar about 129 in the tests. Limit 12.0, about twice the measured value.",
+  "colour.mean_lightness_shift": "The same live run measured +0.68 L*. Limit 1.0: the measured value with a margin of about 1.5 times. A gamma of 1.1 measures 1.27 in the tests and fails.",
+  "loudness.integrated_lu": "B7 plan contract row for music: the export matches the reference within 1 LU. Not met on the live run of 11 Dec 2026, on the old mono audio layout: the export measured 2.87 LU under the master, with dialogue and music both about 3 dB down (the B3 acceptance exports, -17.06 and -17.20 LUFS against a -14 LUFS master, show the same gap). Met on the live run of 14 Dec 2026 with the stereo writer (code at ebda2e5): +0.15 LU. The limit was not changed for either run.",
+  "loudness.expected_change_lu": "Starting value, not yet exercised on a live run (the run stopped before the -6 dB step).",
+  "av": "Live runs measured the export's sound 21.2 to 21.4 ms late with the picture on the frame: that is the AAC encoder's priming, 1024 samples (21.33 ms at 48 kHz), which a decoder without the file's edit list plays as silence before the sound. So for an AAC export aac_priming_samples at the export's sample rate is taken off the sound lag first. offset_ms 10.0: starting value, in ms so it means the same at any frame rate; under the priming, so an export whose priming was not taken off fails, and well inside the B3 bar of one frame (33 ms at 30 fps). start_frames 1.0: the B3 bar for the start (picture and sound). min_correlation and sample_rate are method settings."
+ }
+}

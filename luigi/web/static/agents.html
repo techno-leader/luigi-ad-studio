@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="luigi-token" content="__TOKEN__">
+<title>Luigi Agents</title>
+<link rel="stylesheet" href="/agents.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="lbl">Luigi studio</p>
+      <h1>Agents</h1>
+      <p class="lede">What Claude Code, Codex and Claude Desktop did in this workspace, and what is waiting for your approval.</p>
+    </div>
+    <div class="top-r">
+      <span class="live" id="live" aria-live="polite"><span class="dot"></span><span id="liveText">Loading</span></span>
+      <button type="button" class="b b-g" id="refresh"><svg class="icon" data-i="arrow-clockwise"></svg>Refresh</button>
+      <a class="b b-q" id="studio" href="/">Studio</a>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden role="alert">
+    <svg class="icon" data-i="warning-circle"></svg><span id="bannerText"></span>
+    <button type="button" class="b b-q" id="retry">Try again</button>
+  </div>
+
+  <div class="banner flag" id="flaggedBanner" hidden role="alert"><svg class="icon" data-i="warning-circle"></svg><div id="flaggedText"></div></div>
+
+  <section aria-labelledby="hPending">
+    <div class="sec-h"><h2 id="hPending">Waiting for you</h2><span class="count mono" id="pendingCount"></span></div>
+    <div id="pending" class="cards"></div>
+  </section>
+
+  <section aria-labelledby="hActivity">
+    <div class="sec-h">
+      <h2 id="hActivity">Activity</h2>
+      <div class="tools">
+        <label class="sel"><span class="vh">Project</span>
+          <select id="project"><option value="">All projects</option></select>
+          <svg class="icon" data-i="caret-up-down"></svg>
+        </label>
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" class="seg-b" data-f="" aria-pressed="true">All</button>
+          <button type="button" class="seg-b" data-f="1" aria-pressed="false">Refused</button>
+        </div>
+      </div>
+    </div>
+    <ol id="calls" class="calls" aria-live="off"></ol>
+  </section>
+
+  <div class="cols">
+    <section aria-labelledby="hJobs">
+      <div class="sec-h"><h2 id="hJobs">Jobs agents started</h2></div>
+      <ul id="jobs" class="rows"></ul>
+    </section>
+    <section aria-labelledby="hSent">
+      <div class="sec-h"><h2 id="hSent">Sent to agents</h2></div>
+      <p class="note-s">Agents run on hosted models, so footage text they read leaves this Mac. Media never does: previews and finals are given as file paths.</p>
+      <ul id="sent" class="rows"></ul>
+      <div class="sec-h sec-h2"><h2 id="hApprovals">Past approvals</h2></div>
+      <ul id="approvals" class="rows"></ul>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/agents.js"></script>
+</body>
+</html>

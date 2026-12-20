@@ -1,0 +1,1402 @@
+{
+ "schema": "luigi.adobe.capabilities/2",
+ "app": "premiere",
+ "version": "27.0.1",
+ "build": "7",
+ "os": "mac",
+ "os_version": "27.2.1",
+ "bridge": "cep-extendscript",
+ "probed_at": "2026-12-14T21:41:37+05:30",
+ "luigi_version": "2.0.0",
+ "probe_commit": "cf77750013c3a776e2795c31f4c9535cf8c0bab4",
+ "stopped": null,
+ "operations": {
+  "project.new_save_reopen": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "saved, closed (no longer in the open list), reopened with 5 sequences"
+  },
+  "project.new_leaves_others_open": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "not_run",
+   "detail": "no other project was open (the probe refuses to start otherwise)"
+  },
+  "xml.import": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "1080x1920, video [('probe a', 0, 762048000000, 254016000000), ('probe b', 762048000000, 1524096000000, 254016000000)], 1 audio clips, offline none"
+  },
+  "xml.keyframes.scale": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "2 keys, values 100 and 120; keys at frames 30 and 90 of the file (meant 30 and 90)",
+   "key_ticks": [
+    254016000000,
+    762048000000
+   ]
+  },
+  "xml.keyframes.level": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "key_ticks": [
+    0,
+    508032000000
+   ],
+   "raw": [
+    0.08891399949789,
+    0.04445699974895
+   ],
+   "db": [
+    -6.021,
+    -12.041
+   ],
+   "wanted_db": [
+    -6.021,
+    -12.041
+   ],
+   "detail": "2 keys; Premiere holds 0.088914 and 0.044457, which is -6.02 and -12.04 dB; meant -6.02 and -12.04 dB (within 0.1 dB: yes)"
+  },
+  "xml.keyframes.level.in_point": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "key_ticks": [
+    254016000000,
+    762048000000
+   ],
+   "raw": [
+    0.08891399949789,
+    0.04445699974895
+   ],
+   "db": [
+    -6.021,
+    -12.041
+   ],
+   "wanted_db": [
+    -6.021,
+    -12.041
+   ],
+   "detail": "1 music clip, each: clip in point at frame 30.0 (meant 30); 2 keys at frames [30.0, 90.0] of the file (meant 30 and 90); 2 keys; Premiere holds 0.088914 and 0.044457, which is -6.02 and -12.04 dB; meant -6.02 and -12.04 dB (within 0.1 dB: yes)",
+   "clips": 1
+  },
+  "xml.transition.dissolve": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "1 transitions: [('Cross Dissolve', 75, 105)]"
+  },
+  "xml.speed": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "speed 0.5 (meant 0.5); on the timeline 0 to 90 (meant 0 to 90); in the file 30 to 120 (meant 30 to 75)"
+  },
+  "xml.speed.0_5": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "speed 0.5 (meant 0.5); on the timeline 0 to 90 (meant 0 to 90); in the file 30 to 120 (meant 30 to 75)"
+  },
+  "xml.speed.2": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "speed 2 (meant 2); on the timeline 0 to 90 (meant 0 to 90); in the file 30 to 120 (meant 30 to 210)"
+  },
+  "xml.speed.0_4": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "speed 0.4 (meant 0.4); on the timeline 0 to 90 (meant 0 to 90); in the file 30 to 120 (meant 30 to 66)"
+  },
+  "xml.keyframes.position": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "2 keys, values [0.5, 0.5] and [0.7, 0.3]; meant [0.5, 0.5] and [0.6, 0.4]; keys at frames 30 and 90 of the file (meant 30 and 90); the XML's horiz 0.2 came out as x 0.7000, so one unit of horiz is 1.0000 of the frame (mapping.json says half_frame)",
+   "key_ticks": [
+    254016000000,
+    762048000000
+   ]
+  },
+  "xml.keyframes.rotation": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "2 keys, values 0 and 10; meant 0 and 10; keys at frames 30 and 90 of the file (meant 30 and 90)",
+   "key_ticks": [
+    254016000000,
+    762048000000
+   ]
+  },
+  "xml.keyframes.opacity": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "2 keys, values 100 and 40; meant 100 and 40; keys at frames 30 and 90 of the file (meant 30 and 90)",
+   "key_ticks": [
+    254016000000,
+    762048000000
+   ]
+  },
+  "xml.keyframes.bezier": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "2 keys, values 100 and 120; meant 100 and 120; keys at frames 30 and 90 of the file (meant 30 and 90); between them 0.25: 105 (bezier 111.547, straight 105.000), 0.5: 110 (bezier 117.444, straight 110.000), 0.75: 115 (bezier 119.668, straight 115.000)",
+   "key_ticks": [
+    254016000000,
+    762048000000
+   ]
+  },
+  "xml.transition.dip_black": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "1 transitions: [('Cross Dissolve', 75, 105)]; meant Dip to Black"
+  },
+  "xml.transition.dip_white": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "1 transitions: [('Cross Dissolve', 75, 105)]; meant Dip to White"
+  },
+  "xml.audio.stereo.single_clip": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "the file's left channel only, on both sides. left out: 520 Hz -9.0, 1250 Hz -99.0 dB; right out: 520 Hz -9.0, 1250 Hz -99.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only); left-only file: left out -9.0 dB, right out -9.0 dB. Premiere made 2 audio clips on 1 tracks (type 0, 2 channel clip",
+   "measured": {
+    "seconds": 6.0,
+    "lr": {
+     "left": {
+      "520": -9.03,
+      "1250": -99.0
+     },
+     "right": {
+      "520": -9.03,
+      "1250": -99.0
+     }
+    },
+    "lonly": {
+     "left": {
+      "830": -9.03
+     },
+     "right": {
+      "830": -9.03
+     }
+    }
+   },
+   "heard": "the file's left channel only, on both sides",
+   "said": "the file's left channel only, on both sides. left out: 520 Hz -9.0, 1250 Hz -99.0 dB; right out: 520 Hz -9.0, 1250 Hz -99.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only); left-only file: left out -9.0 dB, right out -9.0 dB",
+   "layout": [
+    {
+     "name": "Audio 1",
+     "clips": [
+      {
+       "name": "probe lr",
+       "start": 0,
+       "end": 762048000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 0
+      },
+      {
+       "name": "probe lonly",
+       "start": 762048000000,
+       "end": 1524096000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 0
+      }
+     ]
+    }
+   ]
+  },
+  "xml.audio.stereo.sourcetrack_only": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "the file's left channel only, on both sides. left out: 520 Hz -9.0, 1250 Hz -99.0 dB; right out: 520 Hz -9.0, 1250 Hz -99.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only); left-only file: left out -9.0 dB, right out -9.0 dB. Premiere made 2 audio clips on 1 tracks (type 0, 2 channel clip",
+   "measured": {
+    "seconds": 6.0,
+    "lr": {
+     "left": {
+      "520": -9.03,
+      "1250": -99.0
+     },
+     "right": {
+      "520": -9.03,
+      "1250": -99.0
+     }
+    },
+    "lonly": {
+     "left": {
+      "830": -9.03
+     },
+     "right": {
+      "830": -9.03
+     }
+    }
+   },
+   "heard": "the file's left channel only, on both sides",
+   "said": "the file's left channel only, on both sides. left out: 520 Hz -9.0, 1250 Hz -99.0 dB; right out: 520 Hz -9.0, 1250 Hz -99.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only); left-only file: left out -9.0 dB, right out -9.0 dB",
+   "layout": [
+    {
+     "name": "Audio 1",
+     "clips": [
+      {
+       "name": "probe lr",
+       "start": 0,
+       "end": 762048000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 0
+      },
+      {
+       "name": "probe lonly",
+       "start": 762048000000,
+       "end": 1524096000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 0
+      }
+     ]
+    }
+   ]
+  },
+  "xml.audio.stereo.track_type_only": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "no sound in the export: the audio clips did not arrive. left out: 520 Hz -99.0, 1250 Hz -99.0 dB; right out: 520 Hz -99.0, 1250 Hz -99.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only). Premiere made 0 audio clips on 0 tracks",
+   "measured": {
+    "seconds": 6.0,
+    "lr": {
+     "left": {
+      "520": -99.0,
+      "1250": -99.0
+     },
+     "right": {
+      "520": -99.0,
+      "1250": -99.0
+     }
+    },
+    "lonly": {
+     "left": {
+      "830": -99.0
+     },
+     "right": {
+      "830": -99.0
+     }
+    }
+   },
+   "heard": "nothing",
+   "said": "no sound in the export: the audio clips did not arrive. left out: 520 Hz -99.0, 1250 Hz -99.0 dB; right out: 520 Hz -99.0, 1250 Hz -99.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only)",
+   "layout": [
+    {
+     "name": "Audio 1",
+     "clips": []
+    }
+   ]
+  },
+  "xml.audio.stereo.track_pair": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "stereo. left out: 520 Hz -6.0, 1250 Hz -99.0 dB; right out: 520 Hz -99.0, 1250 Hz -12.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only); left-only file: left out -6.0 dB, right out -99.0 dB. Premiere made 2 audio clips on 1 tracks (type 0, 2 channel clips)",
+   "measured": {
+    "seconds": 6.0,
+    "lr": {
+     "left": {
+      "520": -6.02,
+      "1250": -99.0
+     },
+     "right": {
+      "520": -99.0,
+      "1250": -12.04
+     }
+    },
+    "lonly": {
+     "left": {
+      "830": -6.02
+     },
+     "right": {
+      "830": -99.0
+     }
+    }
+   },
+   "heard": "stereo",
+   "said": "stereo. left out: 520 Hz -6.0, 1250 Hz -99.0 dB; right out: 520 Hz -99.0, 1250 Hz -12.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only); left-only file: left out -6.0 dB, right out -99.0 dB",
+   "layout": [
+    {
+     "name": "Audio 1",
+     "clips": [
+      {
+       "name": "probe lr",
+       "start": 0,
+       "end": 762048000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 0
+      },
+      {
+       "name": "probe lonly",
+       "start": 762048000000,
+       "end": 1524096000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 0
+      }
+     ]
+    }
+   ]
+  },
+  "xml.audio.stereo.mono_pair_panned": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "stereo. left out: 520 Hz -6.0, 1250 Hz -99.0 dB; right out: 520 Hz -99.0, 1250 Hz -12.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only); left-only file: left out -6.0 dB, right out -99.0 dB. Premiere made 4 audio clips on 2 tracks (type 0, 2 channel clips)",
+   "measured": {
+    "seconds": 6.0,
+    "lr": {
+     "left": {
+      "520": -6.02,
+      "1250": -99.0
+     },
+     "right": {
+      "520": -99.0,
+      "1250": -12.04
+     }
+    },
+    "lonly": {
+     "left": {
+      "830": -6.02
+     },
+     "right": {
+      "830": -99.0
+     }
+    }
+   },
+   "heard": "stereo",
+   "said": "stereo. left out: 520 Hz -6.0, 1250 Hz -99.0 dB; right out: 520 Hz -99.0, 1250 Hz -12.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only); left-only file: left out -6.0 dB, right out -99.0 dB",
+   "layout": [
+    {
+     "name": "Audio 1",
+     "clips": [
+      {
+       "name": "probe lr",
+       "start": 0,
+       "end": 762048000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 2
+      },
+      {
+       "name": "probe lonly",
+       "start": 762048000000,
+       "end": 1524096000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 2
+      }
+     ]
+    },
+    {
+     "name": "Audio 2",
+     "clips": [
+      {
+       "name": "probe lr",
+       "start": 0,
+       "end": 762048000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 2
+      },
+      {
+       "name": "probe lonly",
+       "start": 762048000000,
+       "end": 1524096000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 2
+      }
+     ]
+    }
+   ]
+  },
+  "xml.audio.stereo.premiere_form": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "imported back: stereo; control: stereo; its XML: 6 audio tracks, track attributes ['MZ.TrackTargeted', 'PannerCurrentValue', 'PannerIsInverted', 'PannerName', 'PannerStartKeyframe', 'TL.SQTrackAudioKeyframeStyle', 'TL.SQTrackExpanded', 'TL.SQTrackExpandedHeight', 'TL.SQTrackShy', 'currentExplodedTra",
+   "said": "stereo. left out: 520 Hz -6.0, 1250 Hz -99.0 dB; right out: 520 Hz -99.0, 1250 Hz -12.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only)",
+   "measured": {
+    "seconds": 8.0,
+    "lr": {
+     "left": {
+      "520": -6.02,
+      "1250": -99.0
+     },
+     "right": {
+      "520": -99.0,
+      "1250": -12.04
+     }
+    },
+    "lonly": {
+     "left": {
+      "830": -99.0
+     },
+     "right": {
+      "830": -99.0
+     }
+    }
+   },
+   "heard": "stereo",
+   "control": "stereo",
+   "control_measured": {
+    "seconds": 8.0,
+    "lr": {
+     "left": {
+      "520": -6.02,
+      "1250": -99.0
+     },
+     "right": {
+      "520": -99.0,
+      "1250": -12.04
+     }
+    },
+    "lonly": {
+     "left": {
+      "830": -99.0
+     },
+     "right": {
+      "830": -99.0
+     }
+    }
+   },
+   "control_why": null,
+   "imported": true,
+   "premiere_xml": {
+    "numOutputChannels": "2",
+    "audio_attributes": {},
+    "tracks": [
+     {
+      "attributes": {
+       "TL.SQTrackAudioKeyframeStyle": "0",
+       "TL.SQTrackShy": "0",
+       "TL.SQTrackExpandedHeight": "41",
+       "TL.SQTrackExpanded": "0",
+       "MZ.TrackTargeted": "1",
+       "PannerCurrentValue": "0.5",
+       "PannerIsInverted": "true",
+       "PannerStartKeyframe": "-91445760000000000,0.5,0,0,0,0,0,0",
+       "PannerName": "Balance",
+       "currentExplodedTrackIndex": "0",
+       "totalExplodedTrackCount": "2",
+       "premiereTrackType": "Stereo"
+      },
+      "outputchannelindex": "1",
+      "children": [
+       "clipitem",
+       "enabled",
+       "locked",
+       "outputchannelindex"
+      ],
+      "clips": [
+       {
+        "name": "probe_lr.wav",
+        "attributes": {
+         "premiereChannelType": "stereo"
+        },
+        "sourcetrack": "1",
+        "links": 2,
+        "children": [
+         "masterclipid",
+         "name",
+         "enabled",
+         "duration",
+         "rate",
+         "start",
+         "end",
+         "in",
+         "out",
+         "pproTicksIn",
+         "pproTicksOut",
+         "file",
+         "sourcetrack",
+         "link",
+         "link",
+         "logginginfo",
+         "colorinfo",
+         "labels"
+        ],
+        "filters": []
+       }
+      ]
+     },
+     {
+      "attributes": {
+       "TL.SQTrackAudioKeyframeStyle": "0",
+       "TL.SQTrackShy": "0",
+       "TL.SQTrackExpandedHeight": "41",
+       "TL.SQTrackExpanded": "0",
+       "MZ.TrackTargeted": "1",
+       "PannerCurrentValue": "0.5",
+       "PannerIsInverted": "true",
+       "PannerStartKeyframe": "-91445760000000000,0.5,0,0,0,0,0,0",
+       "PannerName": "Balance",
+       "currentExplodedTrackIndex": "1",
+       "totalExplodedTrackCount": "2",
+       "premiereTrackType": "Stereo"
+      },
+      "outputchannelindex": "2",
+      "children": [
+       "clipitem",
+       "enabled",
+       "locked",
+       "outputchannelindex"
+      ],
+      "clips": [
+       {
+        "name": "probe_lr.wav",
+        "attributes": {
+         "premiereChannelType": "stereo"
+        },
+        "sourcetrack": "2",
+        "links": 2,
+        "children": [
+         "masterclipid",
+         "name",
+         "enabled",
+         "duration",
+         "rate",
+         "start",
+         "end",
+         "in",
+         "out",
+         "pproTicksIn",
+         "pproTicksOut",
+         "file",
+         "sourcetrack",
+         "link",
+         "link",
+         "logginginfo",
+         "colorinfo",
+         "labels"
+        ],
+        "filters": []
+       }
+      ]
+     },
+     {
+      "attributes": {
+       "TL.SQTrackAudioKeyframeStyle": "0",
+       "TL.SQTrackShy": "0",
+       "TL.SQTrackExpandedHeight": "41",
+       "TL.SQTrackExpanded": "0",
+       "MZ.TrackTargeted": "1",
+       "PannerCurrentValue": "0.5",
+       "PannerIsInverted": "true",
+       "PannerStartKeyframe": "-91445760000000000,0.5,0,0,0,0,0,0",
+       "PannerName": "Balance",
+       "currentExplodedTrackIndex": "0",
+       "totalExplodedTrackCount": "2",
+       "premiereTrackType": "Stereo"
+      },
+      "outputchannelindex": "1",
+      "children": [
+       "enabled",
+       "locked",
+       "outputchannelindex"
+      ],
+      "clips": []
+     },
+     {
+      "attributes": {
+       "TL.SQTrackAudioKeyframeStyle": "0",
+       "TL.SQTrackShy": "0",
+       "TL.SQTrackExpandedHeight": "41",
+       "TL.SQTrackExpanded": "0",
+       "MZ.TrackTargeted": "1",
+       "PannerCurrentValue": "0.5",
+       "PannerIsInverted": "true",
+       "PannerStartKeyframe": "-91445760000000000,0.5,0,0,0,0,0,0",
+       "PannerName": "Balance",
+       "currentExplodedTrackIndex": "1",
+       "totalExplodedTrackCount": "2",
+       "premiereTrackType": "Stereo"
+      },
+      "outputchannelindex": "2",
+      "children": [
+       "enabled",
+       "locked",
+       "outputchannelindex"
+      ],
+      "clips": []
+     },
+     {
+      "attributes": {
+       "TL.SQTrackAudioKeyframeStyle": "0",
+       "TL.SQTrackShy": "0",
+       "TL.SQTrackExpandedHeight": "41",
+       "TL.SQTrackExpanded": "0",
+       "MZ.TrackTargeted": "1",
+       "PannerCurrentValue": "0.5",
+       "PannerIsInverted": "true",
+       "PannerStartKeyframe": "-91445760000000000,0.5,0,0,0,0,0,0",
+       "PannerName": "Balance",
+       "currentExplodedTrackIndex": "0",
+       "totalExplodedTrackCount": "2",
+       "premiereTrackType": "Stereo"
+      },
+      "outputchannelindex": "1",
+      "children": [
+       "enabled",
+       "locked",
+       "outputchannelindex"
+      ],
+      "clips": []
+     },
+     {
+      "attributes": {
+       "TL.SQTrackAudioKeyframeStyle": "0",
+       "TL.SQTrackShy": "0",
+       "TL.SQTrackExpandedHeight": "41",
+       "TL.SQTrackExpanded": "0",
+       "MZ.TrackTargeted": "1",
+       "PannerCurrentValue": "0.5",
+       "PannerIsInverted": "true",
+       "PannerStartKeyframe": "-91445760000000000,0.5,0,0,0,0,0,0",
+       "PannerName": "Balance",
+       "currentExplodedTrackIndex": "1",
+       "totalExplodedTrackCount": "2",
+       "premiereTrackType": "Stereo"
+      },
+      "outputchannelindex": "2",
+      "children": [
+       "enabled",
+       "locked",
+       "outputchannelindex"
+      ],
+      "clips": []
+     }
+    ],
+    "audio_children": [
+     {
+      "tag": "numOutputChannels",
+      "text": "2"
+     },
+     {
+      "tag": "format",
+      "children": [
+       {
+        "tag": "samplecharacteristics",
+        "children": [
+         {
+          "tag": "depth",
+          "text": "16"
+         },
+         {
+          "tag": "samplerate",
+          "text": "48000"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "outputs",
+      "children": [
+       {
+        "tag": "group",
+        "children": [
+         {
+          "tag": "index",
+          "text": "1"
+         },
+         {
+          "tag": "numchannels",
+          "text": "1"
+         },
+         {
+          "tag": "downmix",
+          "text": "0"
+         },
+         {
+          "tag": "channel",
+          "children": [
+           {
+            "tag": "index",
+            "text": "1"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "group",
+        "children": [
+         {
+          "tag": "index",
+          "text": "2"
+         },
+         {
+          "tag": "numchannels",
+          "text": "1"
+         },
+         {
+          "tag": "downmix",
+          "text": "0"
+         },
+         {
+          "tag": "channel",
+          "children": [
+           {
+            "tag": "index",
+            "text": "2"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "layout_native": [
+    {
+     "name": "Audio 1",
+     "clips": [
+      {
+       "name": "probe_lr.wav",
+       "start": 0,
+       "end": 2032128000000,
+       "type": 1,
+       "channels": 1,
+       "linked": 0
+      }
+     ]
+    },
+    {
+     "name": "Audio 2",
+     "clips": []
+    },
+    {
+     "name": "Audio 3",
+     "clips": []
+    }
+   ],
+   "layout": [
+    {
+     "name": "Audio 1",
+     "clips": [
+      {
+       "name": "probe_lr.wav",
+       "start": 0,
+       "end": 2032128000000,
+       "type": 1,
+       "channels": 1,
+       "linked": 0
+      }
+     ]
+    },
+    {
+     "name": "Audio 2",
+     "clips": []
+    },
+    {
+     "name": "Audio 3",
+     "clips": []
+    }
+   ]
+  },
+  "xml.audio.stereo.track_pair.level_keys": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "the pair arrived folded into one stereo clip; it carries the keys: 2 keys; Premiere holds 0.088914 and 0.044457, which is -6.02 and -12.04 dB; meant -6.02 and -12.04 dB (within 0.1 dB: yes)",
+   "clips": 1,
+   "came": "folded into one stereo clip"
+  },
+  "xml.audio.stereo.mono_pair_panned.level_keys": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "the pair arrived as two clips; both carry the keys: 2 keys; Premiere holds 0.088914 and 0.044457, which is -6.02 and -12.04 dB; meant -6.02 and -12.04 dB (within 0.1 dB: yes)",
+   "clips": 2,
+   "came": "as two clips"
+  },
+  "xml.audio.stereo.writer": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "stereo. left out: 520 Hz -6.0, 1250 Hz -99.0 dB; right out: 520 Hz -99.0, 1250 Hz -12.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only); left-only file: left out -6.0 dB, right out -99.0 dB. Premiere made 2 audio clips on 1 tracks (type 0, 2 channel clips)",
+   "measured": {
+    "seconds": 6.0,
+    "lr": {
+     "left": {
+      "520": -6.02,
+      "1250": -99.0
+     },
+     "right": {
+      "520": -99.0,
+      "1250": -12.04
+     }
+    },
+    "lonly": {
+     "left": {
+      "830": -6.02
+     },
+     "right": {
+      "830": -99.0
+     }
+    }
+   },
+   "heard": "stereo",
+   "said": "stereo. left out: 520 Hz -6.0, 1250 Hz -99.0 dB; right out: 520 Hz -99.0, 1250 Hz -12.0 dB (file: 520 Hz -6.0 left only, 1250 Hz -12.0 right only); left-only file: left out -6.0 dB, right out -99.0 dB",
+   "layout": [
+    {
+     "name": "Audio 1",
+     "clips": [
+      {
+       "name": "probe lr",
+       "start": 0,
+       "end": 762048000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 2
+      },
+      {
+       "name": "probe lonly",
+       "start": 762048000000,
+       "end": 1524096000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 0
+      }
+     ]
+    }
+   ]
+  },
+  "xml.audio.stereo.writer.level_keys": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "the pair arrived folded into one stereo clip; it carries the keys: 2 keys; Premiere holds 0.088914 and 0.044457, which is -6.02 and -12.04 dB; meant -6.02 and -12.04 dB (within 0.1 dB: yes)",
+   "clips": 1,
+   "came": "folded into one stereo clip"
+  },
+  "xml.audio.stereo.writer.mono_file": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "on the left only. left out -6.0 dB, right out -99.0 dB (file: 980 Hz -6.0 dB, one channel). Premiere made 2 audio clips on 1 tracks (type 0, 1 channel clips; type 0, 2 channel clips)",
+   "measured": {
+    "seconds": 6.0,
+    "lr": {
+     "left": {
+      "520": -6.02,
+      "1250": -99.0
+     },
+     "right": {
+      "520": -99.0,
+      "1250": -12.04
+     }
+    },
+    "mono": {
+     "left": {
+      "980": -6.02
+     },
+     "right": {
+      "980": -99.0
+     }
+    }
+   },
+   "heard": "on the left only",
+   "said": "on the left only. left out -6.0 dB, right out -99.0 dB (file: 980 Hz -6.0 dB, one channel)",
+   "layout": [
+    {
+     "name": "Audio 1",
+     "clips": [
+      {
+       "name": "probe lr",
+       "start": 0,
+       "end": 762048000000,
+       "type": 0,
+       "channels": 2,
+       "linked": 2
+      },
+      {
+       "name": "probe mono",
+       "start": 762048000000,
+       "end": 1524096000000,
+       "type": 0,
+       "channels": 1,
+       "linked": 0
+      }
+     ]
+    }
+   ]
+  },
+  "keyframes.motion.scale": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "2 keys, values 100 and 120",
+   "key_ticks": [
+    254016000000,
+    508032000000
+   ]
+  },
+  "keyframes.motion.position": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "2 keys, values [0.5, 0.5] and [0.4, 0.6]",
+   "key_ticks": [
+    254016000000,
+    508032000000
+   ]
+  },
+  "keyframes.opacity": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "2 keys, values 100 and 40",
+   "key_ticks": [
+    254016000000,
+    508032000000
+   ]
+  },
+  "keyframes.volume.level": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "key_ticks": [
+    0,
+    254016000000
+   ],
+   "raw": [
+    0.08912509679794,
+    0.04466835781932
+   ],
+   "db": [
+    -6.0,
+    -12.0
+   ],
+   "wanted_db": [
+    -6.0,
+    -12.0
+   ],
+   "detail": "2 keys; Premiere holds 0.089125 and 0.044668, which is -6.00 and -12.00 dB; meant -6.00 and -12.00 dB (within 0.1 dB: yes)"
+  },
+  "caption.track.create": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "unverified",
+   "detail": "createCaptionTrack returned true; ExtendScript cannot see a caption track, so the track is not read back"
+  },
+  "clip.disable": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "disabled was False; set off, read True; set on again, read False"
+  },
+  "id.clip_name": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "clip name after reopen: probe a [itm_probe1]"
+  },
+  "id.node_id": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "node id before 000f4241, after 000f4241"
+  },
+  "id.sequence_marker": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "marker comments after reopen: ['', 'itm_probe1', '']"
+  },
+  "id.project_metadata": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "not_run",
+   "detail": "not probed: writing a Luigi field needs a new field in Premiere's project metadata schema, which may outlive the scratch project; not probed without an explicit go-ahead"
+  },
+  "aecomp.import": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "not_run",
+   "detail": "needs an .aep made in After Effects; After Effects is not run before decision 3 of the B7 plan is confirmed"
+  },
+  "caption.text.edit": {
+   "status": "not_available",
+   "detail": "no caption text or timing edit in the ExtendScript guide or the UXP 27.0 reference",
+   "source": "reference"
+  },
+  "caption.track.read": {
+   "status": "not_available",
+   "detail": "no read of a caption track's items in the ExtendScript guide; UXP 27.0 lists caption tracks but the bridge is CEP (decision 2)",
+   "source": "reference"
+  },
+  "read.clip.times": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "after a 10-frame trim and a 6-frame move: probe a (0, 677376000000, 254016000000, 931392000000) (want (0, 677376000000, 254016000000, 931392000000)), probe b (812851200000, 1574899200000, 254016000000, 1016064000000) (want (812851200000, 1574899200000, 254016000000, 1016064000000)); media and on/off"
+  },
+  "read.clip.components": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "pass",
+   "detail": "video components ['Opacity', 'Motion'], audio components ['Volume'], Motion Scale read {'varying': False, 'keys': [], 'values': [], 'value': 100}. Proves only that the built-in components are listed; an added effect is not exercised"
+  },
+  "read.volume.level": {
+   "source": "probe",
+   "probed_at": "2026-12-14T21:41:37+05:30",
+   "status": "fail",
+   "detail": "first audio clip's level read None dB after a -3.0 dB change (want None dB; time-varying True)"
+  },
+  "text.native.create": {
+   "status": "not_available",
+   "detail": "no call to create or edit a native text graphic in either reference",
+   "source": "reference"
+  },
+  "lumetri.lut.apply": {
+   "status": "not_available",
+   "detail": "no supported call to add an effect to a clip in the ExtendScript guide (only the unsupported QE interface)",
+   "source": "reference"
+  }
+ },
+ "templates": {
+  "7057bc83d61cb7b9ee77da73212008a6b9ade60023cc4886ec911735a781a653": {
+   "name": "Basic Title.mogrt",
+   "operations": {
+    "mogrt.place": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "pass",
+     "detail": "placed as 'Graphic', 0 to 147 frames"
+    },
+    "mogrt.params.list": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "pass",
+     "detail": "42 controls via components: ['Opacity', 'Blend Mode', 'Blend Mode', 'Position', 'Scale', 'Scale Width', 'Uniform Scale', 'Rotation', 'Anchor Point', 'Anti-flicker Filter', 'Crop Left', 'Crop Top']",
+     "via": "components",
+     "controls": [
+      {
+       "component": "Opacity",
+       "name": "Opacity",
+       "type": "number"
+      },
+      {
+       "component": "Opacity",
+       "name": "Blend Mode",
+       "type": "number"
+      },
+      {
+       "component": "Opacity",
+       "name": "Blend Mode",
+       "type": "number"
+      },
+      {
+       "component": "Motion",
+       "name": "Position",
+       "type": "array"
+      },
+      {
+       "component": "Motion",
+       "name": "Scale",
+       "type": "number"
+      },
+      {
+       "component": "Motion",
+       "name": "Scale Width",
+       "type": "number"
+      },
+      {
+       "component": "Motion",
+       "name": "Uniform Scale",
+       "type": "boolean"
+      },
+      {
+       "component": "Motion",
+       "name": "Rotation",
+       "type": "number"
+      },
+      {
+       "component": "Motion",
+       "name": "Anchor Point",
+       "type": "array"
+      },
+      {
+       "component": "Motion",
+       "name": "Anti-flicker Filter",
+       "type": "number"
+      },
+      {
+       "component": "Motion",
+       "name": "Crop Left",
+       "type": "number"
+      },
+      {
+       "component": "Motion",
+       "name": "Crop Top",
+       "type": "number"
+      },
+      {
+       "component": "Motion",
+       "name": "Crop Right",
+       "type": "number"
+      },
+      {
+       "component": "Motion",
+       "name": "Crop Bottom",
+       "type": "number"
+      },
+      {
+       "component": "Vector Motion",
+       "name": "Position",
+       "type": "array"
+      },
+      {
+       "component": "Vector Motion",
+       "name": "Scale",
+       "type": "number"
+      },
+      {
+       "component": "Vector Motion",
+       "name": "Scale Width",
+       "type": "number"
+      },
+      {
+       "component": "Vector Motion",
+       "name": "Uniform Scale",
+       "type": "boolean"
+      },
+      {
+       "component": "Vector Motion",
+       "name": "Rotation",
+       "type": "number"
+      },
+      {
+       "component": "Vector Motion",
+       "name": "Anchor Point",
+       "type": "array"
+      },
+      {
+       "component": "Text",
+       "name": "Source Text",
+       "type": "string"
+      },
+      {
+       "component": "Text",
+       "name": "Transform",
+       "type": "boolean"
+      },
+      {
+       "component": "Text",
+       "name": "Position",
+       "type": "array"
+      },
+      {
+       "component": "Text",
+       "name": "Scale",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": "Horizontal Scale",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": "Uniform Scale",
+       "type": "boolean"
+      },
+      {
+       "component": "Text",
+       "name": "Rotation",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": "Opacity",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": "Anchor Point",
+       "type": "array"
+      },
+      {
+       "component": "Text",
+       "name": "",
+       "type": "boolean"
+      },
+      {
+       "component": "Text",
+       "name": " ",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": " ",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": "start",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": "end",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": "Left",
+       "type": "boolean"
+      },
+      {
+       "component": "Text",
+       "name": "Top",
+       "type": "boolean"
+      },
+      {
+       "component": "Text",
+       "name": "Right",
+       "type": "boolean"
+      },
+      {
+       "component": "Text",
+       "name": "Bottom",
+       "type": "boolean"
+      },
+      {
+       "component": "Text",
+       "name": "Parent Width",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": "Parent Height",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": "Parent Rotation",
+       "type": "number"
+      },
+      {
+       "component": "Text",
+       "name": " ",
+       "type": "boolean"
+      }
+     ]
+    },
+    "mogrt.text.read": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "pass",
+     "detail": "'Source Text' reads 'ż' (plain string, 1 characters, first codes 017c)",
+     "control": "Source Text",
+     "form": "plain string",
+     "raw_type": "string",
+     "raw_length": 1,
+     "raw_codes": [
+      "017c"
+     ]
+    },
+    "mogrt.text.write": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "pass",
+     "detail": "set 'Luigi probe A', read back 'Luigi probe A' (setValue returned True)"
+    },
+    "mogrt.text.write_twice": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "pass",
+     "detail": "set 'Luigi probe B', read back 'Luigi probe B' (setValue returned True)"
+    },
+    "mogrt.text.write_unicode": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "pass",
+     "detail": "accented Latin: set 'Crème brûlée à 50 %', read back 'Crème brûlée à 50 %' (setValue returned True); Devanagari: set 'अभी खरीदें', read back 'अभी खरीदें' (setValue returned True)",
+     "scripts": {
+      "accented Latin": "pass",
+      "Devanagari": "pass"
+     }
+    },
+    "mogrt.text.survives_reopen": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "pass",
+     "detail": "after reopen the text reads 'अभी खरीदें', wanted 'अभी खरीदें'"
+    },
+    "mogrt.param.number.write": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "pass",
+     "detail": "'Text > Opacity' 100 set to 60.0, read back 60 (the range is not readable by script; the value is inside any range that holds the old one)",
+     "control": "Text > Opacity",
+     "before": 100,
+     "set": 60.0,
+     "after": 60
+    },
+    "mogrt.param.colour.write": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "not_run",
+     "detail": "this template exposes no colour control"
+    },
+    "mogrt.param.point.write": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "pass",
+     "detail": "'Position' [0.5, 0.52731481194496] set to [0.25, 0.75], read back [0.25, 0.75]; the control reads as fraction",
+     "control": "Position",
+     "before": [
+      0.5,
+      0.52731481194496
+     ],
+     "set": [
+      0.25,
+      0.75
+     ],
+     "after": [
+      0.25,
+      0.75
+     ],
+     "unit": "fraction"
+    },
+    "mogrt.duration.set": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "pass",
+     "detail": "placed at 147 frames; end set for 90, reads 90 frames"
+    },
+    "mogrt.text.font.write": {
+     "source": "probe",
+     "probed_at": "2026-12-14T21:41:37+05:30",
+     "status": "not_run",
+     "detail": "this template's text does not carry a font a script can set (no fontEditValue): the font stays the template's own"
+    }
+   }
+  }
+ },
+ "notes": []
+}

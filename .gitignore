@@ -1,0 +1,46 @@
+# Keys and local config: never committed
+.env
+.env.*
+*.key
+*.pem
+secrets*
+!luigi/keys.py
+
+# Workspaces hold brand packs, generated media and spend ledgers: private, never committed
+workspace/
+/projects/
+*.ledger.jsonl
+ledger.jsonl
+
+# Media
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aiff
+*.part
+!examples/**/*.png
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Eval fixtures and results come from private review notes, brand media and warehouse revenue: never committed
+evals/*
+!evals/README.md
+!evals/build/

@@ -1,0 +1,45 @@
+{
+ "_about": "Title styles approved for a Motion Graphics template (B7.2, plan decision 6). A title whose look matches an approved style is placed as that style's template, filled from the title's own definition, when a template for the style is built and a recorded Premiere table proves every row it relies on; any other title stays a rendered layer. Each style's look is the type engine's own title look (luigi/edit/caps/typeset.py: Renderer.title), so the template is built to match the rendered reference. Sizes are pixels on a 1080-wide frame, as the type engine sets them. Read by luigi/export/adobe/titles.py; nothing about a style is in code.",
+ "decision": {
+  "number": 6,
+  "decided": "2026-12-14",
+  "by": "chosen by the coordinator under delegation, 14 Dec 2026",
+  "asked": "the end-card call-to-action style plus one offer-card style, both from the styles the B6 pilot used; if the pilot used no end card or no offer card, the two most common recurring title styles it did use",
+  "evidence": "The B6 pilot's run records (8 jobs, rule driver and connected agent, the full run and the re-run of four jobs) hold one title style only: the policy's end card (role cta, text from the policy, no style fields, so the type engine's default pill). In the full run it is in 3 of the 8 agent cuts and 7 of the 8 rule-driver cuts; the re-run's agent cuts have no title. No offer card, headline, claim, label or quote title and no P9 ad text element appears in any of them.",
+  "chosen": ["end_card_cta_pill"],
+  "not_chosen": "The offer-card slot is not filled: the pilot used no offer card and no second recurring title style, so there is nothing used twice to choose. An offer title in the same pill look is the same template (the role does not change the look); a different offer look needs a style here first.",
+  "reopen_when": "a job uses a second title look more than once, or the owner names one"
+ },
+ "styles": {
+  "end_card_cta_pill": {
+   "approved": true,
+   "use": "End card and any other title in the engine's default pill look: one line of text on a rounded pill, centred on a point",
+   "matches": {"style": "pill", "font": "body_bold"},
+   "pilot_use": {"role": "cta", "text_source": "policy", "cuts": "full run: 3 of 8 agent cuts, 7 of 8 rule-driver cuts"},
+   "look": {
+    "font_role": "body_bold",
+    "family": "Montserrat",
+    "postscript": "Montserrat-Bold",
+    "weight": 700,
+    "font_file": "Montserrat[wght].ttf",
+    "licence_file": "OFL-montserrat.txt",
+    "licence": "font:Montserrat",
+    "size": 60,
+    "text_colour": "#141414",
+    "fill": "#FFD84D",
+    "pad": [40, 22],
+    "stroke": 7,
+    "radius": "half the pill's height",
+    "shadow": {"opacity": 0.55, "blur": 10, "drop": 5},
+    "enter": {"seconds": 0.18, "scale_from": 0.9, "opacity_from": 0.0, "ease": "cubic out"}
+   },
+   "controls": {
+    "text": {"name": "Title text", "kind": "text"},
+    "text_colour": {"name": "Text colour", "kind": "colour", "from": "colour"},
+    "fill": {"name": "Pill colour", "kind": "colour", "from": "fill"},
+    "size": {"name": "Size", "kind": "number", "from": "size", "min": 20, "max": 240},
+    "position": {"name": "Position", "kind": "point", "from": "placed centre"}
+   }
+  }
+ }
+}

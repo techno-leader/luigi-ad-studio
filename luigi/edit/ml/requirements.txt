@@ -1,0 +1,43 @@
+# The ML environment for luigi.edit workers (kept apart from the main package's four light dependencies).
+# Versions as verified on the Mac mini M5 Pro, 19 Nov 2026 (torch with MPS). P2 (matte v1) adds timm, kornia and
+# einops for BiRefNet HR matting (its pinned remote code imports them); ViTMatte, EdgeTAM, SAM 3 and RAFT ship in
+# transformers and torchvision. On the CUDA laptop install torch and
+# torchvision from the CUDA index first (https://pytorch.org/get-started/locally/), then the rest of this file.
+#
+#   uv venv -p 3.12 "~/Claude code/luigi-ml/.venv"
+#   uv pip install -p "~/Claude code/luigi-ml/.venv" -r luigi/edit/ml/requirements.txt
+#   luigi edit doctor
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.23.0
+accelerate==1.16.0
+huggingface-hub==2.4.0
+safetensors==0.8.0
+tokenizers==0.23.3
+numpy==2.5.5
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+imageio-ffmpeg==0.8.1
+# P2 (matte v1): BiRefNet HR matting's pinned remote code imports timm and kornia (einops is listed below).
+timm==1.0.31
+kornia==0.9.2
+# P1 (ingest and analysis), verified on the Mac mini M5 Pro, 19 Nov 2026.
+# beat-this 1.1.0 wants torchaudio; 2.11.1 is the newest on PyPI and works with torch 2.15 (only its transforms are used).
+beat-this==1.1.0
+torchaudio==2.11.1
+einops==0.8.2
+rotary-embedding-torch==0.9.2
+soxr==1.1.0
+# transnetv2-pytorch bundles the MIT TransNetV2 weights. Install it with --no-deps: its pandas and ffmpeg-python
+# dependencies are only for its own CLI, which the engine does not use.
+#   uv pip install -p "~/Claude code/luigi-ml/.venv" --no-deps transnetv2-pytorch==1.0.5
+#
+# Weights fetched once into LUIGI_ML_HOME (pinned; the capabilities check revisions and hashes):
+#   hf download openai/whisper-large-v3-turbo --revision 41f01f3fe87f28c78e2fbf8b568835947dd65ed9
+#   hf download facebook/wav2vec2-base-960h --revision 22aad52d435eb6dbaf354bdad9b0da84ce7d6156
+#   hf download opencv/face_detection_yunet face_detection_yunet_2023mar.onnx --revision 3cc26e7f1014a5ee5d74a42acee58bafc9d0a310
+#   hf download Qwen/Qwen3-VL-2B-Instruct --revision 89644892e4d85e24eaac8bacfd4f463576704203
+#   (all with HF_HOME=<LUIGI_ML_HOME>/hf_home), and into <LUIGI_ML_HOME>/torch_home/hub/checkpoints:
+#   raft_large_C_T_V2-1bb1363a.pth  from https://download.pytorch.org/models/raft_large_C_T_V2-1bb1363a.pth
+#   beat_this-final0.ckpt            from https://cloud.cp.jku.at/public.php/dav/files/7ik4RrBKTS273gp/final0.ckpt
+#   or simply: luigi edit fetch-weights

@@ -1,0 +1,51 @@
+{
+  "_comment": "Model ids and price estimates (USD) per provider and capability. Override any entry in your workspace luigi.json under providers.<name>.models / prices. Prices are estimates for the budget guard; check the provider's console for the real rate.",
+  "fal": {
+    "host_queue": "queue.fal.run",
+    "host_rest": "rest.alpha.fal.ai",
+    "models": {
+      "image": "fal-ai/nano-banana-pro",
+      "image_edit": "fal-ai/nano-banana-pro/edit",
+      "video": "fal-ai/kling-video/v3/standard/image-to-video",
+      "video_pro": "fal-ai/kling-video/v3/pro/image-to-video",
+      "tts": "fal-ai/elevenlabs/tts/eleven-v3",
+      "sfx": "fal-ai/elevenlabs/sound-effects/v2",
+      "music": "fal-ai/elevenlabs/music"
+    },
+    "prices": {
+      "image": 0.15,
+      "image_edit": 0.15,
+      "video_per_s": 0.112,
+      "video_pro_per_s": 0.168,
+      "tts_per_char": 0.0001,
+      "tts_min": 0.01,
+      "sfx": 0.02,
+      "music_per_s": 0.012
+    },
+    "env": ["FAL_KEY"]
+  },
+  "higgsfield": {
+    "host": "api.higgsfield.ai",
+    "models": {
+      "image": "higgsfield-ai/soul/standard",
+      "image_edit": "bytedance/seedream/v4/edit",
+      "video": "kling-video/v2.5-turbo/pro/image-to-video",
+      "video_pro": "kling-video/v2.5-turbo/pro/image-to-video",
+      "video_t2v": "kling-video/v2.5-turbo/pro/text-to-video"
+    },
+    "prices": {
+      "image": 0.10,
+      "image_edit": 0.10,
+      "video_per_s": 0.10,
+      "video_pro_per_s": 0.10
+    },
+    "video_durations": [5, 10],
+    "env": ["HF_KEY", "HF_API_KEY", "HF_API_SECRET", "HF_API_KEY_ID", "HF_API_KEY_SECRET"]
+  },
+  "local": {
+    "prices": {}
+  },
+  "mock": {
+    "prices": {}
+  }
+}

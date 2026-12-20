@@ -1,0 +1,15 @@
+{
+ "_about": "P9.1 shaping goldens at 1440 wide, size 80 (uharfbuzz 0.57.0, HarfBuzz 15.0.0); LUIGI_WRITE_GOLDEN=1 rewrites them",
+ "cases": {
+  "ligature_serif": {"width": 278.9, "glyphs": 4, "clusters": [0, 1, 4, 5], "emoji": 0, "ink": [3, -80, 277, 1]},
+  "kern_serif": {"width": 453.7, "glyphs": 6, "clusters": [0, 1, 2, 3, 4, 5], "emoji": 0, "ink": [-1, -81, 456, 1]},
+  "czech": {"width": 506.7, "glyphs": 9, "clusters": [0, 1, 2, 3, 4, 5, 6, 7, 8], "emoji": 0, "ink": [3, -101, 507, 26]},
+  "polish": {"width": 323.1, "glyphs": 6, "clusters": [0, 1, 2, 3, 4, 5], "emoji": 0, "ink": [3, -82, 320, 1]},
+  "romanian": {"width": 558.9, "glyphs": 9, "clusters": [0, 1, 2, 3, 4, 5, 6, 7, 8], "emoji": 0, "ink": [10, -76, 554, 24]},
+  "hebrew": {"width": 221.3, "glyphs": 4, "clusters": [3, 2, 1, 0], "emoji": 0, "ink": [6, -61, 215, 0]},
+  "hebrew_price": {"width": 241.3, "glyphs": 4, "clusters": [0, 1, 2, 3], "emoji": 0, "ink": [7, -69, 236, 1]},
+  "emoji_word": {"width": 360.2, "glyphs": 5, "clusters": [0, 1, 2, 3, 4], "emoji": 1, "ink": [0, -81, 360, 26]},
+  "emoji_zwj_flag": {"width": 218.5, "glyphs": 2, "clusters": [0, 4], "emoji": 2, "ink": [0, -81, 219, 22]},
+  "tabular": {"width": 299.6, "glyphs": 4, "clusters": [0, 1, 2, 3], "emoji": 0, "ink": [15, -76, 293, 1]}
+ }
+}

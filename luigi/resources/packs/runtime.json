@@ -1,0 +1,33 @@
+{
+ "pack": "runtime",
+ "version": "1.0.0",
+ "summary": "the ML environment: torch 2.15 and the pinned requirements (TransNetV2 weights ship inside its wheel)",
+ "capabilities": [
+  "shots",
+  "track"
+ ],
+ "provides": [
+  "soCzech/TransNetV2",
+  "opencv/opencv"
+ ],
+ "runtime_gb": 1.0,
+ "files": [
+  {
+   "kind": "runtime",
+   "name": "ml-env",
+   "torch": "2.15"
+  }
+ ],
+ "needs": {
+  "shots": {
+   "ram_gb": 1.5,
+   "accel_gb": 0.5
+  },
+  "track": {
+   "ram_gb": 1.5,
+   "accel_gb": 0
+  }
+ },
+ "cpu_only": true,
+ "needs_measured": {}
+}

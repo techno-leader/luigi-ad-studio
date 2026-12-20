@@ -1,0 +1,217 @@
+{
+ "pack": "analysis",
+ "version": "1.0.0",
+ "summary": "transcript, shots, beats, faces",
+ "capabilities": [
+  "transcript",
+  "beats",
+  "faces"
+ ],
+ "files": [
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "added_tokens.json",
+   "sha256": "3c51f66c4c21f9e126970078f11ae77a78c74aee8df606ee9daba86e467108e0",
+   "bytes": 34648,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "config.json",
+   "sha256": "c5b526b3e3cd64cd8940dabb45e8ba726629e22d8ed389c29b552f9140daf04a",
+   "bytes": 1256,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "generation_config.json",
+   "sha256": "cce11bfe3aaa6ae9e072ea2637caaec8795e68d9b67e655a5af16ee509681a4c",
+   "bytes": 3772,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "merges.txt",
+   "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6",
+   "bytes": 493869,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "model.safetensors",
+   "sha256": "6d3332ff3e0ecf1b73a32ee9e022197ae23790a5e18f44811a317def38eef4a6",
+   "bytes": 1617824864,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "normalizer.json",
+   "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+   "bytes": 52666,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "preprocessor_config.json",
+   "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+   "bytes": 340,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "special_tokens_map.json",
+   "sha256": "baea4ea09372eb4fca86b4e4346139fd73cb807d5087e9de0948e971739c3e74",
+   "bytes": 2186,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "tokenizer.json",
+   "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+   "bytes": 2710337,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "tokenizer_config.json",
+   "sha256": "844b642c73a91359722f47b35705f7174686df33d252695d8572cf9ac03a6389",
+   "bytes": 282843,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "openai/whisper-large-v3-turbo",
+   "rev": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "path": "vocab.json",
+   "sha256": "e2aa043ef015641d363d8288e7c241c85e36a5c761fb303598e0710233344387",
+   "bytes": 1036558,
+   "licence": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/wav2vec2-base-960h",
+   "rev": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+   "path": "config.json",
+   "sha256": "d3ec255c063d9f95057b553b19c20135b259875834a4fe9deb218a6be25b4cf3",
+   "bytes": 1596,
+   "licence": "facebook/wav2vec2-base-960h"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/wav2vec2-base-960h",
+   "rev": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+   "path": "feature_extractor_config.json",
+   "sha256": "d3de0c797bf9b65f90bc65c30cb7b303ebeda341f6fc80af33628c4b26b95632",
+   "bytes": 158,
+   "licence": "facebook/wav2vec2-base-960h"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/wav2vec2-base-960h",
+   "rev": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+   "path": "model.safetensors",
+   "sha256": "adeb514fa922dccc0d5fcaad5d58bfa42e49e6a821620032fb13c2b59552eb5e",
+   "bytes": 377607901,
+   "licence": "facebook/wav2vec2-base-960h"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/wav2vec2-base-960h",
+   "rev": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+   "path": "preprocessor_config.json",
+   "sha256": "b225d617c025463b9e157e06afea8b90dc7078fc70b013c533328423e0486b4a",
+   "bytes": 159,
+   "licence": "facebook/wav2vec2-base-960h"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/wav2vec2-base-960h",
+   "rev": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+   "path": "special_tokens_map.json",
+   "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675",
+   "bytes": 85,
+   "licence": "facebook/wav2vec2-base-960h"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/wav2vec2-base-960h",
+   "rev": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+   "path": "tokenizer_config.json",
+   "sha256": "dc790594f5bc351a4311c6624f40acd95850d4aaf2a5cb3c656c9b610720b608",
+   "bytes": 163,
+   "licence": "facebook/wav2vec2-base-960h"
+  },
+  {
+   "kind": "hf",
+   "model": "facebook/wav2vec2-base-960h",
+   "rev": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+   "path": "vocab.json",
+   "sha256": "19727f8944fe6459fc3f240ae2c198395b740f6a029bd23e06656266b83bcf64",
+   "bytes": 291,
+   "licence": "facebook/wav2vec2-base-960h"
+  },
+  {
+   "kind": "hf",
+   "model": "opencv/face_detection_yunet",
+   "rev": "3cc26e7f1014a5ee5d74a42acee58bafc9d0a310",
+   "path": "LICENSE",
+   "sha256": "c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958",
+   "bytes": 1085,
+   "licence": "opencv/face_detection_yunet"
+  },
+  {
+   "kind": "hf",
+   "model": "opencv/face_detection_yunet",
+   "rev": "3cc26e7f1014a5ee5d74a42acee58bafc9d0a310",
+   "path": "face_detection_yunet_2023mar.onnx",
+   "sha256": "d3fbb6028fc86125755b70f69f428ebbf39fbb01cfa5df3e3dbe1563148ae349",
+   "bytes": 232589,
+   "licence": "opencv/face_detection_yunet"
+  },
+  {
+   "kind": "url",
+   "name": "beat_this-final0.ckpt",
+   "url": "https://cloud.cp.jku.at/public.php/dav/files/7ik4RrBKTS273gp/final0.ckpt",
+   "sha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
+   "bytes": 81058141,
+   "licence": "CPJKU/beat_this",
+   "v1": true
+  }
+ ],
+ "needs": {
+  "transcript": {
+   "ram_gb": 4.0,
+   "accel_gb": 3.0
+  },
+  "beats": {
+   "ram_gb": 1.5,
+   "accel_gb": 0.5
+  },
+  "faces": {
+   "ram_gb": 1.0,
+   "accel_gb": 0.3
+  }
+ },
+ "cpu_only": true,
+ "needs_measured": {}
+}

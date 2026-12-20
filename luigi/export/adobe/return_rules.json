@@ -1,0 +1,23 @@
+{
+ "format": "luigi.return_rules/1",
+ "about": "What `luigi premiere return` may carry back from a Premiere sequence, and the rows of the tested-capabilities table each part relies on. A part whose rows are not a recorded pass for the Premiere version, build and OS is not carried: every change it would have carried is listed instead. Values, not code: change them here.",
+ "carried": {
+  "cuts": {"kinds": ["shot", "cutaway"], "relies_on": ["xml.import", "read.clip.times"],
+           "what": "each shot's and cutaway's timeline in and out and source in and out; a shot taken out"},
+  "levels": {"kinds": ["music", "music_source", "sfx"], "relies_on": ["read.volume.level", "keyframes.volume.level"],
+             "what": "a change of the music's level or of a sound effect's level, by the same number of dB on every key"},
+  "title_text": {"modes": ["template"], "relies_on_template": ["mogrt.text.read", "mogrt.text.survives_reopen"],
+                 "what": "the words of a title placed as a Motion Graphics template"},
+  "captions": {"from": "srt",
+               "what": "caption words and times, from an SRT the editor exports from Premiere (File > Export > Captions): no script can read a caption track"}
+ },
+ "checks": {
+  "effects": {"relies_on": ["read.clip.components"],
+              "what": "effects added to a clip, and changes to Motion and Opacity: found so they can be listed, never carried"}
+ },
+ "intrinsic_components": {
+  "video": ["Motion", "Opacity", "Vector Motion", "Time Remapping"],
+  "audio": ["Volume", "Channel Volume", "Panner"]
+ },
+ "tolerance": {"db": 0.1, "key_frames": 1, "scale_percent": 0.01, "position": 0.0005, "opacity_percent": 0.01}
+}

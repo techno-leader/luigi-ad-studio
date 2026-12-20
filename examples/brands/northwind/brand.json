@@ -1,0 +1,26 @@
+{
+  "schema": "luigi.brand/1",
+  "slug": "northwind",
+  "name": "Northwind Botanicals",
+  "_note": "A fictional example brand for the demo and the tests. Quotes are invented examples, clearly marked.",
+  "products": {
+    "body_oil": {
+      "name": "Northwind Body Oil",
+      "short": "Body Oil",
+      "category": "body oil",
+      "describe": "a 100 ml amber glass dropper bottle with a black dropper cap and a cream paper label",
+      "images": {"hero": "assets/hero.png"}
+    }
+  },
+  "palette": {"ink": "#1d1a16", "accent": "#c2410c", "paper": "#f4ead8", "deep": "#14532d", "light": "#ffffff", "muted": "#6b6459"},
+  "fonts": {},
+  "claims": {
+    "allowed": ["Leaves skin feeling soft", "Non-greasy finish", "Long-lasting moisture"],
+    "forbidden": ["clinically proven", "cures", "heals", "treats", "all-day moisture"]
+  },
+  "quotes": {
+    "demo_june": {"text": "My skin felt like paper in the winter. This oil fixed the feeling in a week, and it smells like a forest.", "who": "June P., 64 (example)", "source": "Invented example review for the demo"},
+    "demo_ruth": {"text": "I keep it by the shower. Two pumps and my arms stop feeling tight.", "who": "Ruth K., 58 (example)", "source": "Invented example review for the demo"}
+  },
+  "disclosure": "Demo film made with placeholder pictures."
+}

@@ -1,0 +1,227 @@
+<title>Luigi Edit Capability Catalogue</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an edit suite's bin. A sticky track rail (phases P1 to P5, P8.1 and P8.2) on the left, one clip card per capability on the right. */
+:root {
+  --bg: #f3f4f2; --panel: #ffffff; --ink: #15171b; --muted: #5b6270; --line: #dcdfe3;
+  --accent: #2f55d4; --accent-soft: #e6ecff; --ok: #1d7a4a; --ok-soft: #e1f3e8; --warn: #9a5b00; --warn-soft: #fbefd9;
+  --code: #eceef1; --media: #0e1013;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --panel: #1a1d23; --ink: #e8eaee; --muted: #9aa2b1; --line: #2b3039;
+  --accent: #8ea6ff; --accent-soft: #232c4a; --ok: #6fd39c; --ok-soft: #173126; --warn: #f0b75a; --warn-soft: #3a2b12;
+  --code: #22262e; --media: #07080a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1a1d23; --ink: #e8eaee; --muted: #9aa2b1; --line: #2b3039;
+  --accent: #8ea6ff; --accent-soft: #232c4a; --ok: #6fd39c; --ok-soft: #173126; --warn: #f0b75a; --warn-soft: #3a2b12;
+  --code: #22262e; --media: #07080a; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { display: grid; gap: 14px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 26px }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+h1 { font: 800 clamp(30px, 4.6vw, 52px)/1.02 var(--display); font-stretch: 78%; margin: 0; letter-spacing: -.01em; text-wrap: balance }
+.lede { max-width: 72ch; color: var(--muted); margin: 0 }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 500 13px/1.4 var(--mono); color: var(--muted) }
+.facts b { color: var(--ink); font-weight: 500 }
+.layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 32px; align-items: start }
+nav.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 14px; max-height: calc(100vh - 32px); overflow: auto }
+.track { display: grid; gap: 2px }
+.track h3 { margin: 0 0 4px; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; gap: 8px; align-items: center }
+.track h3 span.tc { color: var(--accent) }
+.track a { display: flex; justify-content: space-between; gap: 8px; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; font: 500 14px/1.3 var(--mono) }
+.track a:hover, .track a:focus-visible { background: var(--accent-soft); outline: none }
+.track a small { color: var(--muted); font-size: 11px }
+main { display: grid; gap: 28px; min-width: 0 }
+.phase-head { display: flex; align-items: baseline; gap: 12px; margin: 10px 0 -10px; }
+.phase-head h2 { font: 700 22px/1.1 var(--display); font-stretch: 85%; margin: 0 }
+.phase-head span { font: 500 12px/1 var(--mono); color: var(--muted) }
+article.cap { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; scroll-margin-top: 16px }
+.cap-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 18px 20px 14px; border-bottom: 1px solid var(--line) }
+.cap-head h2 { margin: 0; font: 700 28px/1 var(--mono); letter-spacing: -.01em }
+.cap-head h2 .v { font: 500 13px/1 var(--mono); color: var(--muted); margin-left: 10px; vertical-align: middle }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: start }
+.chip { font: 500 11px/1 var(--mono); padding: 5px 7px; border-radius: 3px; background: var(--code); color: var(--muted); white-space: nowrap }
+.chip.ok { background: var(--ok-soft); color: var(--ok) }
+.chip.paid { background: var(--warn-soft); color: var(--warn) }
+.chip.note { background: var(--accent-soft); color: var(--accent) }
+.use { grid-column: 1 / -1; margin: 4px 0 0; max-width: 90ch; font-size: 16px }
+.reel { display: flex; gap: 10px; padding: 14px; background: var(--media); overflow-x: auto; scrollbar-width: thin }
+.tile { flex: 0 0 auto; display: grid; gap: 6px; max-width: 100%; margin: 0 }
+.tile img, .tile video { display: block; height: 340px; width: auto; max-width: min(100%, 860px); object-fit: contain; border-radius: 3px; background: #000 }
+.tile.wide img, .tile.wide video { height: auto; width: min(860px, 100%); max-height: 340px }
+.tile figcaption { font: 12px/1.35 var(--body); color: #b8bec9; max-width: 420px }
+.tile.data { background: #1a1d23; border-radius: 4px; padding: 12px 14px; min-width: 240px; max-width: 420px; align-content: start }
+.tile.data table { border-collapse: collapse; font: 12px/1.5 var(--mono); color: #dfe3ea }
+.tile.data td { padding: 1px 12px 1px 0; vertical-align: top }
+.tile.data td:first-child { color: #8f97a6 }
+.body { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid var(--line) }
+.cell { padding: 14px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0 }
+.cell h4 { margin: 0 0 6px; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.cell p, .cell ul { margin: 0; font-size: 14px }
+.cell ul { padding-left: 18px; display: grid; gap: 3px }
+.params { display: grid; gap: 3px; font: 13px/1.4 var(--mono) }
+.params div { display: flex; gap: 8px; min-width: 0 }
+.params code { color: var(--accent); flex: 0 0 auto }
+.params span { color: var(--muted); overflow-wrap: anywhere }
+.order { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font: 12px/1 var(--mono) }
+.order .chip { color: var(--ink) }
+.order i { color: var(--muted); font-style: normal }
+.cli { display: flex; gap: 8px; align-items: stretch; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--bg) }
+.cli pre { margin: 0; flex: 1; min-width: 0; overflow-x: auto; font: 12.5px/1.5 var(--mono); padding: 8px 10px; background: var(--code); border-radius: 4px; white-space: pre }
+.cli button { font: 500 12px/1 var(--mono); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 4px; padding: 0 12px; cursor: pointer }
+.cli button:focus-visible, details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+details { border-top: 1px solid var(--line) }
+details summary { cursor: pointer; padding: 10px 20px; font: 500 13px/1.3 var(--mono); color: var(--accent) }
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 28px; padding: 4px 20px 18px }
+.more h4 { margin: 0 0 6px; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.more ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px }
+.ptable { overflow-x: auto }
+.ptable table { border-collapse: collapse; font: 12px/1.45 var(--mono); width: 100% }
+.ptable td { padding: 2px 10px 2px 0; border-bottom: 1px solid var(--line); vertical-align: top }
+.ptable td:first-child { color: var(--accent); white-space: nowrap }
+.ptable td:last-child { color: var(--muted); overflow-wrap: anywhere }
+.st { font: 500 11px/1 var(--mono); padding: 2px 5px; border-radius: 3px; background: var(--ok-soft); color: var(--ok) }
+.st.api { background: var(--accent-soft); color: var(--accent) }
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; max-width: 80ch }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr) }
+  nav.rail { position: static; max-height: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) }
+  .cap-head { grid-template-columns: minmax(0, 1fr) } .chips { justify-content: flex-start }
+  .tile img, .tile video { height: 260px } .tile.wide img, .tile.wide video { max-height: 260px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Luigi Video Studio · luigi/edit · catalogue updated 25 Nov 2026 with P8.2 transitions (PR in review)</div>
+    <h1>Capability catalogue</h1>
+    <p class="lede">Every capability in the editing engine's registry, with a demo from the P1 to P5, P8.1 and P8.2 gate packs (or, where none showed it, a free local run on a golden clip), its key params, backends in router order, licence status, typical runtime on the Mac mini M5 Pro and cost when hosted. The full reference Luigi reads is <code>docs/ENGINE_REFERENCE.md</code> in the repo.</p>
+    <div class="facts" id="facts"></div>
+  </header>
+  <div class="layout">
+    <nav class="rail" id="rail" aria-label="Capabilities by phase"></nav>
+    <main id="main"></main>
+  </div>
+  <footer>Generated from <code>luigi.edit.reference.catalogue()</code> by <code>scripts/p6_catalogue.py</code>. Runtimes are from the gate packs on the Mac (MPS). Cleanplate 1.2 (PR #10): Bria is the default and LTX 2.3 is opt-in after it painted a new person into the mask on its first live run (24 Nov); the `remove` param checks the object is really gone. Both demos are earlier runs already on OneDrive. No paid call was made for this catalogue. P8.1 round 1 picks (Ravindra, 25 Nov 2026), now the defaults: squircle smoothness 0.6 in the calm register with 180 degree, 8-sample motion blur; stutter hook 5-5-6-6-7-7 frames; cut planner tight; film register standard. Every register and all GL transitions stay selectable per film. P8.2 (in review): the foreground wipe (found and added), mask, shape and luma wipes, match cut and its finder, whip and zoom-through, smear, flash and light leak, four more MIT GL ports, speed-ramped cuts and the new split capability.</footer>
+</div>
+
+<script id="data" type="application/json">/*CATALOGUE*/</script>
+<script>
+(function () {
+  const caps = JSON.parse(document.getElementById("data").textContent);
+  const PHASES = { P1: "Ingest and analysis", P2: "Matte and clean plate", P3: "Track, depth, composite", P4: "Colour and time", P5: "Type, sound, deliver", "P8.1": "Motion foundation", "P8.2": "Transitions" };
+  const KEY = {
+    motion: ["spec", "workers"], transition: ["kind", "name", "at", "dur", "register", "squircle", "shutter"], cutplan: ["mode", "style", "holds", "shots", "frames", "strobe"],
+    probe: [], ingest: ["transform", "proxy_long", "frames_fps"], transcript: ["model", "language", "align"], shots: ["threshold", "min_shot_frames"],
+    beats: [], faces: ["score"], flow: ["long", "fps", "iters"], saliency: ["cues", "smooth"], tags: ["model", "frames"], analyse: ["parts", "params"],
+    matte: ["objects", "start", "end", "tracker", "matting", "hair", "fps"], cleanplate: ["engine", "prompt", "start", "end", "grow"],
+    track: ["mode", "quad", "pin_quad", "strips", "rows", "bend", "points"], depth: ["start", "end", "temporal", "layers", "parallax"],
+    lift: ["move", "seconds", "amount", "grow", "bg_blur", "depth_push"], composite: ["layers", "start", "end", "match_frames", "master"],
+    colour: ["method", "region", "strength", "skin_line", "skin_protect", "lighting", "split"], time: ["speed", "keys", "holds", "interp", "aspect", "camera"],
+    type: ["placement", "style", "font", "emphasis", "titles", "max_words", "sentences"], sound: ["music_licence", "duck", "sfx", "lufs", "true_peak", "bed"],
+    deliver: ["name", "aspects", "xml_roots", "lufs", "true_peak", "prores"]
+  };
+  const el = (t, a = {}, ...kids) => { const n = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === "class") n.className = v; else if (k === "html") n.innerHTML = v; else n.setAttribute(k, v); } for (const c of kids) n.append(c); return n; };
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const short = v => { let s = JSON.stringify(v); return s.length > 60 ? s.slice(0, 57) + "..." : s; };
+  const cost = c => c.backends.length === 1 && c.hosted ? "paid" : (c.hosted ? "free, hosted optional" : "free");
+
+  const nModels = new Set(caps.flatMap(c => c.models.map(m => m.model))).size;
+  document.getElementById("facts").innerHTML =
+    `<span><b>${caps.length}</b> capabilities</span><span><b>${caps.filter(c => c.client_ok).length}</b> cleared for client work</span>` +
+    `<span><b>${nModels}</b> models and tools, all ok or api</span><span><b>1</b> hosted-only (cleanplate)</span><span>call: <b>luigi edit run &lt;name&gt;</b> or <b>run(name, inputs, params)</b></span>`;
+
+  const rail = document.getElementById("rail"), main = document.getElementById("main");
+  for (const ph of Object.keys(PHASES)) {
+    const list = caps.filter(c => String(c.phase).split(", ").pop() === ph);  // a capability sits under its latest phase
+    if (!list.length) continue;
+    const tr = el("div", { class: "track" }, el("h3", { html: `<span class="tc">${ph}</span>${PHASES[ph]}` }));
+    for (const c of list) tr.append(el("a", { href: "#" + c.name, html: `${c.name}<small>v${c.version}</small>` }));
+    rail.append(tr);
+    main.append(el("div", { class: "phase-head" }, el("h2", {}, `${ph} · ${PHASES[ph]}`), el("span", {}, `${list.length} capabilit${list.length > 1 ? "ies" : "y"}`)));
+
+    for (const c of list) {
+      const a = el("article", { class: "cap", id: c.name });
+      const chips = el("div", { class: "chips" });
+      chips.append(el("span", { class: "chip " + (c.client_ok ? "ok" : "paid") }, c.client_ok ? "client ok" : "R&D only"));
+      chips.append(el("span", { class: "chip " + (cost(c) === "paid" ? "paid" : "") }, cost(c)));
+      if (c.name === "cleanplate") chips.append(el("span", { class: "chip note" }, "removal check: remove"));
+      a.append(el("div", { class: "cap-head" },
+        el("h2", { html: `${c.name}<span class="v">v${c.version}</span>` }), chips,
+        el("p", { class: "use" }, c.use)));
+
+      const reel = el("div", { class: "reel" });
+      for (const d of c.demos) {
+        const fig = el("figure", { class: "tile" });
+        if (d.type === "image") {
+          const img = el("img", { src: "media/" + d.src, alt: d.caption, loading: "lazy" });
+          img.addEventListener("load", () => { if (img.naturalWidth > img.naturalHeight * 1.2) fig.classList.add("wide"); });
+          fig.append(img);
+        } else if (d.type === "video") {
+          const sound = /sound|deliver/.test(d.src);
+          const v = el("video", { src: "media/" + d.src, playsinline: "", loop: "", preload: "metadata", controls: "" });
+          if (!sound) { v.muted = true; v.autoplay = true; v.setAttribute("muted", ""); v.setAttribute("autoplay", ""); }
+          v.addEventListener("loadedmetadata", () => { if (v.videoWidth > v.videoHeight * 1.2) fig.classList.add("wide"); });
+          fig.append(v);
+        } else {
+          fig.classList.add("data");
+          const tb = el("table");
+          const rows = d.type === "words" ? d.data.map(w => [w[0], `${w[1].toFixed(2)} to ${w[2].toFixed(2)}`]) : Object.entries(d.data).map(([k, v]) => [k, Array.isArray(v) ? v.join(", ") : String(v)]);
+          for (const [k, v] of rows) tb.append(el("tr", {}, el("td", {}, k), el("td", {}, v)));
+          fig.append(tb);
+        }
+        fig.append(el("figcaption", {}, d.caption));
+        reel.append(fig);
+      }
+      a.append(reel);
+
+      const body = el("div", { class: "body" });
+      const keys = (KEY[c.name] || []).filter(k => k in c.defaults);
+      const pv = el("div", { class: "params" });
+      for (const k of keys) pv.append(el("div", {}, el("code", {}, k), el("span", {}, short(c.defaults[k]))));
+      if (!keys.length) pv.append(el("div", {}, el("span", {}, Object.keys(c.defaults).length ? "defaults are fine for most calls" : "no params")));
+      const ins = c.inputs.map(i => `<code>${i}</code>`).join(", ") + c.optional.map(i => `, <code>${i}</code>?`).join("");
+      body.append(el("div", { class: "cell" }, el("h4", {}, "Key params (default)"), pv));
+      const ord = el("div", { class: "order" });
+      c.backends.forEach((b, i) => { if (i) ord.append(el("i", {}, "›")); ord.append(el("span", { class: "chip" }, b)); });
+      body.append(el("div", { class: "cell" }, el("h4", {}, "Inputs"), el("p", { html: ins }), el("h4", { style: "margin-top:12px" }, "Backends, router order"), ord,
+        c.router ? el("p", { style: "margin-top:8px;color:var(--muted);font-size:13px" }, c.router) : ""));
+      body.append(el("div", { class: "cell" }, el("h4", {}, "Runtime on the Mac"), el("p", {}, c.runtime), el("h4", { style: "margin-top:12px" }, "Cost"), el("p", {}, c.cost)));
+      const lic = el("ul");
+      for (const m of c.models.slice(0, 6)) lic.append(el("li", { html: `<span class="st ${m.status === "api" ? "api" : ""}">${m.status}</span> ${esc(m.model)} <span style="color:var(--muted)">(${esc(m.licence)})</span>` }));
+      if (c.models.length > 6) lic.append(el("li", {}, `and ${c.models.length - 6} more (see the reference)`));
+      body.append(el("div", { class: "cell" }, el("h4", {}, "Licence"), lic));
+      a.append(body);
+
+      const pre = el("pre", {}, c.cli);
+      const btn = el("button", { type: "button", "aria-label": "Copy the command for " + c.name }, "Copy");
+      btn.addEventListener("click", () => {
+        const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1400); };
+        if (navigator.clipboard) navigator.clipboard.writeText(c.cli).then(done, () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+      });
+      a.append(el("div", { class: "cli" }, pre, btn));
+
+      const det = el("details", {}, el("summary", {}, "Outputs, QC thresholds, limits, all params"));
+      const more = el("div", { class: "more" });
+      const ul = items => { const u = el("ul"); for (const x of items) u.append(el("li", { html: x })); return u; };
+      more.append(el("div", {}, el("h4", {}, "Outputs (r.files)"), ul(Object.entries(c.outputs).map(([k, v]) => `<code>${esc(k)}</code>: ${esc(v)}`))));
+      more.append(el("div", {}, el("h4", {}, "QC"), ul(c.qc.map(esc)), el("h4", { style: "margin-top:12px" }, "Metrics"), el("p", { style: "margin:0;font-size:13.5px" }, c.metrics)));
+      more.append(el("div", {}, el("h4", {}, "Known limits"), ul(c.limits.map(esc))));
+      const pt = el("table");
+      for (const [k, v] of Object.entries(c.defaults)) pt.append(el("tr", {}, el("td", {}, k), el("td", {}, JSON.stringify(v))));
+      more.append(el("div", { class: "ptable" }, el("h4", {}, `All params (${Object.keys(c.defaults).length})`), Object.keys(c.defaults).length ? pt : el("p", {}, "none")));
+      det.append(more);
+      a.append(det);
+      main.append(a);
+    }
+  }
+})();
+</script>

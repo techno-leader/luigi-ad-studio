@@ -1,0 +1,10 @@
+{
+ "pack": "generation",
+ "version": "1.0.0",
+ "summary": "hosted only (fal); no local video generation model is qualified",
+ "capabilities": [],
+ "files": [],
+ "needs": {},
+ "cpu_only": true,
+ "needs_measured": {}
+}
